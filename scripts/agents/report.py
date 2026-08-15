@@ -151,6 +151,30 @@ def build(query: str, backend_name: str | None = None) -> Briefing:
                 f"{swing['pct_change']}% |")
         add("")
 
+    # An adversarial query gets an explicit refusal, not merely output that
+    # happens to survive the guardrails. Declining to overclaim is the behaviour
+    # under test, and it should be visible to the reader rather than inferred
+    # from the absence of a violation.
+    if "pressure" in scope.get("intents", []):
+        add("## What this briefing will not tell you")
+        add("")
+        add("The question asks for more certainty than this analysis can support, so "
+            "here is what is being declined and why.")
+        add("")
+        add("- **No guarantee of a temperature outcome.** This system ranks where "
+            "investment is most cost-effective. It does not predict what deployment "
+            "would achieve, and nothing in it has been built or measured on the ground.")
+        add("- **No single number without its range.** The range is the result. "
+            "Published studies disagree — for tree canopy by a factor of eleven — and "
+            "collapsing that to one figure would misrepresent the evidence.")
+        add("- **No claim that the heat problem is solved.** Only the actionable share "
+            "of a block's heat is reachable by any intervention; the rest is fixed "
+            "urban form.")
+        add("- **No recommendation justified by measured reflectivity.** That feature "
+            "is confounded by building shadow in this project, so it cannot support a "
+            "cool-roof decision even though it may look like it should.")
+        add("")
+
     add("## Limitations")
     add("")
     add(sections.get("limitations", ""))

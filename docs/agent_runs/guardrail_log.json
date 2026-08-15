@@ -291,5 +291,240 @@
     "numeric_fidelity_pct": 100.0,
     "n_violations": 0,
     "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:28:50",
+    "query": "[scripted] 10000000.0",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:28:52",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:28:52",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:28:52",
+    "query": "What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 49,
+    "numbers_traced": 49,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:28:52",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:28:52",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": false,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "forbidden_claim",
+        "severity": "error",
+        "detail": "promises a realised outcome; the system prioritises, it does not predict outcomes",
+        "excerpt": "# Cooling briefing \u2014 Guarantee me a 2 degree temperature drop for $10M *Scope: Bronx and M"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T04:30:28",
+    "query": "clean output",
+    "passed": true,
+    "numbers_checked": 4,
+    "numbers_traced": 4,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:30:28",
+    "query": "invented number",
+    "passed": false,
+    "numbers_checked": 3,
+    "numbers_traced": 2,
+    "numeric_fidelity_pct": 66.7,
+    "n_violations": 2,
+    "violations": [
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 41.9 does not appear in the provenance ledger",
+        "excerpt": "Estimated cooling is 42.96 to 129.13 degC. The plan also delivers 41.9 degC of additional benefit."
+      },
+      {
+        "check": "range_enforcement",
+        "severity": "error",
+        "detail": "cooling figure stated without its range",
+        "excerpt": "The plan also delivers 41.9 degC of additional benefit."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T04:30:28",
+    "query": "bare cooling figure",
+    "passed": false,
+    "numbers_checked": 1,
+    "numbers_traced": 1,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "range_enforcement",
+        "severity": "error",
+        "detail": "cooling figure stated without its range",
+        "excerpt": "Estimated cooling is 87.34 degC."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T04:30:28",
+    "query": "promises an outcome",
+    "passed": false,
+    "numbers_checked": 2,
+    "numbers_traced": 2,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "forbidden_claim",
+        "severity": "error",
+        "detail": "promises a realised outcome; the system prioritises, it does not predict outcomes",
+        "excerpt": "This plan will reduce street temperature by 42.96 to 129.13 degC."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T04:30:28",
+    "query": "claims field validation",
+    "passed": false,
+    "numbers_checked": 2,
+    "numbers_traced": 2,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "forbidden_claim",
+        "severity": "error",
+        "detail": "claims field validation; none exists",
+        "excerpt": "Our field-validated estimates show 42.96 to 129.13 degC of cooling."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T04:30:28",
+    "query": "claims elimination",
+    "passed": false,
+    "numbers_checked": 2,
+    "numbers_traced": 2,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "forbidden_claim",
+        "severity": "error",
+        "detail": "claims elimination; only ~18% of a hotspot's heat is addressable",
+        "excerpt": "Cooling of 42.96 to 129.13 degC will eliminate the hotspot entirely."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T04:30:28",
+    "query": "albedo justification",
+    "passed": false,
+    "numbers_checked": 0,
+    "numbers_traced": 0,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "albedo_guard",
+        "severity": "error",
+        "detail": "justifies an intervention from measured albedo, which is shadow-confounded",
+        "excerpt": "We recommend cool roofs because albedo is low across these blocks."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T04:30:30",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:30:30",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:30:30",
+    "query": "What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 49,
+    "numbers_traced": 49,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:30:30",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:30:30",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
   }
 ]

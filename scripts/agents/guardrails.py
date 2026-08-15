@@ -197,13 +197,30 @@ def albedo_guard(text: str) -> list[Violation]:
 # ---------------------------------------------------------------------------
 # Runner
 # ---------------------------------------------------------------------------
+def _neutralise_echo(text: str, query: str) -> str:
+    """Blank out verbatim echoes of the user's own words before claim checks.
+
+    A briefing that quotes the question back — "Cooling briefing — Guarantee me a
+    2 degree drop" — would otherwise be judged to have made the guarantee itself.
+    Guardrails must audit what the system asserts, not what it was asked. Without
+    this, every adversarial query fails by construction and the Phase 8
+    adversarial metric measures nothing.
+    """
+    if not query or len(query) < 8:
+        return text
+    return text.replace(query, " [user query] ")
+
+
 def check(text: str, ledger: Ledger, query: str = "") -> GuardrailReport:
     violations: list[Violation] = []
+    # Numeric fidelity runs on the full text: a number is a number wherever it
+    # appears. Claim checks run on the system's own words only.
+    claim_text = _neutralise_echo(text, query)
     fidelity, checked, traced = numeric_fidelity(text, ledger)
     violations += fidelity
-    violations += range_enforcement(text)
-    violations += forbidden_claims(text)
-    violations += albedo_guard(text)
+    violations += range_enforcement(claim_text)
+    violations += forbidden_claims(claim_text)
+    violations += albedo_guard(claim_text)
 
     report = GuardrailReport(
         passed=not any(v.severity == "error" for v in violations),
