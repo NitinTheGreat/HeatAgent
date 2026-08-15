@@ -1,0 +1,339 @@
+{
+  "query": "tool self-test",
+  "n_calls": 12,
+  "tools_used": [
+    "allocate_budget",
+    "check_applicability",
+    "estimate_impact",
+    "explain_hotspot",
+    "get_area_summary",
+    "get_coefficient_provenance",
+    "get_hotspots",
+    "run_sensitivity"
+  ],
+  "calls": [
+    {
+      "call_id": "get_hotspots-7a4ce79e",
+      "tool": "get_hotspots",
+      "params": {
+        "top_percent": 10,
+        "borough": null,
+        "limit": 3
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 26,
+      "error": null,
+      "values": {
+        "total_hotspots": 554.0,
+        "in_scope": 554.0,
+        "percentile_cut": 90.0,
+        "cells_scored": 5537.0,
+        "bronx_hotspots": 517.0,
+        "manhattan_hotspots": 37.0,
+        "predicted_min": 1.01093,
+        "predicted_max": 1.03135,
+        "top_cells[0].predicted_uhi_index": 1.0313,
+        "top_cells[0].percentile_rank": 100.0,
+        "top_cells[0].latitude": 40.81526,
+        "top_cells[0].longitude": -73.92858,
+        "top_cells[1].predicted_uhi_index": 1.0312,
+        "top_cells[1].percentile_rank": 100.0,
+        "top_cells[1].latitude": 40.81606,
+        "top_cells[1].longitude": -73.9179,
+        "top_cells[2].predicted_uhi_index": 1.0312,
+        "top_cells[2].percentile_rank": 100.0,
+        "top_cells[2].latitude": 40.82067,
+        "top_cells[2].longitude": -73.92968
+      }
+    },
+    {
+      "call_id": "get_hotspots-26ba3f5d",
+      "tool": "get_hotspots",
+      "params": {
+        "top_percent": 10.0,
+        "borough": "bronx",
+        "limit": 2
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 21,
+      "error": null,
+      "values": {
+        "total_hotspots": 554.0,
+        "in_scope": 517.0,
+        "percentile_cut": 90.0,
+        "cells_scored": 5537.0,
+        "bronx_hotspots": 517.0,
+        "manhattan_hotspots": 37.0,
+        "predicted_min": 1.01093,
+        "predicted_max": 1.03135,
+        "top_cells[0].predicted_uhi_index": 1.0313,
+        "top_cells[0].percentile_rank": 100.0,
+        "top_cells[0].latitude": 40.81526,
+        "top_cells[0].longitude": -73.92858,
+        "top_cells[1].predicted_uhi_index": 1.0312,
+        "top_cells[1].percentile_rank": 100.0,
+        "top_cells[1].latitude": 40.81606,
+        "top_cells[1].longitude": -73.9179
+      }
+    },
+    {
+      "call_id": "explain_hotspot-0a705bfb",
+      "tool": "explain_hotspot",
+      "params": {
+        "cell_id": "H0000"
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 19,
+      "error": null,
+      "values": {
+        "predicted_uhi_index": 1.0313,
+        "percentile_rank": 100.0,
+        "diagnostic_drivers[0].shap_effect": 0.0049,
+        "diagnostic_drivers[1].shap_effect": 0.0044,
+        "diagnostic_drivers[2].shap_effect": 0.00437,
+        "actionable_drivers[0].shap_effect": 0.00228,
+        "actionable_drivers[1].shap_effect": -0.00042,
+        "actionable_drivers[2].shap_effect": 0.00041,
+        "actionable_share": 0.1015,
+        "diagnostic_share": 0.8651
+      }
+    },
+    {
+      "call_id": "check_applicability-c6289dfa",
+      "tool": "check_applicability",
+      "params": {
+        "cell_id": null
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 35,
+      "error": null,
+      "values": {
+        "hotspots_screened": 554.0,
+        "hotspots_with_no_viable_intervention": 1.0,
+        "by_intervention.street_trees.viable_cells": 551.0,
+        "by_intervention.street_trees.viable_pct": 99.5,
+        "by_intervention.street_trees.median_capacity_units": 21.608,
+        "by_intervention.street_trees.top_exclusion_reasons.already well vegetated (NDVI N) \u2014 little room or need for more canopy": 3.0,
+        "by_intervention.cool_roof.viable_cells": 537.0,
+        "by_intervention.cool_roof.viable_pct": 96.9,
+        "by_intervention.cool_roof.median_capacity_units": 3.477,
+        "by_intervention.cool_roof.top_exclusion_reasons.too little roof area to be worth mobilising: N building footprint": 17.0,
+        "by_intervention.green_roof.viable_cells": 499.0,
+        "by_intervention.green_roof.viable_pct": 90.1,
+        "by_intervention.green_roof.median_capacity_units": 3.518,
+        "by_intervention.green_roof.top_exclusion_reasons.too little roof area for a green-roof programme: N building footprint": 47.0,
+        "by_intervention.green_roof.top_exclusion_reasons.mean roof height N m suggests low-rise stock unlikely to carry a saturated green-roof load without retrofit": 8.0,
+        "by_intervention.cool_pavement.viable_cells": 531.0,
+        "by_intervention.cool_pavement.viable_pct": 95.8,
+        "by_intervention.cool_pavement.median_capacity_units": 4.938,
+        "by_intervention.cool_pavement.top_exclusion_reasons.surface is not predominantly impervious (NDBI N)": 23.0,
+        "by_intervention.pocket_park.viable_cells": 475.0,
+        "by_intervention.pocket_park.viable_pct": 85.7,
+        "by_intervention.pocket_park.median_capacity_units": 0.985,
+        "by_intervention.pocket_park.top_exclusion_reasons.no available open land: N of the area is building footprint": 43.0,
+        "by_intervention.pocket_park.top_exclusion_reasons.already green (NDVI N) \u2014 conversion would add little": 36.0
+      }
+    },
+    {
+      "call_id": "check_applicability-71b8e8a9",
+      "tool": "check_applicability",
+      "params": {
+        "cell_id": "H0000"
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 12,
+      "error": null,
+      "values": {
+        "interventions.street_trees.viable": true,
+        "interventions.street_trees.capacity_units": 21.447,
+        "interventions.cool_roof.viable": true,
+        "interventions.cool_roof.capacity_units": 3.156,
+        "interventions.green_roof.viable": true,
+        "interventions.green_roof.capacity_units": 3.156,
+        "interventions.cool_pavement.viable": true,
+        "interventions.cool_pavement.capacity_units": 4.678,
+        "interventions.pocket_park.viable": true,
+        "interventions.pocket_park.capacity_units": 1.027
+      }
+    },
+    {
+      "call_id": "allocate_budget-5f4bb950",
+      "tool": "allocate_budget",
+      "params": {
+        "budget_usd": 10000000,
+        "strategy": "optimized",
+        "borough": null
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 20,
+      "error": null,
+      "values": {
+        "budget_usd": 10000000.0,
+        "selections": 462.0,
+        "cells_treated": 459.0,
+        "total_cost_usd": 9999770.67,
+        "by_intervention.cool_pavement.selections": 3.0,
+        "by_intervention.cool_pavement.cells": 3.0,
+        "by_intervention.cool_pavement.total_cost_usd": 35452.49,
+        "by_intervention.cool_pavement.total_units": 4.73,
+        "by_intervention.cool_roof.selections": 459.0,
+        "by_intervention.cool_roof.cells": 459.0,
+        "by_intervention.cool_roof.total_cost_usd": 9964318.18,
+        "by_intervention.cool_roof.total_units": 370.41
+      }
+    },
+    {
+      "call_id": "allocate_budget-8d7a2d1f",
+      "tool": "allocate_budget",
+      "params": {
+        "budget_usd": 7000000,
+        "strategy": "optimized"
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 6,
+      "error": null,
+      "values": {
+        "available_budgets[0]": 1000000.0,
+        "available_budgets[1]": 5000000.0,
+        "available_budgets[2]": 10000000.0,
+        "available_budgets[3]": 25000000.0,
+        "nearest_available": 5000000.0
+      }
+    },
+    {
+      "call_id": "estimate_impact-761a9bf1",
+      "tool": "estimate_impact",
+      "params": {
+        "budget_usd": 10000000,
+        "strategy": "optimized",
+        "borough": null
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 16,
+      "error": null,
+      "values": {
+        "budget_usd": 10000000.0,
+        "cells_treated": 459.0,
+        "cooling_degc_low": 42.96,
+        "cooling_degc_central": 87.34,
+        "cooling_degc_high": 129.13,
+        "cooling_index_low": 0.6189,
+        "cooling_index_central": 1.3105,
+        "cooling_index_high": 1.3437,
+        "pct_at_actionable_ceiling": 96.3,
+        "degc_per_index_unit": 66.65,
+        "conversion_r2": 0.175,
+        "is_estimate_not_measurement": true
+      }
+    },
+    {
+      "call_id": "run_sensitivity-ec52724f",
+      "tool": "run_sensitivity",
+      "params": {
+        "budget_usd": 10000000
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 31,
+      "error": null,
+      "values": {
+        "budget_usd": 10000000.0,
+        "base_cooling_degc": 87.54,
+        "dominant_intervention_stable": false,
+        "top_swings[0].cooling_degc": 158.55,
+        "top_swings[0].pct_change": 81.1,
+        "top_swings[1].cooling_degc": 138.89,
+        "top_swings[1].pct_change": 58.7,
+        "top_swings[2].cooling_degc": 61.07,
+        "top_swings[2].pct_change": -30.2,
+        "top_swings[3].cooling_degc": 66.18,
+        "top_swings[3].pct_change": -24.4,
+        "top_swings[4].cooling_degc": 108.87,
+        "top_swings[4].pct_change": 24.4,
+        "top_swings[5].cooling_degc": 87.98,
+        "top_swings[5].pct_change": 0.5
+      }
+    },
+    {
+      "call_id": "get_coefficient_provenance-dcc53ba6",
+      "tool": "get_coefficient_provenance",
+      "params": {
+        "intervention_id": "cool_roof"
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 20,
+      "error": null,
+      "values": {
+        "low": 0.3,
+        "central": 0.61,
+        "high": 0.9,
+        "spread_ratio": 3.0,
+        "cost_per_unit_usd": 26900.0,
+        "cost_is_assumed": false
+      }
+    },
+    {
+      "call_id": "get_area_summary-3cd95fbc",
+      "tool": "get_area_summary",
+      "params": {
+        "borough": "all"
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 18,
+      "error": null,
+      "values": {
+        "areas.bronx.hotspots": 517.0,
+        "areas.bronx.cells_in_area": 3476.0,
+        "areas.bronx.hotspot_rate_pct": 14.9,
+        "areas.bronx.predicted_mean": 1.0152,
+        "areas.bronx.predicted_max": 1.0313,
+        "areas.bronx.mean_actionable_share": 0.1744,
+        "areas.manhattan.hotspots": 37.0,
+        "areas.manhattan.cells_in_area": 2061.0,
+        "areas.manhattan.hotspot_rate_pct": 1.8,
+        "areas.manhattan.predicted_mean": 1.0144,
+        "areas.manhattan.predicted_max": 1.0252,
+        "areas.manhattan.mean_actionable_share": 0.2934,
+        "borough_split_latitude": 40.8,
+        "study_mean_actionable_share": 0.1824
+      }
+    },
+    {
+      "call_id": "estimate_impact-761a9bf1",
+      "tool": "estimate_impact",
+      "params": {
+        "budget_usd": 10000000,
+        "strategy": "optimized",
+        "borough": null
+      },
+      "started": "2026-08-16T04:15:33",
+      "duration_ms": 0.0,
+      "n_values": 16,
+      "error": null,
+      "values": {
+        "budget_usd": 10000000.0,
+        "cells_treated": 459.0,
+        "cooling_degc_low": 42.96,
+        "cooling_degc_central": 87.34,
+        "cooling_degc_high": 129.13,
+        "cooling_index_low": 0.6189,
+        "cooling_index_central": 1.3105,
+        "cooling_index_high": 1.3437,
+        "pct_at_actionable_ceiling": 96.3,
+        "degc_per_index_unit": 66.65,
+        "conversion_r2": 0.175,
+        "is_estimate_not_measurement": true
+      }
+    }
+  ]
+}
