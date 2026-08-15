@@ -1,0 +1,687 @@
+{
+  "target_std": 0.01629771119868378,
+  "noise_floor_r2": 0.09486280859487571,
+  "baseline": "xgboost",
+  "recommended_downstream_model": "xgboost",
+  "verdict": "Mixed evidence. CNN + tabular (hybrid) beats XGBoost on the held-out neighbourhoods by +0.1009 R2, which does exceed the \u00b10.0949 fold-to-fold noise \u2014 but on the 5-fold spatial average, the better-powered estimate, it is 0.0429 R2 BEHIND, and its fold spread (\u00b10.1261) is roughly twice XGBoost's. One contiguous holdout draw carries no error bar of its own, so a single-draw win that the averaged estimate contradicts is not enough to justify switching. XGBoost remains the working model for Phases 5-7, and CNN + tabular (hybrid) is a genuine contender worth re-testing against repeated holdout draws before any switch.",
+  "models": {
+    "mean": {
+      "display": "Mean predictor",
+      "phase": 3,
+      "spatial": {
+        "rmse": 0.016383408355902452,
+        "mae": 0.013238690096363965,
+        "r2": -0.010640466733311982,
+        "rmse_pct_of_std": 100.52582326545088,
+        "mae_pct_of_std": 81.23036379140855,
+        "n": 10489,
+        "rmse_mean": 0.016345601725972457,
+        "rmse_std": 0.0011120332845821785,
+        "mae_mean": 0.013238551545199245,
+        "mae_std": 0.001194444193608565,
+        "r2_mean": -0.03202703799262285,
+        "r2_std": 0.02981857955558903,
+        "per_fold_r2": [
+          -0.0005,
+          -0.0832,
+          -0.0347,
+          -0.0038,
+          -0.0379
+        ],
+        "per_fold_rmse": [
+          0.018256,
+          0.016402,
+          0.016567,
+          0.015458,
+          0.015045
+        ],
+        "fold_rmse_std": 0.0011120332845821785,
+        "fold_r2_min": -0.08315602307683023,
+        "fold_r2_max": -0.0005017700700875594
+      },
+      "random": {
+        "rmse": 0.01629837707201846,
+        "mae": 0.013194360086396939,
+        "r2": -0.00017707024758717438,
+        "rmse_pct_of_std": 100.00408568618356,
+        "mae_pct_of_std": 80.95836234637983,
+        "n": 10489,
+        "rmse_mean": 0.016297740386586358,
+        "rmse_std": 0.00014305378317639724,
+        "mae_mean": 0.013194342553435998,
+        "mae_std": 0.00021356780453790882,
+        "r2_mean": -0.0004909525466312292,
+        "r2_std": 0.0006725116883270932,
+        "per_fold_r2": [
+          -0.0,
+          -0.0003,
+          -0.0018,
+          -0.0,
+          -0.0003
+        ],
+        "per_fold_rmse": [
+          0.016331,
+          0.016535,
+          0.01631,
+          0.016108,
+          0.016205
+        ],
+        "fold_rmse_std": 0.00014305378317639724,
+        "fold_r2_min": -0.0018095331684915283,
+        "fold_r2_max": -1.288815975919455e-05
+      },
+      "holdout": null,
+      "params": null,
+      "train_seconds": null,
+      "device": "cpu"
+    },
+    "linear": {
+      "display": "Linear regression",
+      "phase": 3,
+      "spatial": {
+        "rmse": 0.01432258217360214,
+        "mae": 0.011404262417871874,
+        "r2": 0.22762036105942884,
+        "rmse_pct_of_std": 87.88094229304323,
+        "mae_pct_of_std": 69.9746257547679,
+        "n": 10489,
+        "rmse_mean": 0.014300427311813801,
+        "rmse_std": 0.0008008650535034729,
+        "mae_mean": 0.011404417148144786,
+        "mae_std": 0.0005385971251908338,
+        "r2_mean": 0.20528715050426144,
+        "r2_std": 0.08021516421244465,
+        "per_fold_r2": [
+          0.2481,
+          0.2511,
+          0.2967,
+          0.1581,
+          0.0724
+        ],
+        "per_fold_rmse": [
+          0.015827,
+          0.013638,
+          0.013658,
+          0.014156,
+          0.014222
+        ],
+        "fold_rmse_std": 0.0008008650535034729,
+        "fold_r2_min": 0.07241748986147734,
+        "fold_r2_max": 0.29671855103057054
+      },
+      "random": {
+        "rmse": 0.01335490345434067,
+        "mae": 0.010656986792486086,
+        "r2": 0.32846341644553056,
+        "rmse_pct_of_std": 81.9434293044733,
+        "mae_pct_of_std": 65.38946888043246,
+        "n": 10489,
+        "rmse_mean": 0.01335453299908707,
+        "rmse_std": 9.91131972543387e-05,
+        "mae_mean": 0.010656979851046581,
+        "mae_std": 0.00014918508465239225,
+        "r2_mean": 0.32820755696303194,
+        "r2_std": 0.004561619505720096,
+        "per_fold_r2": [
+          0.3247,
+          0.3361,
+          0.3265,
+          0.3303,
+          0.3235
+        ],
+        "per_fold_rmse": [
+          0.01342,
+          0.013471,
+          0.013373,
+          0.013181,
+          0.013327
+        ],
+        "fold_rmse_std": 9.91131972543387e-05,
+        "fold_r2_min": 0.3234573162248606,
+        "fold_r2_max": 0.336050769473202
+      },
+      "holdout": null,
+      "params": null,
+      "train_seconds": null,
+      "device": "cpu"
+    },
+    "rf": {
+      "display": "Random forest",
+      "phase": 3,
+      "spatial": {
+        "rmse": 0.012560322271650637,
+        "mae": 0.009868460371100334,
+        "r2": 0.40599549787168054,
+        "rmse_pct_of_std": 77.06801352980793,
+        "mae_pct_of_std": 60.55120409728036,
+        "n": 10489,
+        "rmse_mean": 0.012534550829717963,
+        "rmse_std": 0.0007995712801729284,
+        "mae_mean": 0.009868180388995411,
+        "mae_std": 0.0007653732106083252,
+        "r2_mean": 0.3874806709337021,
+        "r2_std": 0.08450865852192861,
+        "per_fold_r2": [
+          0.4911,
+          0.2482,
+          0.4397,
+          0.3423,
+          0.4161
+        ],
+        "per_fold_rmse": [
+          0.013021,
+          0.013665,
+          0.012191,
+          0.012512,
+          0.011284
+        ],
+        "fold_rmse_std": 0.0007995712801729284,
+        "fold_r2_min": 0.2482250500601526,
+        "fold_r2_max": 0.4910631280934772
+      },
+      "random": {
+        "rmse": 0.003946292885710057,
+        "mae": 0.0027800103729378038,
+        "r2": 0.94136366728296,
+        "rmse_pct_of_std": 24.21378583533106,
+        "mae_pct_of_std": 17.05767355334116,
+        "n": 10489,
+        "rmse_mean": 0.0039449161495634195,
+        "rmse_std": 0.00010376573020199916,
+        "mae_mean": 0.0027800034842487757,
+        "mae_std": 4.8270719607916316e-05,
+        "r2_mean": 0.9413092004413868,
+        "r2_std": 0.0035954191832201477,
+        "per_fold_r2": [
+          0.9436,
+          0.9444,
+          0.9377,
+          0.9362,
+          0.9445
+        ],
+        "per_fold_rmse": [
+          0.003877,
+          0.003897,
+          0.004068,
+          0.004067,
+          0.003815
+        ],
+        "fold_rmse_std": 0.00010376573020199916,
+        "fold_r2_min": 0.9362437021126567,
+        "fold_r2_max": 0.9445454915313009
+      },
+      "holdout": null,
+      "params": null,
+      "train_seconds": null,
+      "device": "cpu"
+    },
+    "xgboost": {
+      "display": "XGBoost (Phase 3 baseline)",
+      "phase": 3,
+      "spatial": {
+        "rmse": 0.012111229201501048,
+        "mae": 0.0096360955412271,
+        "r2": 0.4477132583215796,
+        "rmse_pct_of_std": 74.31245439224105,
+        "mae_pct_of_std": 59.12545279367401,
+        "n": 10489,
+        "rmse_mean": 0.01210331857875772,
+        "rmse_std": 0.00043753457240872546,
+        "mae_mean": 0.009636110612442341,
+        "mae_std": 0.0004378600621952435,
+        "r2_mean": 0.42947022641611954,
+        "r2_std": 0.05851521434090112,
+        "per_fold_r2": [
+          0.5134,
+          0.3943,
+          0.485,
+          0.3646,
+          0.3901
+        ],
+        "per_fold_rmse": [
+          0.012732,
+          0.012266,
+          0.011688,
+          0.012298,
+          0.011533
+        ],
+        "fold_rmse_std": 0.00043753457240872546,
+        "fold_r2_min": 0.364593871622112,
+        "fold_r2_max": 0.5133939707687452
+      },
+      "random": {
+        "rmse": 0.007258941636541704,
+        "mae": 0.005683204058616429,
+        "r2": 0.8016031463017815,
+        "rmse_pct_of_std": 44.539638407189,
+        "mae_pct_of_std": 34.87117908357224,
+        "n": 10489,
+        "rmse_mean": 0.007257636861492982,
+        "rmse_std": 0.00013658346094045238,
+        "mae_mean": 0.005683190671895107,
+        "mae_std": 9.098291776907156e-05,
+        "r2_mean": 0.8015145383563503,
+        "r2_std": 0.007406168495233137,
+        "per_fold_r2": [
+          0.8003,
+          0.8079,
+          0.7896,
+          0.799,
+          0.8107
+        ],
+        "per_fold_rmse": [
+          0.007297,
+          0.007246,
+          0.007474,
+          0.007221,
+          0.007049
+        ],
+        "fold_rmse_std": 0.00013658346094045238,
+        "fold_r2_min": 0.7896233855014461,
+        "fold_r2_max": 0.810704648710355
+      },
+      "holdout": {
+        "rmse": 0.01297493148802628,
+        "mae": 0.010514924122666025,
+        "r2": 0.270509426871418,
+        "rmse_pct_of_std": 79.61198557177862,
+        "mae_pct_of_std": 64.51779636097136,
+        "n": 2092
+      },
+      "params": null,
+      "train_seconds": 333.5,
+      "device": "cpu"
+    },
+    "gnn": {
+      "display": "GraphSAGE (spatial graph)",
+      "phase": 4,
+      "spatial": {
+        "rmse": 0.014250421107793582,
+        "mae": 0.01127191589585318,
+        "r2": 0.2353835462410232,
+        "rmse_pct_of_std": 87.43817978916061,
+        "mae_pct_of_std": 69.1625742997085,
+        "n": 10489,
+        "rmse_mean": 0.01418895061784268,
+        "mae_mean": 0.011271914528155264,
+        "r2_mean": 0.22214466510615885,
+        "rmse_std": 0.0013232009362648845,
+        "mae_std": 0.001167994973923038,
+        "r2_std": 0.07866347759002582,
+        "per_fold_r2": [
+          0.253,
+          0.2694,
+          0.0959,
+          0.1731,
+          0.3192
+        ],
+        "per_fold_rmse": [
+          0.015774,
+          0.013471,
+          0.015486,
+          0.014029,
+          0.012184
+        ],
+        "severed": {
+          "rmse_mean": 0.014212691102218733,
+          "mae_mean": 0.011286357033812769,
+          "r2_mean": 0.21944682474210478,
+          "rmse_std": 0.0013124443955344846,
+          "mae_std": 0.001160366452318382,
+          "r2_std": 0.07853123797534542,
+          "per_fold_r2": [
+            0.2527,
+            0.2659,
+            0.0957,
+            0.1664,
+            0.3166
+          ],
+          "per_fold_rmse": [
+            0.015777,
+            0.013504,
+            0.015488,
+            0.014087,
+            0.012208
+          ]
+        }
+      },
+      "random": {
+        "rmse": 0.011237629788717313,
+        "mae": 0.00886465668030469,
+        "r2": 0.5245140547390441,
+        "rmse_pct_of_std": 68.95220053058691,
+        "mae_pct_of_std": 54.39203787162165,
+        "n": 10489,
+        "rmse_mean": 0.011166128766652003,
+        "mae_mean": 0.00886477814432807,
+        "r2_mean": 0.5238044923904235,
+        "rmse_std": 0.001267019091731987,
+        "mae_std": 0.0010173291867537828,
+        "r2_std": 0.11109074212123658,
+        "per_fold_r2": [
+          0.5927,
+          0.6277,
+          0.396,
+          0.6213,
+          0.3813
+        ],
+        "per_fold_rmse": [
+          0.010422,
+          0.010088,
+          0.012664,
+          0.009912,
+          0.012745
+        ],
+        "severed": {
+          "rmse_mean": 0.012085042848414041,
+          "mae_mean": 0.009527085558293862,
+          "r2_mean": 0.4459712983864623,
+          "rmse_std": 0.0009575617939905584,
+          "mae_std": 0.0008080238244476015,
+          "r2_std": 0.0909787627393439,
+          "per_fold_r2": [
+            0.4919,
+            0.5406,
+            0.3435,
+            0.5246,
+            0.3292
+          ],
+          "per_fold_rmse": [
+            0.01164,
+            0.011205,
+            0.013203,
+            0.011106,
+            0.01327
+          ]
+        }
+      },
+      "holdout": {
+        "rmse": 0.013273701381755463,
+        "mae": 0.01037771139386507,
+        "r2": 0.23652673565455373,
+        "rmse_pct_of_std": 81.44519232844384,
+        "mae_pct_of_std": 63.675886332968176,
+        "n": 2092
+      },
+      "params": 22145,
+      "train_seconds": 40.7,
+      "device": "cuda",
+      "backend": "torch_geometric",
+      "vram": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_gb": 4.29,
+        "peak_allocated_gb": 0.073,
+        "peak_reserved_gb": 0.101
+      },
+      "severed_holdout": {
+        "rmse": 0.013276622880548377,
+        "mae": 0.010378239630057297,
+        "r2": 0.23619062267182833,
+        "rmse_pct_of_std": 81.46311815216345,
+        "mae_pct_of_std": 63.6791275011272,
+        "n": 2092
+      }
+    },
+    "cnn_image": {
+      "display": "CNN (image patches)",
+      "phase": 4,
+      "spatial": {
+        "rmse": 0.014605847443394725,
+        "mae": 0.011134708252064631,
+        "r2": 0.19676672443761578,
+        "rmse_pct_of_std": 89.6190100888173,
+        "mae_pct_of_std": 68.32068697452365,
+        "n": 10489,
+        "rmse_mean": 0.014578578825157317,
+        "mae_mean": 0.011134489137388513,
+        "r2_mean": 0.16483560316763493,
+        "rmse_std": 0.0008876945938094175,
+        "mae_std": 0.0004906528779203042,
+        "r2_std": 0.1411941615892101,
+        "per_fold_r2": [
+          0.4302,
+          0.072,
+          0.0811,
+          0.0509,
+          0.19
+        ],
+        "per_fold_rmse": [
+          0.013777,
+          0.015183,
+          0.015612,
+          0.01503,
+          0.01329
+        ]
+      },
+      "random": {
+        "rmse": 0.009607608904778272,
+        "mae": 0.007411750039128438,
+        "r2": 0.6524487911725603,
+        "rmse_pct_of_std": 58.95066360946555,
+        "mae_pct_of_std": 45.47724492582135,
+        "n": 10489,
+        "rmse_mean": 0.009516201653098627,
+        "mae_mean": 0.007411770413408021,
+        "r2_mean": 0.6531609846362354,
+        "rmse_std": 0.0013222141718670008,
+        "mae_std": 0.001123476999945704,
+        "r2_std": 0.09204149198730517,
+        "per_fold_r2": [
+          0.5046,
+          0.6317,
+          0.7058,
+          0.7832,
+          0.6406
+        ],
+        "per_fold_rmse": [
+          0.011494,
+          0.010034,
+          0.008839,
+          0.0075,
+          0.009714
+        ]
+      },
+      "holdout": {
+        "rmse": 0.012306911207145404,
+        "mae": 0.00977060145118824,
+        "r2": 0.3436920395311568,
+        "rmse_pct_of_std": 75.51312608938193,
+        "mae_pct_of_std": 59.95075831247595,
+        "n": 2092
+      },
+      "params": 212097,
+      "train_seconds": 1064.1,
+      "device": "cuda",
+      "backend": null,
+      "vram": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_gb": 4.29,
+        "peak_allocated_gb": 1.301,
+        "peak_reserved_gb": 1.69
+      },
+      "severed_holdout": null
+    },
+    "cnn_hybrid": {
+      "display": "CNN + tabular (hybrid)",
+      "phase": 4,
+      "spatial": {
+        "rmse": 0.012573341407720847,
+        "mae": 0.009814075989234504,
+        "r2": 0.40476345410220227,
+        "rmse_pct_of_std": 77.14789674722105,
+        "mae_pct_of_std": 60.217510726457704,
+        "n": 10489,
+        "rmse_mean": 0.012553241054592074,
+        "mae_mean": 0.00981383800400641,
+        "r2_mean": 0.3763563891625098,
+        "rmse_std": 0.0007063349867872542,
+        "mae_std": 0.000543618247195264,
+        "r2_std": 0.12608017531474394,
+        "per_fold_r2": [
+          0.5938,
+          0.2973,
+          0.3471,
+          0.4195,
+          0.224
+        ],
+        "per_fold_rmse": [
+          0.011632,
+          0.013211,
+          0.01316,
+          0.011755,
+          0.013009
+        ]
+      },
+      "random": {
+        "rmse": 0.008517687635908315,
+        "mae": 0.006531309258142869,
+        "r2": 0.7268308884447197,
+        "rmse_pct_of_std": 52.26309100750425,
+        "mae_pct_of_std": 40.075009174725984,
+        "n": 10489,
+        "rmse_mean": 0.008446167006246643,
+        "mae_mean": 0.006531406740575431,
+        "r2_mean": 0.7269750123099818,
+        "rmse_std": 0.0011024189259034494,
+        "mae_std": 0.0009912715681464962,
+        "r2_std": 0.068218774615315,
+        "per_fold_r2": [
+          0.7635,
+          0.6604,
+          0.8264,
+          0.7432,
+          0.6412
+        ],
+        "per_fold_rmse": [
+          0.007941,
+          0.009634,
+          0.006789,
+          0.008162,
+          0.009705
+        ]
+      },
+      "holdout": {
+        "rmse": 0.012044257966213454,
+        "mae": 0.009328095972089553,
+        "r2": 0.3714068631694668,
+        "rmse_pct_of_std": 73.90153021723786,
+        "mae_pct_of_std": 57.23561951964702,
+        "n": 2092
+      },
+      "params": 217921,
+      "train_seconds": 1504.7,
+      "device": "cuda",
+      "backend": null,
+      "vram": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_gb": 4.29,
+        "peak_allocated_gb": 1.301,
+        "peak_reserved_gb": 1.69
+      },
+      "severed_holdout": null
+    }
+  },
+  "comparisons": [
+    {
+      "model": "gnn",
+      "display": "GraphSAGE (spatial graph)",
+      "holdout_r2": 0.23652673565455373,
+      "delta_holdout_r2": -0.03398269121686426,
+      "spatial_r2": 0.2353835462410232,
+      "delta_spatial_r2": -0.2123297120805564,
+      "spatial_r2_std": 0.07866347759002582,
+      "beats_holdout_beyond_noise": false,
+      "also_better_on_spatial_cv": false,
+      "clear_win": false
+    },
+    {
+      "model": "cnn_image",
+      "display": "CNN (image patches)",
+      "holdout_r2": 0.3436920395311568,
+      "delta_holdout_r2": 0.0731826126597388,
+      "spatial_r2": 0.19676672443761578,
+      "delta_spatial_r2": -0.2509465338839638,
+      "spatial_r2_std": 0.1411941615892101,
+      "beats_holdout_beyond_noise": false,
+      "also_better_on_spatial_cv": false,
+      "clear_win": false
+    },
+    {
+      "model": "cnn_hybrid",
+      "display": "CNN + tabular (hybrid)",
+      "holdout_r2": 0.3714068631694668,
+      "delta_holdout_r2": 0.10089743629804881,
+      "spatial_r2": 0.40476345410220227,
+      "delta_spatial_r2": -0.04294980421937733,
+      "spatial_r2_std": 0.12608017531474394,
+      "beats_holdout_beyond_noise": true,
+      "also_better_on_spatial_cv": false,
+      "clear_win": false
+    }
+  ],
+  "protocol": {
+    "data": {
+      "rows_input": 11229,
+      "rows_dropped": 740,
+      "rows_modelled": 10489,
+      "dropped_pct": 6.590079259061358,
+      "n_features": 24,
+      "features": [
+        "ndvi_point",
+        "ndvi_mean_100m",
+        "ndvi_std_100m",
+        "ndbi_point",
+        "ndbi_mean_100m",
+        "ndbi_std_100m",
+        "ndwi_point",
+        "ndwi_mean_100m",
+        "ndwi_std_100m",
+        "lst_point_c",
+        "lst_mean_100m_c",
+        "lst_std_100m_c",
+        "albedo_point",
+        "albedo_mean_100m",
+        "albedo_std_100m",
+        "building_count_200m",
+        "building_area_frac_200m",
+        "building_height_mean_200m",
+        "building_height_max_200m",
+        "building_height_n_200m",
+        "dist_to_water_m",
+        "dist_to_park_m",
+        "dist_to_major_road_m",
+        "elevation_m"
+      ],
+      "nan_by_column": {
+        "ndvi_point": 712,
+        "ndbi_point": 712,
+        "albedo_point": 712,
+        "ndwi_point": 712,
+        "building_height_max_200m": 28,
+        "building_height_mean_200m": 28,
+        "ndbi_std_100m": 8,
+        "ndbi_mean_100m": 8,
+        "ndvi_std_100m": 8,
+        "ndvi_mean_100m": 8,
+        "ndwi_std_100m": 8,
+        "ndwi_mean_100m": 8,
+        "albedo_std_100m": 8,
+        "albedo_mean_100m": 8
+      },
+      "target_std": 0.01629771119868378,
+      "target_mean": 1.0002523430743635,
+      "target_min": 0.956121565,
+      "target_max": 1.046035939
+    },
+    "blocking": {
+      "block_size_m": 500.0,
+      "n_blocks": 165,
+      "points_per_block_median": 62.0,
+      "points_per_block_min": 2,
+      "points_per_block_max": 188,
+      "median_nearest_train_m_random": 6.887548212774,
+      "median_nearest_train_m_spatial": 158.52816453467818
+    },
+    "holdout_points": 2092
+  }
+}

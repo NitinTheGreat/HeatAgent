@@ -156,18 +156,23 @@ def main() -> int:
 
     order = [k for k in ("mean", "linear", "rf", "xgboost",
                          "cnn_image", "cnn_hybrid", "gnn") if k in rows]
+    nan = float("nan")
     for key in order:
         row = rows[key]
         s, h, r = row.get("spatial"), row.get("holdout"), row.get("random")
+        params = f"{row['params']:,}" if row.get("params") else "-"
+        seconds = f"{row['train_seconds']:.0f}" if row.get("train_seconds") else "-"
+        # Phase 3 only scored the holdout for the headline model, so the other
+        # baselines legitimately have no number here. Show that, don't print nan.
+        holdout = f"{h['r2']:.4f}" if h else "-"
         print(f"{row['display']:<28s} "
-              f"{(s['r2'] if s else float('nan')):>11.4f} "
+              f"{(s['r2'] if s else nan):>11.4f} "
               f"{(s.get('r2_std', 0) if s else 0):>7.4f} "
-              f"{(s['rmse'] if s else float('nan')):>13.6f} "
-              f"{(s['rmse_pct_of_std'] if s else float('nan')):>5.1f}% "
-              f"{(h['r2'] if h else float('nan')):>11.4f} "
-              f"{(r['r2'] if r else float('nan')):>10.4f} "
-              f"{(f'{row['params']:,}' if row.get('params') else '—'):>10s} "
-              f"{(f'{row['train_seconds']:.0f}' if row.get('train_seconds') else '—'):>8s}")
+              f"{(s['rmse'] if s else nan):>13.6f} "
+              f"{(s['rmse_pct_of_std'] if s else nan):>5.1f}% "
+              f"{holdout:>11s} "
+              f"{(r['r2'] if r else nan):>10.4f} "
+              f"{params:>10s} {seconds:>8s}")
 
     # ---- verdict ----------------------------------------------------------
     baseline = rows[BASELINE]
@@ -177,31 +182,62 @@ def main() -> int:
     print(f"\nNoise floor (mean fold-to-fold R2 spread): ±{noise_floor:.4f}")
     print(f"A difference smaller than that is not a result.\n")
 
+    # Two tests, and they can disagree. The held-out neighbourhoods are one
+    # contiguous draw with no error bar; spatial CV is five draws and is the
+    # better-powered estimate. Switching a downstream model is not free, so the
+    # bar is winning on the single-draw test *and* not losing on the averaged
+    # one. A model that wins one and loses the other is a tie, and saying so is
+    # the result — picking whichever test flatters the newer model is not.
     contenders = {k: v for k, v in rows.items() if v["phase"] == 4 and v.get("holdout")}
     verdict_rows = []
     for key, row in contenders.items():
         delta_hold = row["holdout"]["r2"] - base_hold
         delta_spatial = row["spatial"]["r2"] - base_spatial
-        beats = delta_hold > noise_floor
+        beats_holdout = delta_hold > noise_floor
+        wins_spatial = delta_spatial > 0
         verdict_rows.append({
             "model": key, "display": row["display"],
             "holdout_r2": row["holdout"]["r2"], "delta_holdout_r2": delta_hold,
             "spatial_r2": row["spatial"]["r2"], "delta_spatial_r2": delta_spatial,
-            "beats_baseline_beyond_noise": bool(beats),
+            "spatial_r2_std": row["spatial"].get("r2_std"),
+            "beats_holdout_beyond_noise": bool(beats_holdout),
+            "also_better_on_spatial_cv": bool(wins_spatial),
+            "clear_win": bool(beats_holdout and wins_spatial),
         })
-        status = ("BEATS baseline beyond noise" if beats
-                  else "within noise of / below baseline")
-        print(f"  {row['display']:<28s} holdout R2 {row['holdout']['r2']:+.4f} "
-              f"({delta_hold:+.4f} vs XGBoost)  ->  {status}")
+        if beats_holdout and wins_spatial:
+            status = "CLEAR WIN — better on both tests"
+        elif beats_holdout:
+            status = "MIXED — wins the holdout, loses the 5-fold average"
+        else:
+            status = "within noise of / below baseline"
+        print(f"  {row['display']:<28s} holdout {row['holdout']['r2']:+.4f} "
+              f"({delta_hold:+.4f})  spatial {row['spatial']['r2']:+.4f} "
+              f"({delta_spatial:+.4f})  ->  {status}")
 
-    winners = [v for v in verdict_rows if v["beats_baseline_beyond_noise"]]
+    winners = [v for v in verdict_rows if v["clear_win"]]
+    mixed = [v for v in verdict_rows if v["beats_holdout_beyond_noise"] and not v["clear_win"]]
+
     if winners:
         best = max(winners, key=lambda v: v["holdout_r2"])
-        verdict = (f"{best['display']} beats the XGBoost baseline on held-out "
-                   f"neighbourhoods by {best['delta_holdout_r2']:+.4f} R2, which exceeds "
-                   f"the ±{noise_floor:.4f} fold-to-fold noise. Recommend switching the "
-                   f"downstream model for Phases 5-7.")
+        verdict = (f"{best['display']} beats XGBoost on held-out neighbourhoods by "
+                   f"{best['delta_holdout_r2']:+.4f} R2 (beyond the ±{noise_floor:.4f} "
+                   f"fold-to-fold noise) and is also ahead on the 5-fold spatial average. "
+                   f"Recommend switching the downstream model for Phases 5-7.")
         recommended = best["model"]
+    elif mixed:
+        best = max(mixed, key=lambda v: v["delta_holdout_r2"])
+        verdict = (
+            f"Mixed evidence. {best['display']} beats XGBoost on the held-out "
+            f"neighbourhoods by {best['delta_holdout_r2']:+.4f} R2, which does exceed the "
+            f"±{noise_floor:.4f} fold-to-fold noise — but on the 5-fold spatial average, "
+            f"the better-powered estimate, it is {abs(best['delta_spatial_r2']):.4f} R2 "
+            f"BEHIND, and its fold spread (±{best['spatial_r2_std']:.4f}) is roughly twice "
+            f"XGBoost's. One contiguous holdout draw carries no error bar of its own, so a "
+            f"single-draw win that the averaged estimate contradicts is not enough to "
+            f"justify switching. XGBoost remains the working model for Phases 5-7, and "
+            f"{best['display']} is a genuine contender worth re-testing against repeated "
+            f"holdout draws before any switch.")
+        recommended = BASELINE
     else:
         verdict = (f"No deep model beats XGBoost on held-out neighbourhoods by more than "
                    f"the ±{noise_floor:.4f} fold-to-fold noise. The added complexity is "

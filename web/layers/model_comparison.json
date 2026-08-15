@@ -1,0 +1,93 @@
+{
+ "noise_floor_r2": 0.09486280859487571,
+ "verdict": "Mixed evidence. CNN + tabular (hybrid) beats XGBoost on the held-out neighbourhoods by +0.1009 R2, which does exceed the \u00b10.0949 fold-to-fold noise \u2014 but on the 5-fold spatial average, the better-powered estimate, it is 0.0429 R2 BEHIND, and its fold spread (\u00b10.1261) is roughly twice XGBoost's. One contiguous holdout draw carries no error bar of its own, so a single-draw win that the averaged estimate contradicts is not enough to justify switching. XGBoost remains the working model for Phases 5-7, and CNN + tabular (hybrid) is a genuine contender worth re-testing against repeated holdout draws before any switch.",
+ "recommended_downstream_model": "xgboost",
+ "baseline": "xgboost",
+ "target_std": 0.01629771119868378,
+ "models": {
+  "mean": {
+   "display": "Mean predictor",
+   "phase": 3,
+   "spatial_r2": -0.010640466733311982,
+   "spatial_r2_std": 0.02981857955558903,
+   "spatial_rmse": 0.016383408355902452,
+   "spatial_rmse_pct": 100.52582326545088,
+   "random_r2": -0.00017707024758717438,
+   "holdout_r2": null,
+   "params": null,
+   "train_seconds": null
+  },
+  "linear": {
+   "display": "Linear regression",
+   "phase": 3,
+   "spatial_r2": 0.22762036105942884,
+   "spatial_r2_std": 0.08021516421244465,
+   "spatial_rmse": 0.01432258217360214,
+   "spatial_rmse_pct": 87.88094229304323,
+   "random_r2": 0.32846341644553056,
+   "holdout_r2": null,
+   "params": null,
+   "train_seconds": null
+  },
+  "rf": {
+   "display": "Random forest",
+   "phase": 3,
+   "spatial_r2": 0.40599549787168054,
+   "spatial_r2_std": 0.08450865852192861,
+   "spatial_rmse": 0.012560322271650637,
+   "spatial_rmse_pct": 77.06801352980793,
+   "random_r2": 0.94136366728296,
+   "holdout_r2": null,
+   "params": null,
+   "train_seconds": null
+  },
+  "xgboost": {
+   "display": "XGBoost (Phase 3 baseline)",
+   "phase": 3,
+   "spatial_r2": 0.4477132583215796,
+   "spatial_r2_std": 0.05851521434090112,
+   "spatial_rmse": 0.012111229201501048,
+   "spatial_rmse_pct": 74.31245439224105,
+   "random_r2": 0.8016031463017815,
+   "holdout_r2": 0.270509426871418,
+   "params": null,
+   "train_seconds": 333.5
+  },
+  "gnn": {
+   "display": "GraphSAGE (spatial graph)",
+   "phase": 4,
+   "spatial_r2": 0.2353835462410232,
+   "spatial_r2_std": 0.07866347759002582,
+   "spatial_rmse": 0.014250421107793582,
+   "spatial_rmse_pct": 87.43817978916061,
+   "random_r2": 0.5245140547390441,
+   "holdout_r2": 0.23652673565455373,
+   "params": 22145,
+   "train_seconds": 40.7
+  },
+  "cnn_image": {
+   "display": "CNN (image patches)",
+   "phase": 4,
+   "spatial_r2": 0.19676672443761578,
+   "spatial_r2_std": 0.1411941615892101,
+   "spatial_rmse": 0.014605847443394725,
+   "spatial_rmse_pct": 89.6190100888173,
+   "random_r2": 0.6524487911725603,
+   "holdout_r2": 0.3436920395311568,
+   "params": 212097,
+   "train_seconds": 1064.1
+  },
+  "cnn_hybrid": {
+   "display": "CNN + tabular (hybrid)",
+   "phase": 4,
+   "spatial_r2": 0.40476345410220227,
+   "spatial_r2_std": 0.12608017531474394,
+   "spatial_rmse": 0.012573341407720847,
+   "spatial_rmse_pct": 77.14789674722105,
+   "random_r2": 0.7268308884447197,
+   "holdout_r2": 0.3714068631694668,
+   "params": 217921,
+   "train_seconds": 1504.7
+  }
+ }
+}
