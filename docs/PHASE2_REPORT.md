@@ -1,8 +1,8 @@
 # HeatAgent — Phase 2 Report: Feature Engineering
 
-**Generated:** 15 August 2026, 12:53 · **Runtime:** 104.4s · **Cache:** 20 hits / 0 misses (100% hit rate)
+**Generated:** 15 August 2026, 15:16 · **Runtime:** 6.2s · **Cache:** 2 hits / 0 misses (100% hit rate)
 
-Feature matrix: **11,229 rows x 26 columns** (22 engineered features + 4 original)  
+Feature matrix: **11,229 rows x 28 columns** (24 engineered features + 4 original)  
 Output: `data/processed/features.csv`
 
 > **Scope.** This phase produces features only. No model has been trained, tuned, or evaluated — that is Phase 3. Nothing here is a prediction.
@@ -18,11 +18,6 @@ Output: `data/processed/features.csv`
 
 **Scenes actually used**
 
-- Sentinel-2: `S2A_MSIL2A_20210731T153911_R011_T18TWL_20210801T071615` — 2021-07-31, scene cloud 4.81%, cloud over the AOI 6.57%
-- Landsat: `LC08_L2SP_014032_20210826_02_T1` (landsat-8) — 2021-08-26, scene cloud 8.84%, cloud over the AOI 0.41%, AOI coverage 100.0%, **+33 days** from the traverse (selection stage: `widened`)
-- Buildings: 106,369 footprints, 106,192 carrying a roof height
-- OSM water: 472 polygons (natural=water, waterway=riverbank)
-- OSM parks: 1,558 polygons (leisure=park, landuse=recreation_ground)
 
 ## 2. Extraction parameters
 
@@ -66,6 +61,8 @@ Scene-level cloud cover describes a scene ~100-180 km across and says very littl
 | `building_height_n_200m` | int64 | 11,229 | 0 | 386 | 111.8 | 71.19 |
 | `dist_to_water_m` | float64 | 11,229 | 3.238 | 2389 | 785.2 | 511.3 |
 | `dist_to_park_m` | float64 | 11,229 | 0 | 679 | 135.7 | 124.3 |
+| `dist_to_major_road_m` | float64 | 11,229 | 0.001136 | 429.9 | 67.12 | 83.8 |
+| `elevation_m` | float64 | 11,229 | 0 | 91.27 | 25.11 | 15.18 |
 
 ## 4. Missing data and failures
 
@@ -74,22 +71,20 @@ Scene-level cloud cover describes a scene ~100-180 km across and says very littl
 - Columns with any NaN:
   - `ndvi_point`: 712 (6.34%)
   - `ndbi_point`: 712 (6.34%)
-  - `albedo_point`: 712 (6.34%)
   - `ndwi_point`: 712 (6.34%)
+  - `albedo_point`: 712 (6.34%)
   - `building_height_mean_200m`: 28 (0.25%)
   - `building_height_max_200m`: 28 (0.25%)
-  - `ndbi_std_100m`: 8 (0.07%)
-  - `ndbi_mean_100m`: 8 (0.07%)
   - `ndvi_std_100m`: 8 (0.07%)
   - `ndvi_mean_100m`: 8 (0.07%)
+  - `ndwi_mean_100m`: 8 (0.07%)
+  - `ndbi_std_100m`: 8 (0.07%)
+  - `ndbi_mean_100m`: 8 (0.07%)
+  - `ndwi_std_100m`: 8 (0.07%)
   - `albedo_mean_100m`: 8 (0.07%)
   - `albedo_std_100m`: 8 (0.07%)
-  - `ndwi_std_100m`: 8 (0.07%)
-  - `ndwi_mean_100m`: 8 (0.07%)
 
-**Failures and fallbacks logged during the run**
-
-- `landsat_lst`: preferred window 2021-07-15/2021-07-31 at <20% cloud yielded no usable Landsat 8/9 scene; fell back to 'widened' (+33 days offset)
+No tile, download, or extraction failures were recorded.
 
 ## 5. Correlation with UHI Index
 
@@ -101,12 +96,12 @@ Top 10 features by absolute Pearson correlation:
 | 2 | `lst_point_c` | +0.3887 | 11,229 | — | — |
 | 3 | `dist_to_water_m` | +0.3030 | 11,229 | positive | as expected |
 | 4 | `ndbi_mean_100m` | +0.2823 | 11,221 | positive | as expected |
-| 5 | `building_height_mean_200m` | -0.2748 | 11,201 | — | — |
-| 6 | `albedo_mean_100m` | +0.2709 | 11,221 | negative | **SIGN VIOLATION** |
-| 7 | `ndvi_mean_100m` | -0.2651 | 11,221 | negative | as expected |
-| 8 | `ndwi_mean_100m` | +0.2545 | 11,221 | — | — |
-| 9 | `ndvi_point` | -0.2285 | 10,517 | negative | as expected |
-| 10 | `ndwi_point` | +0.2279 | 10,517 | — | — |
+| 5 | `elevation_m` | -0.2820 | 11,229 | — | — |
+| 6 | `building_height_mean_200m` | -0.2748 | 11,201 | — | — |
+| 7 | `albedo_mean_100m` | +0.2709 | 11,221 | negative | **SIGN VIOLATION** |
+| 8 | `ndvi_mean_100m` | -0.2651 | 11,221 | negative | as expected |
+| 9 | `ndwi_mean_100m` | +0.2545 | 11,221 | — | — |
+| 10 | `ndvi_point` | -0.2285 | 10,517 | negative | as expected |
 
 **Sign checks that did not hold**
 
@@ -117,7 +112,7 @@ Full matrix: `docs/feature_correlation.png`
 
 ## 6. Known limitations
 
-1. **Landsat LST is 33 days off the ground traverse (after it).** Every Landsat 8/9 overpass of NYC inside the brief's 2021-07-15..31 window is 76-100% clouded over the AOI; the only sub-20% scenes in that window are Landsat 7, which carries no ST_B10 thermal band and has SLC-off scan gaps. The selector therefore widened its window and took the clearest usable scene. LST here describes the *spatial pattern* of surface heat, not conditions on the afternoon the readings were taken.
+1. **No usable Landsat scene was found**, so LST columns are entirely NaN.
 2. **Single-scene selection.** Each satellite feature comes from one overpass rather than a multi-date composite, so transient conditions on that day — haze, a wet surface, low sun angle — propagate into every feature derived from it.
 3. **Sentinel-2 and Landsat are different days**, so NDVI/NDBI/albedo and LST are not simultaneous with each other either.
 4. **Building heights are not universal.** Footprints without a recorded roof height are excluded from the height statistics rather than imputed; `building_height_n_200m` records how many contributed to each point.

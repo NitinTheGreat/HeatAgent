@@ -28,7 +28,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from features import albedo, buildings, config as cfg, landsat_lst, osm_proximity  # noqa: E402
-from features import sentinel2_indices  # noqa: E402
+from features import extra_features, sentinel2_indices  # noqa: E402
 from features.common import CACHE, ModuleResult  # noqa: E402
 
 MODULES = [
@@ -37,6 +37,7 @@ MODULES = [
     ("albedo", albedo),
     ("buildings", buildings),
     ("osm_proximity", osm_proximity),
+    ("extra_features", extra_features),
 ]
 
 ORIGINAL_COLUMNS = ["datetime", "Longitude", "Latitude", "UHI Index"]
@@ -51,6 +52,9 @@ EXPECTED_SIGNS = {
     "albedo_point": -1, "albedo_mean_100m": -1,
     "building_area_frac_200m": +1,
     "dist_to_water_m": +1,
+    # Closer to a major road should mean more traffic waste heat and more
+    # asphalt thermal mass, so distance should rise as the index falls.
+    "dist_to_major_road_m": -1,
 }
 
 # A tripwire is only useful if it keeps firing. Where a violation has been
@@ -396,6 +400,8 @@ def main() -> int:
     results: list[ModuleResult] = []
     feature_columns: list[str] = []
 
+    carried: list[str] = []
+
     for name, module in selected:
         print(f"[{name}]")
         module_started = time.time()
@@ -413,7 +419,26 @@ def main() -> int:
         results.append(result)
         print(f"  done in {time.time() - module_started:.1f}s\n")
 
+    # With --only, carry forward the columns the skipped modules produced last
+    # time. Without this a partial run silently rewrites features.csv with just
+    # the selected modules' output, dropping every other feature.
+    if args.only and cfg.FEATURES_CSV.exists():
+        previous = pd.read_csv(cfg.FEATURES_CSV)
+        if len(previous) != len(frame):
+            print(f"WARNING: previous features.csv has {len(previous):,} rows but this "
+                  f"run has {len(frame):,} — not carrying columns forward.\n")
+        else:
+            for column in previous.columns:
+                if column in ORIGINAL_COLUMNS or column in feature_columns:
+                    continue
+                frame[column] = previous[column].to_numpy()
+                carried.append(column)
+            if carried:
+                print(f"Carried forward {len(carried)} column(s) from the previous "
+                      f"features.csv (their modules were not selected this run)")
+
     # --- merge on the original rows, original columns first ------------------
+    feature_columns = carried + feature_columns
     ordered = [c for c in ORIGINAL_COLUMNS if c in frame.columns] + feature_columns
     frame = frame[ordered]
 

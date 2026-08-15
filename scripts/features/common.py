@@ -151,9 +151,19 @@ def _rowcol(da: xr.DataArray, lons: np.ndarray, lats: np.ndarray):
     return row, col
 
 
+MAX_BUFFER_RADIUS_PX = 512  # guardrail: a disc wider than this is a unit mistake
+
+
 def _disc_offsets(resolution_m: float, radius_m: float):
     """Integer (dy, dx) offsets of every pixel whose centre lies in the disc."""
     r_px = max(1, int(np.ceil(radius_m / resolution_m)))
+    if r_px > MAX_BUFFER_RADIUS_PX:
+        # Reached only if a raster's pixel size is not in metres. Without this
+        # the mgrid below silently tries to allocate terabytes.
+        raise ValueError(
+            f"buffer radius {radius_m} m is {r_px} px at {resolution_m} m/px — "
+            "the raster's units are probably degrees, not metres"
+        )
     dy, dx = np.mgrid[-r_px:r_px + 1, -r_px:r_px + 1]
     inside = (dy.astype(float) ** 2 + dx.astype(float) ** 2) * resolution_m ** 2 <= radius_m ** 2
     return dy[inside].ravel(), dx[inside].ravel()
@@ -170,7 +180,14 @@ def sample_with_buffer(
     Returns (point_value, buffer_mean, buffer_std), each an array of length
     len(lons). Points outside the raster, and buffer pixels that fall outside
     it or are masked, contribute NaN rather than raising.
+
+    `radius_m` is metres, so a raster whose pixels are degrees (a DEM served in
+    EPSG:4326, say) is reprojected to the metric CRS first. Sampling it as-is
+    would read the radius as 100 *degrees* worth of pixels.
     """
+    if da.rio.crs is not None and da.rio.crs.is_geographic:
+        da = da.rio.reproject(cfg.METRIC_CRS)
+
     arr = np.asarray(da.values, dtype="float64")
     height, width = arr.shape
     row_f, col_f = _rowcol(da, np.asarray(lons), np.asarray(lats))

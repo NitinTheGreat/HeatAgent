@@ -17,3 +17,8 @@ tqdm                 # progress bars for the long extraction loops
 
 # Added now for Phase 3, unused in Phase 2
 scikit-learn
+
+# Phase 3 — modeling
+xgboost              # gradient-boosted trees, the headline baseline
+shap                 # feature attribution for the trained model
+joblib               # model serialisation
