@@ -1,0 +1,249 @@
+{
+  "model": "xgboost_baseline",
+  "model_path": "models/xgb_baseline.joblib",
+  "n_rows_explained": 10489,
+  "base_value": 0.999169647693634,
+  "caveat": "SHAP explains the model, not the city. Correlated features share credit according to what the model leaned on, which is not the same as physical causation. The albedo columns are additionally confounded by building shadow (Phase 2 finding) and must not be read as surface reflectivity.",
+  "features": [
+    {
+      "feature": "building_height_mean_200m",
+      "mean_abs_shap": 0.004851404577493668,
+      "share": 0.1946064435106803,
+      "rank": 1,
+      "direction": -0.6438000180271588,
+      "effect": "cooler",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "elevation_m",
+      "mean_abs_shap": 0.002637260826304555,
+      "share": 0.1057895588420109,
+      "rank": 2,
+      "direction": -0.6722552259810364,
+      "effect": "cooler",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "dist_to_major_road_m",
+      "mean_abs_shap": 0.002511397236958146,
+      "share": 0.10074073945394671,
+      "rank": 3,
+      "direction": -0.6017825327811306,
+      "effect": "cooler",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "building_height_max_200m",
+      "mean_abs_shap": 0.001901984098367393,
+      "share": 0.07629509250048305,
+      "rank": 4,
+      "direction": -0.07946574589156291,
+      "effect": "mixed",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "building_area_frac_200m",
+      "mean_abs_shap": 0.001300015370361507,
+      "share": 0.0521480663371046,
+      "rank": 5,
+      "direction": 0.8759723354557072,
+      "effect": "hotter",
+      "actionable": true,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "ndbi_mean_100m",
+      "mean_abs_shap": 0.0012472737580537796,
+      "share": 0.05003241973779986,
+      "rank": 6,
+      "direction": 0.7619901056131222,
+      "effect": "hotter",
+      "actionable": true,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "building_count_200m",
+      "mean_abs_shap": 0.0012100677704438567,
+      "share": 0.04853996022212489,
+      "rank": 7,
+      "direction": -0.6164780724532626,
+      "effect": "cooler",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "dist_to_water_m",
+      "mean_abs_shap": 0.0011234997073188424,
+      "share": 0.045067418895738454,
+      "rank": 8,
+      "direction": 0.38552343145659895,
+      "effect": "hotter",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "dist_to_park_m",
+      "mean_abs_shap": 0.0011042443802580237,
+      "share": 0.04429502181813237,
+      "rank": 9,
+      "direction": 0.6535756041339128,
+      "effect": "hotter",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "ndvi_mean_100m",
+      "mean_abs_shap": 0.000986637780442834,
+      "share": 0.03957741854307387,
+      "rank": 10,
+      "direction": -0.6318278947889107,
+      "effect": "cooler",
+      "actionable": true,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "building_height_n_200m",
+      "mean_abs_shap": 0.0009525438072159886,
+      "share": 0.03820979257644042,
+      "rank": 11,
+      "direction": -0.6401671413467325,
+      "effect": "cooler",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "albedo_mean_100m",
+      "mean_abs_shap": 0.0008749899570830166,
+      "share": 0.03509884218797889,
+      "rank": 12,
+      "direction": 0.7996149959879694,
+      "effect": "hotter",
+      "actionable": true,
+      "shadow_confounded": true
+    },
+    {
+      "feature": "albedo_std_100m",
+      "mean_abs_shap": 0.0008189716609194875,
+      "share": 0.03285175658343334,
+      "rank": 13,
+      "direction": -0.8488767100224259,
+      "effect": "cooler",
+      "actionable": true,
+      "shadow_confounded": true
+    },
+    {
+      "feature": "lst_mean_100m_c",
+      "mean_abs_shap": 0.0007231950876303017,
+      "share": 0.029009830394486718,
+      "rank": 14,
+      "direction": 0.6249299811710289,
+      "effect": "hotter",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "ndwi_std_100m",
+      "mean_abs_shap": 0.0005499629769474268,
+      "share": 0.022060897477566573,
+      "rank": 15,
+      "direction": 0.8434046911903222,
+      "effect": "hotter",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "ndvi_std_100m",
+      "mean_abs_shap": 0.0004286117327865213,
+      "share": 0.01719308370023152,
+      "rank": 16,
+      "direction": 0.6879383134887925,
+      "effect": "hotter",
+      "actionable": true,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "ndbi_std_100m",
+      "mean_abs_shap": 0.0004117753996979445,
+      "share": 0.016517720750843817,
+      "rank": 17,
+      "direction": -0.39093570465057814,
+      "effect": "cooler",
+      "actionable": true,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "lst_point_c",
+      "mean_abs_shap": 0.0003912784159183502,
+      "share": 0.015695516572171987,
+      "rank": 18,
+      "direction": 0.6378399446819945,
+      "effect": "hotter",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "lst_std_100m_c",
+      "mean_abs_shap": 0.0003898389986716211,
+      "share": 0.015637776619414095,
+      "rank": 19,
+      "direction": -0.06739983223402723,
+      "effect": "mixed",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "ndwi_mean_100m",
+      "mean_abs_shap": 0.00022093304141890258,
+      "share": 0.008862380524599027,
+      "rank": 20,
+      "direction": -0.14668901270599013,
+      "effect": "cooler",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "ndvi_point",
+      "mean_abs_shap": 8.323825022671372e-05,
+      "share": 0.003338971133395229,
+      "rank": 21,
+      "direction": -0.3064307763287183,
+      "effect": "cooler",
+      "actionable": true,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "ndbi_point",
+      "mean_abs_shap": 8.308808173751459e-05,
+      "share": 0.0033329473612806566,
+      "rank": 22,
+      "direction": -0.17752780915052843,
+      "effect": "cooler",
+      "actionable": true,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "ndwi_point",
+      "mean_abs_shap": 6.618338375119492e-05,
+      "share": 0.002654842061837792,
+      "rank": 23,
+      "direction": 0.5970513633641941,
+      "effect": "hotter",
+      "actionable": false,
+      "shadow_confounded": false
+    },
+    {
+      "feature": "albedo_point",
+      "mean_abs_shap": 6.091532850405201e-05,
+      "share": 0.0024435223338109247,
+      "rank": 24,
+      "direction": -0.3166104062354967,
+      "effect": "cooler",
+      "actionable": true,
+      "shadow_confounded": true
+    }
+  ]
+}

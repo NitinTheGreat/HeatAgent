@@ -30,3 +30,9 @@ data/raw/satellite/
 data/raw/osm/
 data/raw/buildings/
 data/processed/cache/
+
+# Phase 3: trained model artefacts (regenerate with scripts/model/train_baseline.py)
+models/
+!data/processed/model_data.csv
+!data/processed/point_predictions.csv
+!data/processed/prediction_grid.csv
