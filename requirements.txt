@@ -1,3 +1,19 @@
-pandas>=2.0
-numpy>=1.24
-matplotlib>=3.7
+# Phase 1 — data handling and plotting
+pandas
+numpy
+matplotlib
+
+# Phase 2 — satellite / GIS feature engineering
+pystac-client        # STAC catalogue search (Microsoft Planetary Computer)
+planetary-computer   # signs Planetary Computer asset URLs (no account needed)
+rioxarray            # xarray accessor for geospatial rasters
+xarray               # labelled N-d arrays
+rasterio             # raster I/O (ships GDAL in its wheel on Windows)
+geopandas            # vector GIS dataframes
+shapely              # geometry primitives
+pyproj               # CRS transforms (pulled in by geopandas; pinned explicitly)
+requests             # plain HTTP fetches (OSM, building footprints)
+tqdm                 # progress bars for the long extraction loops
+
+# Added now for Phase 3, unused in Phase 2
+scikit-learn
