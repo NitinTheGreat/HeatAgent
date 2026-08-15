@@ -1,0 +1,24 @@
+# Python virtualenv
+.venv/
+venv/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Large raw data — regenerate with scripts/fetch_dataset.py
+# The primary UHI training CSV (~600 KB) IS tracked so the repo is
+# reproducible without network access; any other raw CSV is ignored.
+data/raw/*.csv
+!data/raw/uhi_training.csv
+
+# Derived artifacts
+data/processed/*
+!data/processed/.gitkeep
