@@ -277,11 +277,39 @@ and records which path it took.
 
 See [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md) for the comparison table and the verdict.
 
+### 6. Build the cooling plan (Phase 5)
+
+```bash
+python -m scripts.recommend.hotspots            # 554 hotspots + per-cell drivers
+python -m scripts.recommend.applicability       # what is physically possible where
+python -m scripts.recommend.optimize --sweep    # allocate $1M-$25M, 3 strategies
+python -m scripts.recommend.export_web          # dashboard layers
+python -m scripts.recommend.verify_constraints  # 9 constraint checks, exits non-zero on failure
+```
+
+Nothing is retrained — the Phase 3 model is loaded from `models/xgb_baseline.joblib` and used
+as-is.
+
+**Hotspots are ranked by percentile, never by an absolute index cut.** The model compresses
+toward the mean, so a fixed threshold would select on values it cannot produce faithfully. A
+percentile only assumes correct ordering.
+
+**Albedo features cannot reach a recommendation.** Phase 2 showed `albedo_*` encodes building
+shadow, not reflectivity. A guard raises on any such reference, enforced at catalogue import
+and again on every feature read during screening. `verify_constraints` proves it rather than
+asserting it.
+
+**Cooling values are provisional placeholders** until Phase 6, which replaces one function —
+`optimize.default_cooling_estimate` — and nothing else.
+
+See [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md) for the catalogue with cited costs, the
+budget sweep, and the finding that only ~18% of a hotspot's modelled heat is actionable.
+
 ---
 
 ## Viewing the map
 
-### 6. Serve the page
+### 7. Serve the page
 
 **No API key, token, or account is needed.** The basemap is CARTO's dark tile set, which is
 free to use with attribution, and every library loads from a public CDN. Nothing to sign up
@@ -361,8 +389,8 @@ the measurement vehicle drove down that street.
 | 2 | Feature engineering from satellite and GIS sources | complete — [`docs/PHASE2_REPORT.md`](docs/PHASE2_REPORT.md) |
 | 3 | Baseline predictive model, spatial evaluation, SHAP | complete — [`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md) |
 | 4 | Deep-learning benchmark (CNN, hybrid, GNN) vs the baseline | complete — [`docs/PHASE4_REPORT.md`](docs/PHASE4_REPORT.md) |
-| 5 | Cooling-intervention recommendations | not started |
-| 6 | Impact and cost estimation | not started |
+| 5 | Hotspot detection and cooling recommendations | complete — [`docs/PHASE5_REPORT.md`](docs/PHASE5_REPORT.md) |
+| 6 | Quantified impact estimation | not started |
 | 7 | Agent layer | not started |
 
 **How to read the Phase 3 numbers.** The headline is **R² = 0.448** under spatially blocked
