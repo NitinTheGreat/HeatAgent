@@ -1,0 +1,74 @@
+HeatAgent — Phase 1 EDA
+=======================
+Source file: data/raw/uhi_training.csv
+
+1. Shape, columns, dtypes
+-------------------------
+Shape: 11,229 rows x 4 columns
+
+column        dtype           non-null
+Longitude     float64           11,229
+Latitude      float64           11,229
+datetime      str               11,229
+UHI Index     float64           11,229
+
+2. Missing values per column
+----------------------------
+Longitude            0  (0.00%)
+Latitude             0  (0.00%)
+datetime             0  (0.00%)
+UHI Index            0  (0.00%)
+
+No missing values anywhere.
+
+3. UHI Index summary statistics
+-------------------------------
+count             11,229
+min             0.956122
+max             1.046036
+mean            1.000001
+median          1.000237
+std             0.016238
+range           0.089914
+
+Percentiles:
+  p1        0.965137
+  p5        0.973600
+  p25       0.988577
+  p50       1.000237
+  p75       1.011176
+  p95       1.026322
+  p99       1.037141
+
+4. Spatial extent (bounding box)
+--------------------------------
+Latitude : 40.758792 to 40.859497  (span 0.100705 deg)
+Longitude: -73.994457 to -73.879458  (span 0.114998 deg)
+Centroid : 40.808800, -73.933927
+
+CONFIRMED: bounding box falls inside the NYC Bronx/Manhattan envelope (lat 40.6-41.0, lon -74.2--73.7).
+
+5. Temporal extent
+------------------
+Earliest: 2021-07-24 15:01:00
+Latest  : 2021-07-24 15:59:00
+Distinct timestamps: 59
+Distinct calendar dates: 1 (2021-07-24)
+Unparseable timestamps: 0
+
+6. Data quality checks
+----------------------
+Fully duplicated rows: 0
+Rows sharing a lat/lon pair with an earlier row: 0
+
+IQR outlier fence: [0.954679, 1.045074]
+Points outside the fence: 11 (0.10%)
+Non-positive UHI Index values: 0
+Values below 1.0 (cooler than city mean): 5,533
+Values above 1.0 (warmer than city mean): 5,696
+
+7. Outputs written
+------------------
+docs/uhi_index_distribution.png   histogram, 60 bins
+web/data.json                     11,229 points, uhi_index rounded to 4 dp
+docs/eda_summary.txt              this report
