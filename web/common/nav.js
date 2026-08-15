@@ -16,7 +16,7 @@
     { file: "index.html",           label: "Overview",           ready: true },
     { file: "phase1_dataset.html",  label: "Phase 1 · Dataset",  ready: true },
     { file: "phase2_features.html", label: "Phase 2 · Features", ready: true },
-    { file: "phase3_model.html",    label: "Phase 3 · Model",    ready: false },
+    { file: "phase3_model.html",    label: "Phase 3 · Model",    ready: true },
     { file: "phase4_agent.html",    label: "Phase 4 · Agent",    ready: false }
   ];
 
