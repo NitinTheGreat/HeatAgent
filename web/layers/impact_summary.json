@@ -1,0 +1,222 @@
+{
+ "is_estimate_not_measurement": true,
+ "framing": "These are literature-derived estimates transferred from studies in other cities. Nothing here has been deployed or validated in this study area. The system prioritises where intervention is most cost-effective; it does not predict realised cooling outcomes.",
+ "conversion": {
+  "degc_per_index_unit": 66.64922801642014,
+  "ci95_low": 63.88110469292416,
+  "ci95_high": 69.41735133991611,
+  "intercept_degc": -26.12934795132727,
+  "r2": 0.17516499997761914,
+  "n": 10489,
+  "stderr": 1.4123078181101927,
+  "relative_ci_width": 0.08306542793906034,
+  "caveat": "Slope is degC of SURFACE temperature (satellite LST, +33 days) per unit of an AIR temperature index (ground traverse). Surface temperature varies more than air temperature, so this slope likely OVERSTATES degC of air temperature per index unit. Direction of bias is known; magnitude is not."
+ },
+ "actionable_share": 0.182,
+ "ceiling_bind_rate_pct": 46.907388833166166,
+ "most_influential_assumption": "cost_pocket_park_low",
+ "dominant_stable": false,
+ "coefficients": {
+  "tree_canopy": {
+   "low": 0.07,
+   "central": 0.3,
+   "high": 0.8,
+   "units": "degC per +0.10 canopy fraction",
+   "label": "Air-temperature cooling per +10% tree canopy cover",
+   "spread_ratio": 11.4
+  },
+  "cool_roof": {
+   "low": 0.3,
+   "central": 0.61,
+   "high": 0.9,
+   "units": "degC per +0.10 albedo",
+   "label": "Air-temperature cooling per +0.1 roof albedo",
+   "spread_ratio": 3.0
+  },
+  "green_roof": {
+   "low": 0.0,
+   "central": 0.1,
+   "high": 0.35,
+   "units": "degC per +0.10 of roof area converted",
+   "label": "Street-level air-temperature cooling per +0.1 roof-area fraction greened",
+   "spread_ratio": null
+  },
+  "cool_pavement": {
+   "low": 0.08,
+   "central": 0.15,
+   "high": 0.5,
+   "units": "degC per +0.10 albedo",
+   "label": "Air-temperature cooling per +0.1 pavement albedo",
+   "spread_ratio": 6.2
+  },
+  "pocket_park": {
+   "low": 0.0,
+   "central": 0.3,
+   "high": 1.0,
+   "units": "degC within the treated cell per 1,000 m2 converted",
+   "label": "Local air-temperature cooling from converting 1,000 m2 to vegetated open space",
+   "spread_ratio": null
+  }
+ },
+ "colours": {
+  "street_trees": "#4a9e6a",
+  "cool_roof": "#7fb0d8",
+  "green_roof": "#2e7d5b",
+  "cool_pavement": "#c9a227",
+  "pocket_park": "#8e6bb5"
+ },
+ "totals": {
+  "1000000": {
+   "naive": {
+    "cells": 553,
+    "selections": 553,
+    "cost_usd": 1000000.96,
+    "degc_low": 1.4658499999999997,
+    "degc_central": 6.20097,
+    "degc_high": 16.44815,
+    "index_low": 0.0211176,
+    "index_central": 0.0930391,
+    "index_high": 0.2574827,
+    "capped_pct": 0.0
+   },
+   "greedy": {
+    "cells": 62,
+    "selections": 62,
+    "cost_usd": 999430.19,
+    "degc_low": 7.103282955520801,
+    "degc_central": 14.440645342628939,
+    "degc_high": 21.366028866453654,
+    "index_low": 0.10232735446116789,
+    "index_central": 0.21666637999999985,
+    "index_high": 0.2457798799999999,
+    "capped_pct": 75.80645161290323
+   },
+   "optimized": {
+    "cells": 61,
+    "selections": 61,
+    "cost_usd": 999920.0599999999,
+    "degc_low": 7.1253729555208025,
+    "degc_central": 14.488305342628939,
+    "degc_high": 21.37616886645365,
+    "index_low": 0.10264565446116788,
+    "index_central": 0.2173814799999999,
+    "index_high": 0.2452906799999999,
+    "capped_pct": 77.04918032786885
+   }
+  },
+  "5000000": {
+   "naive": {
+    "cells": 553,
+    "selections": 553,
+    "cost_usd": 4999999.27,
+    "degc_low": 6.6316,
+    "degc_central": 28.060070000000003,
+    "degc_high": 74.43815,
+    "index_low": 0.095533,
+    "index_central": 0.42101,
+    "index_high": 1.1652608,
+    "capped_pct": 0.0
+   },
+   "greedy": {
+    "cells": 245,
+    "selections": 245,
+    "cost_usd": 4999560.02,
+    "degc_low": 25.54996969984631,
+    "degc_central": 51.951696055824954,
+    "degc_high": 76.65001909807032,
+    "index_low": 0.3680641551062341,
+    "index_central": 0.7794795399999996,
+    "index_high": 0.7794795399999996,
+    "capped_pct": 100.0
+   },
+   "optimized": {
+    "cells": 254,
+    "selections": 254,
+    "cost_usd": 4999822.289999999,
+    "degc_low": 26.255523633006412,
+    "degc_central": 53.3862840535181,
+    "degc_high": 78.76662089809714,
+    "index_low": 0.3782276117702976,
+    "index_central": 0.8010040599999995,
+    "index_high": 0.8289132599999995,
+    "capped_pct": 94.48818897637796
+   }
+  },
+  "10000000": {
+   "naive": {
+    "cells": 553,
+    "selections": 553,
+    "cost_usd": 9999998.54,
+    "degc_low": 11.6879980332988,
+    "degc_central": 49.640306001176214,
+    "degc_high": 131.88892409997607,
+    "index_low": 0.16837167166844183,
+    "index_central": 0.74479754,
+    "index_high": 2.0613052400000003,
+    "capped_pct": 0.3616636528028933
+   },
+   "greedy": {
+    "cells": 453,
+    "selections": 453,
+    "cost_usd": 9997189.97,
+    "degc_low": 42.5840403776638,
+    "degc_central": 86.58778476696477,
+    "degc_high": 127.75238113080282,
+    "index_low": 0.6134523124096305,
+    "index_central": 1.2991562199999993,
+    "index_high": 1.2991562199999993,
+    "capped_pct": 100.0
+   },
+   "optimized": {
+    "cells": 459,
+    "selections": 462,
+    "cost_usd": 9999770.669999998,
+    "degc_low": 42.96087502990018,
+    "degc_central": 87.34196850184658,
+    "degc_high": 129.12958135893422,
+    "index_low": 0.6188805244328995,
+    "index_central": 1.3104724399999994,
+    "index_high": 1.343672851438163,
+    "capped_pct": 96.32034632034632
+   }
+  },
+  "25000000": {
+   "naive": {
+    "cells": 553,
+    "selections": 553,
+    "cost_usd": 25000001.880000003,
+    "degc_low": 20.083228532640774,
+    "degc_central": 85.62008671534693,
+    "degc_high": 227.83515266892547,
+    "index_low": 0.28931180263773454,
+    "index_central": 1.2846368,
+    "index_high": 2.6966203999999996,
+    "capped_pct": 40.14466546112116
+   },
+   "greedy": {
+    "cells": 552,
+    "selections": 1507,
+    "cost_usd": 24997754.490000002,
+    "degc_low": 43.41991009348978,
+    "degc_central": 99.82502203404803,
+    "degc_high": 207.52213929293953,
+    "index_low": 0.6254929726619001,
+    "index_central": 1.4977679199999994,
+    "index_high": 2.7746419988692357,
+    "capped_pct": 33.97478433974784
+   },
+   "optimized": {
+    "cells": 552,
+    "selections": 1522,
+    "cost_usd": 24997887.73,
+    "degc_low": 43.40925973355754,
+    "degc_central": 100.11164269793585,
+    "degc_high": 208.46385386054078,
+    "index_low": 0.6253390544719679,
+    "index_central": 1.5020691999999998,
+    "index_high": 2.8101839573279355,
+    "capped_pct": 32.78580814717477
+   }
+  }
+ }
+}
