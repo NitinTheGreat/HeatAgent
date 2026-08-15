@@ -112,7 +112,7 @@ Full provenance: `data/raw/DATA_SOURCES.md`.
 
 ---
 
-# Phase 1.1 — Mapbox upgrade
+# Phase 1.1 — dark-theme visualization refresh
 
 **Date:** 15 August 2026 · **Scope:** frontend only. The data pipeline
 (`fetch_dataset.py`, `eda.py`) and every Phase 1 figure are untouched; `web/index.html` is
@@ -120,71 +120,65 @@ the only file whose behaviour changed.
 
 ## What changed
 
-`web/index.html` was moved off Leaflet/OSM onto **Mapbox GL JS 3.13.0** with the
-`mapbox://styles/mapbox/dark-v11` base style, for a darker and more presentation-ready
-look. `data.json` is converted in-browser to a GeoJSON `FeatureCollection` and used as a
-single source for two layers:
+The viewer was rebuilt around a dark presentation theme, which makes the warm end of the
+heat ramp carry far better in a projected room than the original light layout did.
 
-- **Heatmap** — Mapbox GL's native `type: "heatmap"` (no plugin). `heatmap-weight` is
-  driven by the UHI Index normalized 0–1 across the dataset min/max; `heatmap-color` is an
-  `interpolate` expression over `heatmap-density`, transparent at zero density and running
-  blue → yellow → orange → red.
-- **Points** — `type: "circle"`, small radius, colored by the same ramp on the same
-  `interpolate` expression, with a click popup giving exact latitude, longitude, UHI Index,
-  and percentage departure from the city-wide mean.
+An interim revision of this phase used Mapbox GL JS on the `dark-v11` style. **That has been
+removed**: Mapbox requires a per-user access token, which turned out not to be obtainable
+here, and a map that cannot load is worse than a plainer map that always does. Nothing in
+the repository now needs an API key, token, or account of any kind.
 
-A toggle switches between the two. The stats panel moved from a row above the map into a
-floating dark card overlaying the map's top-left corner, and the Chart.js histogram was
-restyled for the dark theme — bars carry the same ramp as the map, so one color scale
-explains the whole page.
+The page runs on **Leaflet 1.9.4 + leaflet.heat 0.2.0**, with **CARTO's `dark_all` tile
+set** as the basemap — free to use with attribution and requiring no signup. `data.json`
+feeds two layers:
 
-**One deviation worth stating.** The brief specified a blue → yellow → orange → red heatmap
-ramp and "the same red/blue scale" for the points. Those are resolved into a *single* ramp
-used everywhere, so the legend explains both layers. That ramp reaches yellow from blue
-through a pale bridge rather than through cyan/green: a green band would be a hue the data
-does not mean, and the pale step lands almost exactly on the 1.00 city-mean, which reads
-naturally as the pivot between cooler and warmer.
+- **Heatmap** — `leaflet.heat`, on a blue → yellow → orange → red ramp.
+- **Points** — one canvas-rendered circle per reading on the same ramp, with a click popup
+  giving exact latitude, longitude, UHI Index, and percentage departure from the city mean.
+
+A toggle switches between them. The stats panel is a floating dark card over the map's
+top-left corner; the Chart.js histogram below the map is dark-themed and carries the same
+ramp as the map, so one color scale explains the whole page.
+
+Two choices are worth recording:
+
+- **The ramp reaches yellow from blue through a pale bridge, not through cyan/green.** A
+  green band would be a hue the data does not mean, and the pale step lands almost exactly
+  on the 1.00 city-mean, which reads naturally as the pivot between cooler and warmer.
+- **The heat layer is weighted by each reading's rise above the median, not by the raw
+  min–max normalized value.** A heat layer accumulates weight per pixel, so with points
+  spaced evenly along traverse routes, sampling density swamped the signal and every route
+  rendered one flat colour regardless of temperature. Weighting above the median makes
+  brightness track heat rather than how often the vehicle drove there.
 
 ## No build step — confirmed
 
-Still one self-contained static HTML file. Verified served with
-`python -m http.server 8000` from `web/` and loaded in headless Chrome: no npm, no bundler,
-no framework, no backend, and no new project dependencies. Mapbox GL JS and Chart.js are
-CDN `<script>` tags, both pinned with SRI hashes.
+Still one self-contained static HTML file. Verified served with `python -m http.server 8000`
+from `web/`: no npm, no bundler, no framework, no backend, no API key, and no new project
+dependencies. Leaflet, leaflet.heat and Chart.js are CDN `<script>` tags, all three pinned
+with SRI hashes.
 
-## Fallback handling — confirmed working
+## Rendering — confirmed
 
-Tested by loading the page as committed, with `MAPBOX_TOKEN` left at
-`"REPLACE_WITH_YOUR_TOKEN"`:
+Loaded in headless Chrome against the local server and inspected. Both map views render:
 
-- The map area is replaced by a clear message — *"Add your free Mapbox token at the top of
-  this file to load the map. Get one at mapbox.com"* — followed by four numbered steps
-  (sign up → copy the **Default public token** → paste over the placeholder → reload).
-- No blank map, no broken canvas, no console-only error.
-- The histogram, the legend, and the stats panel (11,229 / 0.9561 / 1.0000 / 1.0460) still
-  render, because they depend on `data.json` rather than on Mapbox. A missing token costs
-  the basemap, not the page.
+- **Heatmap view** — the traverse routes read yellow-to-orange with distinct red cores in
+  the central Bronx and near the northern tip of Manhattan.
+- **Points view** — all 11,229 circles draw, with cool blues through lower and western
+  Manhattan and warm oranges across the Bronx.
+- **Toggle** switches cleanly and updates the button state and caption; `?view=points`
+  deep-links to the points layer.
+- **Stats panel** (11,229 / 0.9561 / 1.0000 / 1.0460), **legend**, and **histogram** all
+  populate from `data.json`; the zoom control sits clear of the stats card.
 
-Three further failure paths were given the same treatment and verified: an **invalid or
-revoked token** (Mapbox's 401 is caught in the map's `error` handler and reported as
-*"Mapbox rejected that access token"* rather than a blank tile grid), **`data.json` missing
-or the page opened over `file://`**, and **the CDN libraries being unreachable**.
+Unlike the withdrawn Mapbox revision, this is verified end-to-end — there is no token
+gate standing between the page and a rendered map, so nothing about the map is left
+untested.
 
-## Testing caveat — read this
+Two failure paths keep their explicit on-page notices instead of a blank rectangle:
+`data.json` missing or the page opened over `file://`, and the CDN libraries being
+unreachable.
 
-The page was tested **with the placeholder token and with a deliberately invalid `pk.`
-token only.** This report cannot embed a real personal Mapbox token, so:
+The scope note from Phase 1 is unchanged: no feature engineering, no ML model, no satellite
+imagery, and no agent logic — this phase changed presentation only.
 
-- **Verified:** the page loads, the libraries load, `data.json` parses, the histogram and
-  stats panel render, the layer-toggle buttons are present and wired, and both the
-  missing-token and rejected-token paths display correctly. The invalid-token test confirms
-  the Mapbox code path genuinely executes — the library initialized, constructed the map,
-  and issued an authenticated style request that came back 401.
-- **Not verified end-to-end:** the rendered dark basemap, the heatmap layer, and the circle
-  points drawing on screen. Those require a valid token, and Mapbox refuses to serve style
-  or tile data without one.
-
-The layer definitions follow Mapbox GL's documented expression syntax, but **anyone
-presenting this should paste in their token and load the page once beforehand** rather than
-trusting it live. The scope note from Phase 1 is unchanged: no feature engineering, no ML
-model, no satellite imagery, and no agent logic — this phase changed presentation only.

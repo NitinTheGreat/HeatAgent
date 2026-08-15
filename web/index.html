@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HeatAgent — NYC Urban Heat Island Index</title>
 
-<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.13.0/mapbox-gl.css"
-      integrity="sha256-8p6+yyCBwNgtPP/pwFlC4ZMHCxiA9GSZG25t8KPg60c=" crossorigin="anonymous">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
 <style>
   :root {
-    /* Dark theme — tuned to sit under mapbox/dark-v11 without competing with it. */
+    /* Dark theme — tuned to sit under the CARTO dark basemap without competing. */
     --page:       #0e1117;
     --surface:    #171b22;
     --surface-2:  #1e232c;
@@ -21,8 +21,8 @@
     --muted:      #8b929e;
 
     /* Shared value ramp: blue (cool) -> yellow -> orange -> red (hot).
-       The map heatmap, the map points, the legend, and the histogram all read
-       from these same stops, so one visual scale explains the whole page.
+       The heatmap, the points, the legend, and the histogram all read from
+       these same stops, so one visual scale explains the whole page.
        Blue reaches yellow through a pale bridge rather than through cyan/green:
        a green band would be a hue the data does not mean, and the pale step
        lands almost exactly on the 1.00 city-mean, which reads as the pivot. */
@@ -84,16 +84,28 @@
   .toggle button + button { border-left: 1px solid var(--border); }
   .toggle button:hover { background: #262c36; color: var(--ink); }
   .toggle button[aria-pressed="true"] { background: var(--ink); color: #0e1117; font-weight: 500; }
-  .toggle button:focus-visible { outline: 2px solid var(--ramp-2); outline-offset: -2px; }
+  .toggle button:focus-visible { outline: 2px solid var(--ramp-3); outline-offset: -2px; }
 
   /* ---- map ---- */
   .map-shell { position: relative; }
   #map { height: 560px; background: #12161d; }
-  .mapboxgl-canvas:focus { outline: none; }
+  .leaflet-container { font: inherit; background: #12161d; }
+
+  /* Leaflet chrome, darkened to match the page. */
+  .leaflet-control-attribution {
+    background: rgba(14, 17, 23, 0.82) !important;
+    color: var(--muted) !important;
+    font-size: 10.5px;
+  }
+  .leaflet-control-attribution a { color: var(--ink-2) !important; }
+  .leaflet-bar a {
+    background: #1b2029; color: var(--ink-2); border-bottom-color: #2a303a;
+  }
+  .leaflet-bar a:hover { background: #262c36; color: var(--ink); }
 
   /* Stats panel — floating card over the top-left of the map. */
   .stats-panel {
-    position: absolute; top: 14px; left: 14px; z-index: 2;
+    position: absolute; top: 14px; left: 14px; z-index: 900;
     background: rgba(16, 20, 27, 0.88);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -102,7 +114,7 @@
     padding: 13px 15px 12px;
     min-width: 186px;
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
-    pointer-events: none;
+    pointer-events: none;   /* never steals a drag from the map underneath */
   }
   .stats-panel h3 {
     margin: 0 0 10px; font-size: 10.5px; font-weight: 600;
@@ -133,15 +145,15 @@
   .chart-box { position: relative; height: 310px; }
 
   /* ---- popup ---- */
-  .mapboxgl-popup-content {
+  .leaflet-popup-content-wrapper {
     background: #171b22; color: var(--ink);
     border: 1px solid #333a45; border-radius: 8px;
-    padding: 11px 14px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
-    font: inherit;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
   }
-  .mapboxgl-popup-close-button { color: var(--muted); font-size: 17px; padding: 2px 7px; }
-  .mapboxgl-popup-close-button:hover { background: transparent; color: var(--ink); }
-  .mapboxgl-popup-tip { display: none; }
+  .leaflet-popup-content { margin: 11px 14px; font: inherit; }
+  .leaflet-popup-tip { background: #171b22; border: 1px solid #333a45; }
+  .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+  .leaflet-container a.leaflet-popup-close-button:hover { color: var(--ink); background: transparent; }
   .uhi-popup { font-variant-numeric: tabular-nums; font-size: 12.5px; line-height: 1.65; }
   .uhi-popup .value { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
   .uhi-popup .delta { color: var(--ink-2); }
@@ -151,36 +163,21 @@
     margin-right: 7px; vertical-align: middle;
   }
 
-  /* ---- notices (token missing, data missing, library blocked) ---- */
+  /* ---- notices (data missing, libraries blocked) ---- */
   .notice {
     display: flex; align-items: center; justify-content: center;
     height: 560px; padding: 32px; text-align: center;
-    background:
-      radial-gradient(ellipse at 50% 40%, #1b212b 0%, #12161d 70%);
+    background: radial-gradient(ellipse at 50% 40%, #1b212b 0%, #12161d 70%);
   }
   .notice-inner { max-width: 46ch; }
   .notice-icon { font-size: 26px; line-height: 1; margin-bottom: 14px; opacity: 0.85; }
   .notice h3 { margin: 0 0 9px; font-size: 16px; font-weight: 600; color: var(--ink); }
   .notice p { margin: 0 0 9px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
   .notice p:last-child { margin-bottom: 0; }
-  .notice a { color: var(--ramp-2); }
-  .notice code, .steps code {
+  .notice code {
     background: #232932; color: #d8dde5; padding: 1.5px 6px; border-radius: 4px;
     font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-  .steps {
-    margin: 14px 0 0; padding: 0; list-style: none;
-    text-align: left; font-size: 13px; color: var(--ink-2);
-  }
-  .steps li { padding: 5px 0 5px 26px; position: relative; line-height: 1.55; }
-  .steps li::before {
-    content: counter(step); counter-increment: step;
-    position: absolute; left: 0; top: 5px;
-    width: 18px; height: 18px; border-radius: 50%;
-    background: #2a313c; color: var(--ink-2);
-    font-size: 10.5px; font-weight: 600; text-align: center; line-height: 18px;
-  }
-  .steps { counter-reset: step; }
 
   footer { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
   footer a { color: var(--ink-2); }
@@ -244,15 +241,17 @@
   </section>
 
   <footer>
-    Basemap © <a href="https://www.mapbox.com/about/maps/">Mapbox</a> ©
-    <a href="https://www.openstreetmap.org/about/">OpenStreetMap</a>.
+    Basemap © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors,
+    tiles © <a href="https://carto.com/attributions">CARTO</a>.
     Ground data: CAPA Strategies (see <code>data/raw/DATA_SOURCES.md</code>).
   </footer>
 
 </div>
 
-<script src="https://api.mapbox.com/mapbox-gl-js/v3.13.0/mapbox-gl.js"
-        integrity="sha256-e83CuTiNUQxiCl28xkcDV7J6MGCgU3/AyimooJDvpSI=" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"
+        integrity="sha256-65UqrlgGoRAnKfKRuriH3eeDrOhZgZo1SCenduc+SGo=" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
         integrity="sha256-0q+JdOlScWOHcunpUk21uab1jW7C1deBQARHtKMcaB4=" crossorigin="anonymous"></script>
 
@@ -260,26 +259,14 @@
 (function () {
   "use strict";
 
-  /* ------------------------------------------------------------------ *
-   *  MAPBOX ACCESS TOKEN — paste yours below.
-   *
-   *  The map will not load until you do. Getting one is free and takes
-   *  about a minute; no credit card is required:
-   *
-   *    1. Sign up at https://account.mapbox.com/auth/signup/
-   *    2. Open your account dashboard at https://account.mapbox.com/
-   *    3. Under "Access tokens", copy the token labelled
-   *       "Default public token" (it starts with  pk.  )
-   *    4. Paste it between the quotes below, replacing the placeholder.
-   *
-   *  This is a *public* token — it is meant to be visible in client-side
-   *  code. Do not paste a secret token (one starting with  sk.  ) here.
-   *  Mapbox's free tier covers far more map loads than a demo needs.
-   * ------------------------------------------------------------------ */
-  const MAPBOX_TOKEN = "REPLACE_WITH_YOUR_TOKEN";
+  /* No API key, token, or account is needed anywhere on this page.
+     The basemap is CARTO's dark tile set, which is free to use with
+     attribution; Leaflet, leaflet.heat and Chart.js are plain CDN scripts. */
+  var TILE_URL = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
+  var TILE_ATTRIB =
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
+    '&copy; <a href="https://carto.com/attributions">CARTO</a>';
 
-  var PLACEHOLDER = "REPLACE_WITH_YOUR_TOKEN";
-  var MAP_STYLE = "mapbox://styles/mapbox/dark-v11";
   var MIDPOINT = 1.0;   // UHI Index 1.0 == city-wide mean temperature
 
   // The one value ramp used by the heatmap, the points, the legend and the
@@ -291,27 +278,12 @@
   // ---- notices ---------------------------------------------------------
   // Anything that stops the map from drawing replaces the map box with an
   // explanation, rather than leaving a blank rectangle or a console-only error.
-  // keepStats: the data itself loaded fine and the panel still tells the truth
-  // (a missing token costs you the basemap, not the numbers).
-  function notice(icon, title, bodyHtml, keepStats) {
+  function notice(icon, title, bodyHtml) {
     mapEl.className = "notice";
-    mapEl.removeAttribute("style");
     mapEl.innerHTML =
       '<div class="notice-inner"><div class="notice-icon">' + icon + "</div>" +
       "<h3>" + title + "</h3>" + bodyHtml + "</div>";
-    document.getElementById("stats-panel").hidden = !keepStats;
-  }
-
-  function tokenNotice() {
-    notice("🗺️", "Add your free Mapbox token at the top of this file to load the map.",
-      '<p>Get one at <a href="https://account.mapbox.com/auth/signup/" target="_blank" rel="noopener">mapbox.com</a> — ' +
-      "it is free and takes about a minute.</p>" +
-      '<ol class="steps">' +
-        '<li>Sign up at <a href="https://account.mapbox.com/auth/signup/" target="_blank" rel="noopener">mapbox.com</a>.</li>' +
-        '<li>Open your <a href="https://account.mapbox.com/" target="_blank" rel="noopener">account dashboard</a> and copy the <strong>Default public token</strong> (it starts with <code>pk.</code>).</li>' +
-        "<li>Open <code>web/index.html</code>, find <code>const MAPBOX_TOKEN</code> near the bottom, and paste the token in place of <code>REPLACE_WITH_YOUR_TOKEN</code>.</li>" +
-        "<li>Reload this page.</li>" +
-      "</ol>", true);
+    document.getElementById("stats-panel").hidden = true;
   }
 
   // ---- helpers ---------------------------------------------------------
@@ -323,8 +295,7 @@
     ];
   }
 
-  // Sample the shared ramp at t in [0, 1] — used for the histogram bars and
-  // the popup swatch, so they match what Mapbox interpolates on the map.
+  // Sample the shared ramp at t in [0, 1].
   function rampColor(t) {
     t = Math.max(0, Math.min(1, t));
     var seg = 1 / (RAMP.length - 1);
@@ -338,9 +309,9 @@
   }
 
   // ---- boot ------------------------------------------------------------
-  if (typeof mapboxgl === "undefined" || typeof Chart === "undefined") {
+  if (typeof L === "undefined" || typeof L.heatLayer === "undefined" || typeof Chart === "undefined") {
     notice("🔌", "Could not load the map libraries.",
-      "<p>Mapbox GL JS and Chart.js are loaded from a CDN, so this page needs an " +
+      "<p>Leaflet, leaflet.heat and Chart.js are loaded from a CDN, so this page needs an " +
       "internet connection the first time it opens. Check your connection and reload.</p>");
     return;
   }
@@ -396,205 +367,119 @@
     document.getElementById("lg-hi").textContent = max.toFixed(3);
 
     buildHistogram(points, min, span, normalize);
-
-    // The histogram and stats are independent of Mapbox, so they are built
-    // first — a missing token costs you the map, not the whole page.
-    if (!MAPBOX_TOKEN || MAPBOX_TOKEN === PLACEHOLDER) {
-      tokenNotice();
-      return;
-    }
-
-    buildMap(points, min, max, span, normalize);
+    buildMap(points, normalize, [[minLat, minLon], [maxLat, maxLon]]);
   }
 
   // ---- map -------------------------------------------------------------
-  function buildMap(points, min, max, span, normalize) {
-    mapboxgl.accessToken = MAPBOX_TOKEN;
+  function buildMap(points, normalize, bounds) {
+    var map = L.map("map", {
+      preferCanvas: true,
+      scrollWheelZoom: false,   // page scrolls past the map instead of zooming it
+      zoomControl: false        // re-added on the right, clear of the stats card
+    });
+    L.control.zoom({ position: "topright" }).addTo(map);
 
-    // GeoJSON FeatureCollection: uhi_index carried raw, plus a 0-1 normalised
-    // copy so the style expressions can read a fixed domain.
-    var geojson = {
-      type: "FeatureCollection",
-      features: points.map(function (p) {
-        return {
-          type: "Feature",
-          geometry: { type: "Point", coordinates: [p.lon, p.lat] },
-          properties: { uhi_index: p.uhi_index, uhi_norm: normalize(p.uhi_index) }
-        };
-      })
-    };
+    L.tileLayer(TILE_URL, {
+      maxZoom: 20,
+      subdomains: "abcd",
+      attribution: TILE_ATTRIB
+    }).addTo(map);
 
-    var bounds = [
-      [Math.min.apply(null, points.map(function (p) { return p.lon; })),
-       Math.min.apply(null, points.map(function (p) { return p.lat; }))],
-      [Math.max.apply(null, points.map(function (p) { return p.lon; })),
-       Math.max.apply(null, points.map(function (p) { return p.lat; }))]
-    ];
+    // Left padding clears the floating stats card.
+    map.fitBounds(bounds, { paddingTopLeft: [200, 30], paddingBottomRight: [30, 30] });
+    document.getElementById("stats-panel").hidden = false;
 
-    var map;
-    try {
-      map = new mapboxgl.Map({
-        container: "map",
-        style: MAP_STYLE,
-        bounds: bounds,
-        fitBoundsOptions: { padding: { top: 40, bottom: 40, left: 210, right: 40 } },
-        attributionControl: true,
-        cooperativeGestures: false
-      });
-    } catch (err) {
-      notice("🗺️", "Mapbox GL JS could not start.", "<p>" + err.message + "</p>");
-      return;
+    // -- heatmap layer --------------------------------------------------
+    // A heat layer accumulates weight per pixel, so with points spaced evenly
+    // along traverse routes, density swamps the signal and the whole route
+    // renders one flat colour. Weighting by the reading's rise above the
+    // median fixes that: at-or-below-median points contribute almost nothing
+    // and hot ones contribute fully, so brightness tracks heat, not sampling.
+    var sorted = points.map(function (p) { return p.uhi_index; })
+                       .sort(function (a, b) { return a - b; });
+    var median = sorted[Math.floor(sorted.length * 0.5)];
+    var hot = sorted[Math.floor(sorted.length * 0.9)];
+    var hotSpan = (hot - median) || 1;
+
+    var heatLayer = L.heatLayer(
+      points.map(function (p) {
+        var w = (p.uhi_index - median) / hotSpan;
+        return [p.lat, p.lon, Math.max(0.02, Math.min(1, w))];
+      }),
+      {
+        radius: 15,
+        // blur below radius keeps peaks peaked — heavier blur flattened the
+        // hottest cores back down into the pale middle of the ramp. max below
+        // 1 lets those cores saturate through orange into red.
+        blur: 11,
+        minOpacity: 0.25,
+        max: 0.5,
+        gradient: {
+          0.12: RAMP[0],
+          0.30: RAMP[1],
+          0.48: RAMP[2],
+          0.66: RAMP[3],
+          0.83: RAMP[4],
+          1.00: RAMP[5]
+        }
+      }
+    );
+
+    // -- points layer ---------------------------------------------------
+    var renderer = L.canvas({ padding: 0.3 });
+    var pointLayer = L.layerGroup(points.map(function (p) {
+      var color = rampColor(normalize(p.uhi_index));
+      var delta = (p.uhi_index - MIDPOINT) * 100;
+
+      return L.circleMarker([p.lat, p.lon], {
+        renderer: renderer,
+        radius: 3.4,
+        // A near-black hairline keeps dense clusters from fusing into one blob
+        // against the dark basemap.
+        color: "#0e1117",
+        weight: 0.5,
+        opacity: 0.55,
+        fillColor: color,
+        fillOpacity: 0.9
+      }).bindPopup(
+        '<div class="uhi-popup">' +
+          '<div><span class="swatch" style="background:' + color + '"></span>' +
+          '<span class="value">' + p.uhi_index.toFixed(4) + "</span></div>" +
+          '<div class="delta">' + (delta >= 0 ? "+" : "") + delta.toFixed(2) +
+          "% vs city-wide mean</div>" +
+          '<div class="coords">' + p.lat.toFixed(5) + ", " + p.lon.toFixed(5) + "</div>" +
+        "</div>"
+      );
+    }));
+
+    heatLayer.addTo(map);
+
+    // -- layer toggle ---------------------------------------------------
+    var btnHeat = document.getElementById("btn-heat");
+    var btnPoints = document.getElementById("btn-points");
+    var note = document.getElementById("map-note");
+
+    function show(view) {
+      var heat = view === "heat";
+      if (heat) {
+        map.removeLayer(pointLayer);
+        heatLayer.addTo(map);
+        map.closePopup();
+        note.textContent = "Heat intensity weighted by UHI Index.";
+      } else {
+        map.removeLayer(heatLayer);
+        pointLayer.addTo(map);
+        note.textContent = "One circle per measurement point — click a point for its exact value.";
+      }
+      btnHeat.setAttribute("aria-pressed", String(heat));
+      btnPoints.setAttribute("aria-pressed", String(!heat));
     }
 
-    map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
-    map.addControl(new mapboxgl.FullscreenControl(), "top-right");
-    map.scrollZoom.disable();   // page scrolls past the map instead of zooming it
+    btnHeat.addEventListener("click", function () { show("heat"); });
+    btnPoints.addEventListener("click", function () { show("points"); });
 
-    // An invalid or revoked token surfaces here, not as a blank map. Mapbox
-    // fires this once per failed request, so tear the map down and latch.
-    var reported = false;
-    map.on("error", function (e) {
-      var msg = (e && e.error && e.error.message) || "";
-      if (reported || !/access token|401|Unauthorized|Not Authorized/i.test(msg)) return;
-      reported = true;
-      try { map.remove(); } catch (_) { /* already torn down */ }
-      notice("🔑", "Mapbox rejected that access token.",
-        "<p>Check that you pasted the <strong>Default public token</strong> " +
-        "(starting <code>pk.</code>) from your " +
-        '<a href="https://account.mapbox.com/" target="_blank" rel="noopener">Mapbox dashboard</a>, ' +
-        "with no stray spaces or quotes.</p>" +
-        '<p style="font-size:12px;opacity:0.75">Mapbox reported: ' + msg + "</p>", true);
-    });
-
-    map.on("load", function () {
-      document.getElementById("stats-panel").hidden = false;
-
-      map.addSource("uhi", { type: "geojson", data: geojson });
-
-      // -- heatmap layer ------------------------------------------------
-      map.addLayer({
-        id: "uhi-heat",
-        type: "heatmap",
-        source: "uhi",
-        paint: {
-          // Weight each point by its normalised UHI Index, so hotter readings
-          // contribute more to the accumulated density.
-          "heatmap-weight": [
-            "interpolate", ["linear"], ["get", "uhi_norm"],
-            0, 0.05,
-            1, 1
-          ],
-          "heatmap-intensity": [
-            "interpolate", ["linear"], ["zoom"],
-            10, 0.8,
-            16, 2.4
-          ],
-          // Blue -> cyan -> yellow -> orange -> red, transparent at zero density
-          // so the dark basemap shows through where there are no readings.
-          "heatmap-color": [
-            "interpolate", ["linear"], ["heatmap-density"],
-            0.00, "rgba(33, 102, 172, 0)",
-            0.12, RAMP[0],
-            0.30, RAMP[1],
-            0.48, RAMP[2],
-            0.66, RAMP[3],
-            0.83, RAMP[4],
-            1.00, RAMP[5]
-          ],
-          "heatmap-radius": [
-            "interpolate", ["linear"], ["zoom"],
-            10, 8,
-            13, 16,
-            16, 30
-          ],
-          "heatmap-opacity": [
-            "interpolate", ["linear"], ["zoom"],
-            14, 0.9,
-            16.5, 0.65
-          ]
-        }
-      });
-
-      // -- points layer -------------------------------------------------
-      map.addLayer({
-        id: "uhi-points",
-        type: "circle",
-        source: "uhi",
-        layout: { visibility: "none" },
-        paint: {
-          "circle-color": [
-            "interpolate", ["linear"], ["get", "uhi_norm"],
-            0.00, RAMP[0],
-            0.20, RAMP[1],
-            0.40, RAMP[2],
-            0.60, RAMP[3],
-            0.80, RAMP[4],
-            1.00, RAMP[5]
-          ],
-          "circle-radius": [
-            "interpolate", ["linear"], ["zoom"],
-            10, 1.8,
-            13, 3.2,
-            16, 6
-          ],
-          "circle-opacity": 0.9,
-          // A dark hairline keeps dense clusters from fusing into one blob.
-          "circle-stroke-width": 0.5,
-          "circle-stroke-color": "#0e1117",
-          "circle-stroke-opacity": 0.5
-        }
-      });
-
-      // -- popups -------------------------------------------------------
-      var popup = new mapboxgl.Popup({ closeButton: true, closeOnClick: true, offset: 10 });
-
-      map.on("click", "uhi-points", function (e) {
-        var f = e.features[0];
-        var v = f.properties.uhi_index;
-        var lon = f.geometry.coordinates[0];
-        var lat = f.geometry.coordinates[1];
-        var delta = (v - MIDPOINT) * 100;
-
-        popup
-          .setLngLat(f.geometry.coordinates.slice())
-          .setHTML(
-            '<div class="uhi-popup">' +
-              '<div><span class="swatch" style="background:' + rampColor(normalize(v)) + '"></span>' +
-              '<span class="value">' + v.toFixed(4) + "</span></div>" +
-              '<div class="delta">' + (delta >= 0 ? "+" : "") + delta.toFixed(2) +
-              "% vs city-wide mean</div>" +
-              '<div class="coords">' + lat.toFixed(5) + ", " + lon.toFixed(5) + "</div>" +
-            "</div>"
-          )
-          .addTo(map);
-      });
-
-      map.on("mouseenter", "uhi-points", function () { map.getCanvas().style.cursor = "pointer"; });
-      map.on("mouseleave", "uhi-points", function () { map.getCanvas().style.cursor = ""; });
-
-      // -- layer toggle -------------------------------------------------
-      var btnHeat = document.getElementById("btn-heat");
-      var btnPoints = document.getElementById("btn-points");
-      var note = document.getElementById("map-note");
-
-      function show(view) {
-        var heat = view === "heat";
-        map.setLayoutProperty("uhi-heat", "visibility", heat ? "visible" : "none");
-        map.setLayoutProperty("uhi-points", "visibility", heat ? "none" : "visible");
-        if (heat) popup.remove();
-        note.textContent = heat
-          ? "Heat intensity weighted by UHI Index."
-          : "One circle per measurement point — click a point for its exact value.";
-        btnHeat.setAttribute("aria-pressed", String(heat));
-        btnPoints.setAttribute("aria-pressed", String(!heat));
-      }
-
-      btnHeat.addEventListener("click", function () { show("heat"); });
-      btnPoints.addEventListener("click", function () { show("points"); });
-
-      // Deep link: ?view=points opens straight into the points layer.
-      if (new URLSearchParams(location.search).get("view") === "points") show("points");
-    });
+    // Deep link: ?view=points opens straight into the points layer.
+    if (new URLSearchParams(location.search).get("view") === "points") show("points");
   }
 
   // ---- histogram -------------------------------------------------------
