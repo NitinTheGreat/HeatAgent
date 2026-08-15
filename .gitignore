@@ -36,3 +36,7 @@ data/processed/cache/
 
 # Phase 3: trained model artefacts (regenerate with scripts/model/train_baseline.py)
 models/
+
+# Phase 4: extracted image patches and the graph (regenerate from cached rasters)
+data/processed/patches/
+data/processed/spatial_graph.npz

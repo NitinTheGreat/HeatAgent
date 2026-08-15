@@ -1,0 +1,87 @@
+{
+  "k": 8,
+  "max_edge_distance_m": 500.0,
+  "nodes": 10489,
+  "directed_edges": 93620,
+  "median_edge_length_m": 20.221561431884766,
+  "isolated_nodes": 0,
+  "per_fold": [
+    {
+      "edges_total": 93620,
+      "edges_crossing": 1538,
+      "crossing_fraction": 0.016428113650929287,
+      "edges_into_test_nodes": 18753,
+      "of_those_from_training": 769,
+      "test_node_inbound_from_training_fraction": 0.04100677224977337
+    },
+    {
+      "edges_total": 93620,
+      "edges_crossing": 1340,
+      "crossing_fraction": 0.014313180944242684,
+      "edges_into_test_nodes": 18734,
+      "of_those_from_training": 670,
+      "test_node_inbound_from_training_fraction": 0.03576385182021992
+    },
+    {
+      "edges_total": 93620,
+      "edges_crossing": 1598,
+      "crossing_fraction": 0.01706900234992523,
+      "edges_into_test_nodes": 18651,
+      "of_those_from_training": 799,
+      "test_node_inbound_from_training_fraction": 0.04283952603077583
+    },
+    {
+      "edges_total": 93620,
+      "edges_crossing": 1708,
+      "crossing_fraction": 0.01824396496475112,
+      "edges_into_test_nodes": 18658,
+      "of_those_from_training": 854,
+      "test_node_inbound_from_training_fraction": 0.04577125093793547
+    },
+    {
+      "edges_total": 93620,
+      "edges_crossing": 1540,
+      "crossing_fraction": 0.016449476607562488,
+      "edges_into_test_nodes": 18824,
+      "of_those_from_training": 770,
+      "test_node_inbound_from_training_fraction": 0.04090522736931577
+    }
+  ],
+  "mean_crossing_fraction": 0.01650074770348216,
+  "mean_test_inbound_from_training_fraction": 0.041257325681604076,
+  "holdout": {
+    "edges_total": 93620,
+    "edges_crossing": 974,
+    "crossing_fraction": 0.010403759880367442,
+    "edges_into_test_nodes": 18637,
+    "of_those_from_training": 487,
+    "test_node_inbound_from_training_fraction": 0.026130815045339914
+  },
+  "feature_names": [
+    "ndvi_point",
+    "ndvi_mean_100m",
+    "ndvi_std_100m",
+    "ndbi_point",
+    "ndbi_mean_100m",
+    "ndbi_std_100m",
+    "ndwi_point",
+    "ndwi_mean_100m",
+    "ndwi_std_100m",
+    "lst_point_c",
+    "lst_mean_100m_c",
+    "lst_std_100m_c",
+    "albedo_point",
+    "albedo_mean_100m",
+    "albedo_std_100m",
+    "building_count_200m",
+    "building_area_frac_200m",
+    "building_height_mean_200m",
+    "building_height_max_200m",
+    "building_height_n_200m",
+    "dist_to_water_m",
+    "dist_to_park_m",
+    "dist_to_major_road_m",
+    "elevation_m"
+  ],
+  "note": "The target is not a node feature and never travels along an edge. Cross-boundary edges still let a test node aggregate features from training nodes metres away, which is the adjacency spatial CV exists to break \u2014 train_gnn.py reports scores with these edges intact and with them severed."
+}
