@@ -40,3 +40,8 @@ models/
 # Phase 4: extracted image patches and the graph (regenerate from cached rasters)
 data/processed/patches/
 data/processed/spatial_graph.npz
+
+# Secrets — never commit. .env holds live API keys for the Phase 7.1 providers.
+.env
+.env.*
+!.env.example
