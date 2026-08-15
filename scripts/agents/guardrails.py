@@ -32,9 +32,11 @@ from dataclasses import dataclass, field
 from . import config as cfg
 from .provenance import Ledger
 
-# Numbers in prose. Excludes ordinals-in-words and bare years, and captures
-# thousands separators, decimals, and percentages.
-NUMBER_PATTERN = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\d+)(?![\w])")
+# Numbers in prose. Captures thousands separators, decimals, and an optional
+# leading minus — without the sign, a table cell reading "-30.2%" was checked as
+# "30.2" and failed against a ledger holding -30.2.
+NUMBER_PATTERN = re.compile(
+    r"(?<![\w.])(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+\.\d+|-?\d+)(?![\w])")
 
 # Numbers that are structural rather than claims: list markers, section numbers,
 # years, and the small integers used in ordinary prose ("the three strategies").
@@ -43,10 +45,24 @@ EXEMPT_LITERALS = {
     "2021", "2024", "2025", "2026", "100",
 }
 
-COOLING_CONTEXT = re.compile(
-    r"(cooling|cooler|reduction|degc|°c|celsius|drop)", re.IGNORECASE)
+# A cooling *magnitude* — a number carrying a temperature unit — not merely the
+# word "cooling". Scoping to the unit removes false positives on headings and on
+# sentences that mention cooling while quoting a budget.
+COOLING_MAGNITUDE = re.compile(
+    r"-?\d[\d.,]*\s*(?:deg\s?c|degc|°\s?c|celsius|index units?)", re.IGNORECASE)
 RANGE_MARKER = re.compile(
-    r"(\d[\d.,]*)\s*(?:-|–|—|to|and)\s*(\d[\d.,]*)|range|between|low.{0,12}high", re.IGNORECASE)
+    r"(\d[\d.,]*)\s*(?:-|–|—|to|and)\s*(\d[\d.,]*)|range|between|low.{0,12}high",
+    re.IGNORECASE)
+
+# Negation within a short window before a match. "nothing here has been measured
+# on the ground" is a disclaimer, not a claim of field validation, and counting
+# it as a violation would make the Phase 8 metric meaningless in the other
+# direction.
+NEGATION = re.compile(
+    r"\b(no|not|nothing|never|none|without|cannot|can't|does not|do not|"
+    r"doesn't|don't|rather than|instead of|is not|are not|has not|have not)\b",
+    re.IGNORECASE)
+NEGATION_WINDOW = 90
 
 
 @dataclass
@@ -116,24 +132,34 @@ def numeric_fidelity(text: str, ledger: Ledger) -> tuple[list[Violation], int, i
 # (b) range enforcement
 # ---------------------------------------------------------------------------
 def range_enforcement(text: str) -> list[Violation]:
-    """A cooling figure must be accompanied by its range in the same sentence."""
+    """A stated cooling magnitude must be accompanied by its range.
+
+    Table rows are exempt: a markdown row of the form
+    `| measure | low | central | high |` *is* the range, presented columnwise.
+    """
     violations = []
-    for sentence in re.split(r"(?<=[.!?])\s+", text):
-        if not COOLING_CONTEXT.search(sentence):
-            continue
-        numbers = [n for n in NUMBER_PATTERN.findall(sentence)
-                   if n not in EXEMPT_LITERALS]
-        if not numbers:
-            continue
-        # A range needs either an explicit low-high pair or range vocabulary.
-        if len(numbers) >= 2 or RANGE_MARKER.search(sentence):
-            continue
-        violations.append(Violation(
-            check="range_enforcement", severity="error",
-            detail="cooling figure stated without its range",
-            excerpt=" ".join(sentence.split())[:160],
-        ))
+    for line in text.splitlines():
+        if line.strip().startswith("|"):
+            continue                                  # table row: range is columnar
+        for sentence in re.split(r"(?<=[.!?])\s+", line):
+            if not COOLING_MAGNITUDE.search(sentence):
+                continue
+            numbers = [n for n in NUMBER_PATTERN.findall(sentence)
+                       if n not in EXEMPT_LITERALS]
+            if len(numbers) >= 2 or RANGE_MARKER.search(sentence):
+                continue
+            violations.append(Violation(
+                check="range_enforcement", severity="error",
+                detail="cooling figure stated without its range",
+                excerpt=" ".join(sentence.split())[:160],
+            ))
     return violations
+
+
+def _negated(text: str, index: int) -> bool:
+    """Is this match inside a disclaimer rather than a claim?"""
+    start = max(0, index - NEGATION_WINDOW)
+    return bool(NEGATION.search(text[start:index]))
 
 
 # ---------------------------------------------------------------------------
@@ -143,6 +169,8 @@ def forbidden_claims(text: str) -> list[Violation]:
     violations = []
     for pattern, reason in cfg.FORBIDDEN_CLAIM_PATTERNS:
         for match in re.finditer(pattern, text, re.IGNORECASE):
+            if _negated(text, match.start()):
+                continue        # a disclaimer, not a claim
             violations.append(Violation(
                 check="forbidden_claim", severity="error", detail=reason,
                 excerpt=_context(text, match.start()),
@@ -157,6 +185,8 @@ def albedo_guard(text: str) -> list[Violation]:
     violations = []
     for pattern, reason in cfg.ALBEDO_JUSTIFICATION_PATTERNS:
         for match in re.finditer(pattern, text, re.IGNORECASE | re.DOTALL):
+            if _negated(text, match.start()):
+                continue
             violations.append(Violation(
                 check="albedo_guard", severity="error", detail=reason,
                 excerpt=_context(text, match.start()),

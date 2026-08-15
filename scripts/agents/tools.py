@@ -79,6 +79,11 @@ def _conversion() -> dict:
         icfg.CONVERSION_JSON.read_text(encoding="utf-8")))
 
 
+def _catalogue_ids() -> list[str]:
+    from ..recommend.interventions import CATALOGUE
+    return [item.id for item in CATALOGUE]
+
+
 # --------------------------------------------------------------------------
 # Toolbox
 # --------------------------------------------------------------------------
@@ -310,8 +315,11 @@ class Toolbox:
             "cells_treated": int(sub["cell_id"].nunique()),
             "total_cost_usd": round(float(sub["cost_usd"].sum()), 2),
             "by_intervention": by_iv,
+            # Compared against the whole catalogue, not just what appears in the
+            # results file: an intervention selected at NO budget would otherwise
+            # be invisible here, which is exactly the case a planner asks about.
             "interventions_not_selected": sorted(
-                set(frame["intervention_id"].unique()) - set(sub["intervention_id"].unique())),
+                set(_catalogue_ids()) - set(sub["intervention_id"].unique())),
             "source": "scripts/recommend/optimize.py (MILP) via scripts/impact/rerun.py",
         }
         return self._record("allocate_budget",
@@ -469,6 +477,13 @@ class Toolbox:
             "areas": areas if borough == "all" else {borough.lower(): areas[borough.lower()]},
             "borough_split_latitude": float(summary["borough_split_lat"]),
             "study_mean_actionable_share": round(float(summary["mean_actionable_share"]), 4),
+            # Also emitted as a percentage. Without this an agent would have to
+            # multiply by 100 itself, and that is the agent computing — the
+            # guardrails correctly flagged exactly that during development.
+            "study_mean_actionable_share_pct": round(
+                float(summary["mean_actionable_share"]) * 100, 1),
+            "study_mean_diagnostic_share_pct": round(
+                float(summary["mean_diagnostic_share"]) * 100, 1),
             "source": "scripts/recommend/hotspots.py",
         }
         return self._record("get_area_summary", {"borough": borough}, result)
