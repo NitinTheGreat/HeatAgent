@@ -3,565 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HeatAgent — NYC Urban Heat Island Index</title>
+<title>HeatAgent — Urban Heat Island prediction</title>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="common/style.css">
+<script src="common/nav.js" defer></script>
 
 <style>
-  :root {
-    /* Dark theme — tuned to sit under the CARTO dark basemap without competing. */
-    --page:       #0e1117;
-    --surface:    #171b22;
-    --surface-2:  #1e232c;
-    --border:     #2a303a;
-    --grid:       #232932;
-    --ink:        #e8eaed;
-    --ink-2:      #b6bcc6;
-    --muted:      #8b929e;
-
-    /* Shared value ramp: blue (cool) -> yellow -> orange -> red (hot).
-       The heatmap, the points, the legend, and the histogram all read from
-       these same stops, so one visual scale explains the whole page.
-       Blue reaches yellow through a pale bridge rather than through cyan/green:
-       a green band would be a hue the data does not mean, and the pale step
-       lands almost exactly on the 1.00 city-mean, which reads as the pivot. */
-    --ramp-0:     #2166ac;
-    --ramp-1:     #7fb0d8;
-    --ramp-2:     #f1e5c0;
-    --ramp-3:     #f2c14e;
-    --ramp-4:     #e8873a;
-    --ramp-5:     #d1372a;
+  /* Page-specific only — everything shared lives in common/style.css. */
+  .hero { margin: 40px 0 34px; }
+  .hero h1 { font-size: 34px; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .hero h1 span { color: var(--ramp-4); }
+  .hero p { margin: 0; font-size: 15.5px; color: var(--ink-2); max-width: 70ch; line-height: 1.65; }
+  .section-label {
+    font-size: 10.5px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.09em; color: var(--muted); margin: 0 0 14px;
   }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    background: var(--page);
-    color: var(--ink);
-    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 34px 24px 56px; }
-
-  header { margin-bottom: 22px; }
-  h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.015em; }
-  .sub { color: var(--muted); font-size: 14px; margin: 0; max-width: 76ch; }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 20px;
-    overflow: hidden;
-  }
-  .card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    padding: 15px 18px;
-    border-bottom: 1px solid var(--border);
-  }
-  .card-title { font-size: 15px; font-weight: 600; margin: 0; }
-  .card-note { font-size: 13px; color: var(--muted); margin: 3px 0 0; }
-  .card-body { padding: 18px; }
-
-  /* ---- controls ---- */
-  .toggle {
-    display: inline-flex; border: 1px solid var(--border);
-    border-radius: 7px; overflow: hidden; background: var(--surface-2);
-  }
-  .toggle button {
-    appearance: none; border: 0; background: transparent; cursor: pointer;
-    font: inherit; font-size: 13.5px; color: var(--ink-2);
-    padding: 7px 16px; transition: background 120ms, color 120ms;
-  }
-  .toggle button + button { border-left: 1px solid var(--border); }
-  .toggle button:hover { background: #262c36; color: var(--ink); }
-  .toggle button[aria-pressed="true"] { background: var(--ink); color: #0e1117; font-weight: 500; }
-  .toggle button:focus-visible { outline: 2px solid var(--ramp-3); outline-offset: -2px; }
-
-  /* ---- map ---- */
-  .map-shell { position: relative; }
-  #map { height: 560px; background: #12161d; }
-  .leaflet-container { font: inherit; background: #12161d; }
-
-  /* Leaflet chrome, darkened to match the page. */
-  .leaflet-control-attribution {
-    background: rgba(14, 17, 23, 0.82) !important;
-    color: var(--muted) !important;
-    font-size: 10.5px;
-  }
-  .leaflet-control-attribution a { color: var(--ink-2) !important; }
-  .leaflet-bar a {
-    background: #1b2029; color: var(--ink-2); border-bottom-color: #2a303a;
-  }
-  .leaflet-bar a:hover { background: #262c36; color: var(--ink); }
-
-  /* Stats panel — floating card over the top-left of the map. */
-  .stats-panel {
-    position: absolute; top: 14px; left: 14px; z-index: 900;
-    background: rgba(16, 20, 27, 0.88);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid #333a45;
-    border-radius: 9px;
-    padding: 13px 15px 12px;
-    min-width: 186px;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
-    pointer-events: none;   /* never steals a drag from the map underneath */
-  }
-  .stats-panel h3 {
-    margin: 0 0 10px; font-size: 10.5px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted);
-  }
-  .stats-panel dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 6px 18px; }
-  .stats-panel dt { font-size: 12.5px; color: var(--ink-2); }
-  .stats-panel dd {
-    margin: 0; text-align: right; font-size: 13.5px; font-weight: 600;
-    color: var(--ink); font-variant-numeric: tabular-nums;
-  }
-  .stats-panel .count { font-size: 19px; letter-spacing: -0.01em; }
-
-  /* ---- legend ---- */
-  .legend {
-    display: flex; align-items: center; gap: 11px;
-    padding: 13px 18px; border-top: 1px solid var(--border);
-    font-size: 12.5px; color: var(--muted); flex-wrap: wrap;
-  }
-  .legend-ramp {
-    flex: 1; height: 9px; border-radius: 5px; min-width: 130px;
-    background: linear-gradient(to right,
-      var(--ramp-0), var(--ramp-1), var(--ramp-2), var(--ramp-3), var(--ramp-4), var(--ramp-5));
-  }
-  .legend-tick { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-2); }
-
-  /* ---- chart ---- */
-  .chart-box { position: relative; height: 310px; }
-
-  /* ---- popup ---- */
-  .leaflet-popup-content-wrapper {
-    background: #171b22; color: var(--ink);
-    border: 1px solid #333a45; border-radius: 8px;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
-  }
-  .leaflet-popup-content { margin: 11px 14px; font: inherit; }
-  .leaflet-popup-tip { background: #171b22; border: 1px solid #333a45; }
-  .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
-  .leaflet-container a.leaflet-popup-close-button:hover { color: var(--ink); background: transparent; }
-  .uhi-popup { font-variant-numeric: tabular-nums; font-size: 12.5px; line-height: 1.65; }
-  .uhi-popup .value { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-  .uhi-popup .delta { color: var(--ink-2); }
-  .uhi-popup .coords { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
-  .swatch {
-    display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-    margin-right: 7px; vertical-align: middle;
-  }
-
-  /* ---- notices (data missing, libraries blocked) ---- */
-  .notice {
-    display: flex; align-items: center; justify-content: center;
-    height: 560px; padding: 32px; text-align: center;
-    background: radial-gradient(ellipse at 50% 40%, #1b212b 0%, #12161d 70%);
-  }
-  .notice-inner { max-width: 46ch; }
-  .notice-icon { font-size: 26px; line-height: 1; margin-bottom: 14px; opacity: 0.85; }
-  .notice h3 { margin: 0 0 9px; font-size: 16px; font-weight: 600; color: var(--ink); }
-  .notice p { margin: 0 0 9px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
-  .notice p:last-child { margin-bottom: 0; }
-  .notice code {
-    background: #232932; color: #d8dde5; padding: 1.5px 6px; border-radius: 4px;
-    font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-
-  footer { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
-  footer a { color: var(--ink-2); }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header>
-    <h1>HeatAgent — NYC Urban Heat Island Index</h1>
-    <p class="sub">
-      11,229 ground-traverse measurements across the Bronx and Manhattan, 24 July 2021.
-      2025 EY Open Science AI &amp; Data Challenge training data. Phase 1: data exploration only —
-      no model or prediction is shown here.
+  <section class="hero">
+    <h1>Heat<span>Agent</span></h1>
+    <p>
+      An agentic AI system for Urban Heat Island prediction and cooling-intervention
+      recommendation, built on 11,229 ground-traverse temperature readings taken across the
+      Bronx and Manhattan on 24 July 2021.
     </p>
-  </header>
-
-  <section class="card">
-    <div class="card-head">
-      <div>
-        <h2 class="card-title">Spatial distribution</h2>
-        <p class="card-note" id="map-note">Heat intensity weighted by UHI Index.</p>
-      </div>
-      <div class="toggle" role="group" aria-label="Map layer">
-        <button id="btn-heat" type="button" aria-pressed="true">Heatmap</button>
-        <button id="btn-points" type="button" aria-pressed="false">Points</button>
-      </div>
-    </div>
-
-    <div class="map-shell">
-      <div id="map"></div>
-      <div class="stats-panel" id="stats-panel" hidden>
-        <h3>Dataset</h3>
-        <dl>
-          <dt>Points</dt><dd class="count" id="s-count">—</dd>
-          <dt>Min UHI Index</dt><dd id="s-min">—</dd>
-          <dt>Mean UHI Index</dt><dd id="s-mean">—</dd>
-          <dt>Max UHI Index</dt><dd id="s-max">—</dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="legend">
-      <span class="legend-tick" id="lg-lo">—</span>
-      <span class="legend-ramp" aria-hidden="true"></span>
-      <span class="legend-tick" id="lg-hi">—</span>
-      <span>&nbsp;cooler → warmer (1.00 = city-wide mean)</span>
-    </div>
   </section>
 
-  <section class="card">
-    <div class="card-head">
-      <div>
-        <h2 class="card-title">UHI Index distribution</h2>
-        <p class="card-note">All measurement points, 60 equal-width bins. Bar colour matches the map scale.</p>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="chart-box"><canvas id="hist"></canvas></div>
-    </div>
-  </section>
+  <p class="section-label">Project milestones</p>
 
-  <footer>
-    Basemap © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors,
-    tiles © <a href="https://carto.com/attributions">CARTO</a>.
-    Ground data: CAPA Strategies (see <code>data/raw/DATA_SOURCES.md</code>).
+  <div class="phase-grid">
+
+    <a class="phase-card" href="phase1_dataset.html">
+      <div class="n">Phase 1</div>
+      <h2>Dataset &amp; exploration</h2>
+      <p>
+        The ground-truth measurements: where they were taken and how hot each one was.
+        Interactive heatmap, per-point view, and the distribution of the UHI Index.
+      </p>
+      <div class="updated">Last updated 15 August 2026 · complete</div>
+    </a>
+
+    <a class="phase-card" href="phase2_features.html">
+      <div class="n">Phase 2</div>
+      <h2>Feature engineering</h2>
+      <p>
+        Satellite and map layers that might explain the heat — vegetation, built-up surface,
+        reflectivity, land surface temperature, buildings, water and parks — measured at every
+        point.
+      </p>
+      <div class="updated">Last updated 15 August 2026 · complete</div>
+    </a>
+
+    <div class="phase-card upcoming">
+      <div class="n">Phase 3</div>
+      <h2>Predictive model</h2>
+      <p>
+        Train and evaluate a model that predicts the UHI Index from the Phase 2 features, and
+        show where it succeeds and where it fails.
+      </p>
+      <div class="updated">Not started</div>
+    </div>
+
+    <div class="phase-card upcoming">
+      <div class="n">Phase 4</div>
+      <h2>Cooling agent</h2>
+      <p>
+        An agent that reasons over the predictions to recommend where targeted cooling measures
+        would do the most good per unit of spend.
+      </p>
+      <div class="updated">Not started</div>
+    </div>
+
+  </div>
+
+  <footer class="page-foot" style="margin-top: 34px;">
+    Each phase gets its own page, frozen once that phase is done, so every milestone stays
+    viewable as it was.<br>
+    Ground data: CAPA Strategies, 2025 EY Open Science AI &amp; Data Challenge
+    (see <code>data/raw/DATA_SOURCES.md</code>).
   </footer>
 
 </div>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"
-        integrity="sha256-65UqrlgGoRAnKfKRuriH3eeDrOhZgZo1SCenduc+SGo=" crossorigin=""></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
-        integrity="sha256-0q+JdOlScWOHcunpUk21uab1jW7C1deBQARHtKMcaB4=" crossorigin="anonymous"></script>
-
-<script>
-(function () {
-  "use strict";
-
-  /* No API key, token, or account is needed anywhere on this page.
-     The basemap is CARTO's dark tile set, which is free to use with
-     attribution; Leaflet, leaflet.heat and Chart.js are plain CDN scripts. */
-  var TILE_URL = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
-  var TILE_ATTRIB =
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
-    '&copy; <a href="https://carto.com/attributions">CARTO</a>';
-
-  var MIDPOINT = 1.0;   // UHI Index 1.0 == city-wide mean temperature
-
-  // The one value ramp used by the heatmap, the points, the legend and the
-  // histogram. Kept in sync with the --ramp-* custom properties in the CSS.
-  var RAMP = ["#2166ac", "#7fb0d8", "#f1e5c0", "#f2c14e", "#e8873a", "#d1372a"];
-
-  var mapEl = document.getElementById("map");
-
-  // ---- notices ---------------------------------------------------------
-  // Anything that stops the map from drawing replaces the map box with an
-  // explanation, rather than leaving a blank rectangle or a console-only error.
-  function notice(icon, title, bodyHtml) {
-    mapEl.className = "notice";
-    mapEl.innerHTML =
-      '<div class="notice-inner"><div class="notice-icon">' + icon + "</div>" +
-      "<h3>" + title + "</h3>" + bodyHtml + "</div>";
-    document.getElementById("stats-panel").hidden = true;
-  }
-
-  // ---- helpers ---------------------------------------------------------
-  function hexToRgb(hex) {
-    return [
-      parseInt(hex.slice(1, 3), 16),
-      parseInt(hex.slice(3, 5), 16),
-      parseInt(hex.slice(5, 7), 16)
-    ];
-  }
-
-  // Sample the shared ramp at t in [0, 1].
-  function rampColor(t) {
-    t = Math.max(0, Math.min(1, t));
-    var seg = 1 / (RAMP.length - 1);
-    var i = Math.min(RAMP.length - 2, Math.floor(t / seg));
-    var f = (t - i * seg) / seg;
-    var a = hexToRgb(RAMP[i]), b = hexToRgb(RAMP[i + 1]);
-    return "rgb(" +
-      Math.round(a[0] + (b[0] - a[0]) * f) + "," +
-      Math.round(a[1] + (b[1] - a[1]) * f) + "," +
-      Math.round(a[2] + (b[2] - a[2]) * f) + ")";
-  }
-
-  // ---- boot ------------------------------------------------------------
-  if (typeof L === "undefined" || typeof L.heatLayer === "undefined" || typeof Chart === "undefined") {
-    notice("🔌", "Could not load the map libraries.",
-      "<p>Leaflet, leaflet.heat and Chart.js are loaded from a CDN, so this page needs an " +
-      "internet connection the first time it opens. Check your connection and reload.</p>");
-    return;
-  }
-
-  fetch("data.json")
-    .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status + " fetching data.json");
-      return r.json();
-    })
-    .then(render)
-    .catch(function (err) {
-      notice("📄", "Could not load data.json.",
-        "<p>" + err.message + "</p>" +
-        "<p>This page must be served over HTTP — opening it as a <code>file://</code> URL " +
-        "blocks <code>fetch()</code> under the browser's CORS rules. From the " +
-        "<code>web/</code> directory run <code>python -m http.server 8000</code>, then open " +
-        "<code>http://localhost:8000</code>.</p>" +
-        "<p>If the server is already running, generate the file with " +
-        "<code>python scripts/eda.py</code>.</p>");
-    });
-
-  function render(points) {
-    if (!Array.isArray(points) || points.length === 0) {
-      notice("📄", "data.json contained no points.",
-        "<p>Re-run <code>python scripts/eda.py</code> to regenerate it.</p>");
-      return;
-    }
-
-    // ---- summary stats and bounds --------------------------------------
-    var min = Infinity, max = -Infinity, sum = 0;
-    var minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
-
-    for (var i = 0; i < points.length; i++) {
-      var p = points[i];
-      if (p.uhi_index < min) min = p.uhi_index;
-      if (p.uhi_index > max) max = p.uhi_index;
-      sum += p.uhi_index;
-      if (p.lat < minLat) minLat = p.lat;
-      if (p.lat > maxLat) maxLat = p.lat;
-      if (p.lon < minLon) minLon = p.lon;
-      if (p.lon > maxLon) maxLon = p.lon;
-    }
-
-    var mean = sum / points.length;
-    var span = (max - min) || 1;
-    var normalize = function (v) { return (v - min) / span; };  // 0-1 across the dataset
-
-    document.getElementById("s-count").textContent = points.length.toLocaleString();
-    document.getElementById("s-min").textContent = min.toFixed(4);
-    document.getElementById("s-mean").textContent = mean.toFixed(4);
-    document.getElementById("s-max").textContent = max.toFixed(4);
-    document.getElementById("lg-lo").textContent = min.toFixed(3);
-    document.getElementById("lg-hi").textContent = max.toFixed(3);
-
-    buildHistogram(points, min, span, normalize);
-    buildMap(points, normalize, [[minLat, minLon], [maxLat, maxLon]]);
-  }
-
-  // ---- map -------------------------------------------------------------
-  function buildMap(points, normalize, bounds) {
-    var map = L.map("map", {
-      preferCanvas: true,
-      scrollWheelZoom: false,   // page scrolls past the map instead of zooming it
-      zoomControl: false        // re-added on the right, clear of the stats card
-    });
-    L.control.zoom({ position: "topright" }).addTo(map);
-
-    L.tileLayer(TILE_URL, {
-      maxZoom: 20,
-      subdomains: "abcd",
-      attribution: TILE_ATTRIB
-    }).addTo(map);
-
-    // Left padding clears the floating stats card.
-    map.fitBounds(bounds, { paddingTopLeft: [200, 30], paddingBottomRight: [30, 30] });
-    document.getElementById("stats-panel").hidden = false;
-
-    // -- heatmap layer --------------------------------------------------
-    // A heat layer accumulates weight per pixel, so with points spaced evenly
-    // along traverse routes, density swamps the signal and the whole route
-    // renders one flat colour. Weighting by the reading's rise above the
-    // median fixes that: at-or-below-median points contribute almost nothing
-    // and hot ones contribute fully, so brightness tracks heat, not sampling.
-    var sorted = points.map(function (p) { return p.uhi_index; })
-                       .sort(function (a, b) { return a - b; });
-    var median = sorted[Math.floor(sorted.length * 0.5)];
-    var hot = sorted[Math.floor(sorted.length * 0.9)];
-    var hotSpan = (hot - median) || 1;
-
-    var heatLayer = L.heatLayer(
-      points.map(function (p) {
-        var w = (p.uhi_index - median) / hotSpan;
-        return [p.lat, p.lon, Math.max(0.02, Math.min(1, w))];
-      }),
-      {
-        radius: 15,
-        // blur below radius keeps peaks peaked — heavier blur flattened the
-        // hottest cores back down into the pale middle of the ramp. max below
-        // 1 lets those cores saturate through orange into red.
-        blur: 11,
-        minOpacity: 0.25,
-        max: 0.5,
-        gradient: {
-          0.12: RAMP[0],
-          0.30: RAMP[1],
-          0.48: RAMP[2],
-          0.66: RAMP[3],
-          0.83: RAMP[4],
-          1.00: RAMP[5]
-        }
-      }
-    );
-
-    // -- points layer ---------------------------------------------------
-    var renderer = L.canvas({ padding: 0.3 });
-    var pointLayer = L.layerGroup(points.map(function (p) {
-      var color = rampColor(normalize(p.uhi_index));
-      var delta = (p.uhi_index - MIDPOINT) * 100;
-
-      return L.circleMarker([p.lat, p.lon], {
-        renderer: renderer,
-        radius: 3.4,
-        // A near-black hairline keeps dense clusters from fusing into one blob
-        // against the dark basemap.
-        color: "#0e1117",
-        weight: 0.5,
-        opacity: 0.55,
-        fillColor: color,
-        fillOpacity: 0.9
-      }).bindPopup(
-        '<div class="uhi-popup">' +
-          '<div><span class="swatch" style="background:' + color + '"></span>' +
-          '<span class="value">' + p.uhi_index.toFixed(4) + "</span></div>" +
-          '<div class="delta">' + (delta >= 0 ? "+" : "") + delta.toFixed(2) +
-          "% vs city-wide mean</div>" +
-          '<div class="coords">' + p.lat.toFixed(5) + ", " + p.lon.toFixed(5) + "</div>" +
-        "</div>"
-      );
-    }));
-
-    heatLayer.addTo(map);
-
-    // -- layer toggle ---------------------------------------------------
-    var btnHeat = document.getElementById("btn-heat");
-    var btnPoints = document.getElementById("btn-points");
-    var note = document.getElementById("map-note");
-
-    function show(view) {
-      var heat = view === "heat";
-      if (heat) {
-        map.removeLayer(pointLayer);
-        heatLayer.addTo(map);
-        map.closePopup();
-        note.textContent = "Heat intensity weighted by UHI Index.";
-      } else {
-        map.removeLayer(heatLayer);
-        pointLayer.addTo(map);
-        note.textContent = "One circle per measurement point — click a point for its exact value.";
-      }
-      btnHeat.setAttribute("aria-pressed", String(heat));
-      btnPoints.setAttribute("aria-pressed", String(!heat));
-    }
-
-    btnHeat.addEventListener("click", function () { show("heat"); });
-    btnPoints.addEventListener("click", function () { show("points"); });
-
-    // Deep link: ?view=points opens straight into the points layer.
-    if (new URLSearchParams(location.search).get("view") === "points") show("points");
-  }
-
-  // ---- histogram -------------------------------------------------------
-  function buildHistogram(points, min, span, normalize) {
-    var BINS = 60;
-    var width = span / BINS;
-    var counts = new Array(BINS).fill(0);
-
-    for (var i = 0; i < points.length; i++) {
-      var idx = Math.min(BINS - 1, Math.floor((points[i].uhi_index - min) / width));
-      counts[idx]++;
-    }
-
-    var centers = counts.map(function (_, k) { return min + width * (k + 0.5); });
-
-    Chart.defaults.color = "#8b929e";
-    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-
-    new Chart(document.getElementById("hist"), {
-      type: "bar",
-      data: {
-        labels: centers.map(function (c) { return c.toFixed(3); }),
-        datasets: [{
-          label: "Measurement points",
-          data: counts,
-          backgroundColor: centers.map(function (c) { return rampColor(normalize(c)); }),
-          borderWidth: 0,
-          borderRadius: 2,
-          categoryPercentage: 1.0,
-          barPercentage: 0.9
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },   // single series — the card title names it
-          tooltip: {
-            displayColors: false,
-            backgroundColor: "#0e1117",
-            borderColor: "#333a45",
-            borderWidth: 1,
-            titleColor: "#e8eaed",
-            bodyColor: "#b6bcc6",
-            padding: 10,
-            callbacks: {
-              title: function (items) {
-                var k = items[0].dataIndex;
-                return "UHI Index " + (min + width * k).toFixed(4) +
-                       " – " + (min + width * (k + 1)).toFixed(4);
-              },
-              label: function (item) {
-                var n = item.parsed.y;
-                return n.toLocaleString() + " points (" +
-                       (n / points.length * 100).toFixed(1) + "%)";
-              }
-            }
-          }
-        },
-        scales: {
-          x: {
-            title: {
-              display: true,
-              text: "UHI Index (1.00 = city-wide mean temperature)",
-              color: "#8b929e"
-            },
-            grid: { display: false },
-            border: { color: "#2a303a" },
-            ticks: { color: "#8b929e", maxTicksLimit: 12, autoSkip: true, maxRotation: 0 }
-          },
-          y: {
-            beginAtZero: true,
-            title: { display: true, text: "Number of points", color: "#8b929e" },
-            grid: { color: "#232932", drawTicks: false },
-            border: { display: false },
-            ticks: { color: "#8b929e", padding: 8 }
-          }
-        }
-      }
-    });
-  }
-})();
-</script>
 </body>
 </html>

@@ -1,0 +1,246 @@
+/* ==========================================================================
+   HeatAgent — shared stylesheet
+   Every phase page links this file so the whole project reads as one product.
+   Page-specific rules belong in that page's own <style> block, not here.
+   ========================================================================== */
+
+:root {
+  /* Dark theme — tuned to sit under the CARTO dark basemap without competing. */
+  --page:       #0e1117;
+  --surface:    #171b22;
+  --surface-2:  #1e232c;
+  --border:     #2a303a;
+  --grid:       #232932;
+  --ink:        #e8eaed;
+  --ink-2:      #b6bcc6;
+  --muted:      #8b929e;
+
+  /* Shared value ramp: blue (cool) -> yellow -> orange -> red (hot).
+     Maps, legends and charts all read from these stops, so one visual scale
+     explains every page. Blue reaches yellow through a pale bridge rather than
+     through cyan/green: a green band would be a hue the data does not mean,
+     and the pale step lands on the 1.00 city-mean, which reads as the pivot. */
+  --ramp-0:     #2166ac;
+  --ramp-1:     #7fb0d8;
+  --ramp-2:     #f1e5c0;
+  --ramp-3:     #f2c14e;
+  --ramp-4:     #e8873a;
+  --ramp-5:     #d1372a;
+
+  /* Distinct hues for categorical map overlays (vector layers). */
+  --layer-water:     #3f8fd2;
+  --layer-parks:     #4a9e6a;
+  --layer-buildings: #b98b5e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ink-2); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 56px; }
+
+/* ---- top nav (injected by common/nav.js) ------------------------------- */
+.ha-nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(14, 17, 23, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.ha-nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  min-height: 52px;
+}
+.ha-brand {
+  font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.ha-brand span { color: var(--ramp-4); }
+.ha-links { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.ha-links a {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+  padding: 6px 11px; border-radius: 6px; white-space: nowrap;
+  transition: background 120ms, color 120ms;
+}
+.ha-links a:hover { background: var(--surface-2); color: var(--ink); }
+.ha-links a[aria-current="page"] { background: var(--surface-2); color: var(--ink); font-weight: 500; }
+.ha-links a.ha-upcoming { opacity: 0.4; pointer-events: none; }
+
+/* ---- page header ------------------------------------------------------- */
+header.page-head { margin: 26px 0 22px; }
+.page-head h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.015em; }
+.page-head .sub { color: var(--muted); font-size: 14px; margin: 0; max-width: 76ch; }
+.phase-tag {
+  display: inline-block; margin-bottom: 10px;
+  font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--ramp-4); background: rgba(232, 135, 58, 0.12);
+  border: 1px solid rgba(232, 135, 58, 0.28);
+  padding: 3px 9px; border-radius: 20px;
+}
+
+/* ---- cards ------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  padding: 15px 18px; border-bottom: 1px solid var(--border);
+}
+.card-title { font-size: 15px; font-weight: 600; margin: 0; }
+.card-note { font-size: 13px; color: var(--muted); margin: 3px 0 0; }
+.card-body { padding: 18px; }
+
+/* ---- controls ---------------------------------------------------------- */
+.toggle {
+  display: inline-flex; border: 1px solid var(--border);
+  border-radius: 7px; overflow: hidden; background: var(--surface-2);
+}
+.toggle button {
+  appearance: none; border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-size: 13.5px; color: var(--ink-2);
+  padding: 7px 16px; transition: background 120ms, color 120ms;
+}
+.toggle button + button { border-left: 1px solid var(--border); }
+.toggle button:hover { background: #262c36; color: var(--ink); }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: #0e1117; font-weight: 500; }
+.toggle button:focus-visible { outline: 2px solid var(--ramp-3); outline-offset: -2px; }
+
+/* ---- map --------------------------------------------------------------- */
+.map-shell { position: relative; }
+.map-canvas { height: 560px; background: #12161d; }
+.leaflet-container { font: inherit; background: #12161d; }
+
+.leaflet-control-attribution {
+  background: rgba(14, 17, 23, 0.82) !important;
+  color: var(--muted) !important;
+  font-size: 10.5px;
+}
+.leaflet-control-attribution a { color: var(--ink-2) !important; }
+.leaflet-bar a { background: #1b2029; color: var(--ink-2); border-bottom-color: #2a303a; }
+.leaflet-bar a:hover { background: #262c36; color: var(--ink); }
+
+/* Floating card over the map (stats, layer control, phase badge). */
+.map-panel {
+  position: absolute; z-index: 900;
+  background: rgba(16, 20, 27, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #333a45;
+  border-radius: 9px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+.map-panel h3 {
+  margin: 0 0 10px; font-size: 10.5px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted);
+}
+
+.stats-panel {
+  top: 14px; left: 14px; padding: 13px 15px 12px; min-width: 186px;
+  pointer-events: none;   /* never steals a drag from the map underneath */
+}
+.stats-panel dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 6px 18px; }
+.stats-panel dt { font-size: 12.5px; color: var(--ink-2); }
+.stats-panel dd {
+  margin: 0; text-align: right; font-size: 13.5px; font-weight: 600;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.stats-panel .count { font-size: 19px; letter-spacing: -0.01em; }
+
+/* ---- legend ------------------------------------------------------------ */
+.legend {
+  display: flex; align-items: center; gap: 11px;
+  padding: 13px 18px; border-top: 1px solid var(--border);
+  font-size: 12.5px; color: var(--muted); flex-wrap: wrap;
+}
+.legend-ramp {
+  flex: 1; height: 9px; border-radius: 5px; min-width: 130px;
+  background: linear-gradient(to right,
+    var(--ramp-0), var(--ramp-1), var(--ramp-2), var(--ramp-3), var(--ramp-4), var(--ramp-5));
+}
+.legend-tick { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-2); }
+
+/* ---- chart ------------------------------------------------------------- */
+.chart-box { position: relative; height: 310px; }
+
+/* ---- popup ------------------------------------------------------------- */
+.leaflet-popup-content-wrapper {
+  background: #171b22; color: var(--ink);
+  border: 1px solid #333a45; border-radius: 8px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+}
+.leaflet-popup-content { margin: 11px 14px; font: inherit; }
+.leaflet-popup-tip { background: #171b22; border: 1px solid #333a45; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--ink); background: transparent; }
+.uhi-popup { font-variant-numeric: tabular-nums; font-size: 12.5px; line-height: 1.65; }
+.uhi-popup .value { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.uhi-popup .delta { color: var(--ink-2); }
+.uhi-popup .coords { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+.swatch {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  margin-right: 7px; vertical-align: middle;
+}
+
+/* ---- notices (data missing, libraries blocked) ------------------------- */
+.notice {
+  display: flex; align-items: center; justify-content: center;
+  height: 560px; padding: 32px; text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #1b212b 0%, #12161d 70%);
+}
+.notice-inner { max-width: 46ch; }
+.notice-icon { font-size: 26px; line-height: 1; margin-bottom: 14px; opacity: 0.85; }
+.notice h3 { margin: 0 0 9px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.notice p { margin: 0 0 9px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+.notice p:last-child { margin-bottom: 0; }
+
+code, .mono {
+  background: #232932; color: #d8dde5; padding: 1.5px 6px; border-radius: 4px;
+  font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+footer.page-foot { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+footer.page-foot a { color: var(--ink-2); }
+
+/* ---- landing page phase cards ------------------------------------------ */
+.phase-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px; margin-top: 4px;
+}
+.phase-card {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px; text-decoration: none; color: inherit;
+  transition: border-color 140ms, transform 140ms, background 140ms;
+}
+a.phase-card:hover {
+  border-color: #414a57;
+  background: #1a1f27;
+  transform: translateY(-2px);
+}
+.phase-card .n {
+  font-size: 10.5px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.09em; color: var(--ramp-4); margin-bottom: 9px;
+}
+.phase-card h2 { margin: 0 0 7px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.phase-card p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+.phase-card .updated {
+  margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--border);
+  font-size: 11.5px; color: var(--muted);
+}
+.phase-card.upcoming { opacity: 0.5; }
+.phase-card.upcoming .n { color: var(--muted); }
