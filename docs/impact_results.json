@@ -1,0 +1,287 @@
+{
+  "conversion": {
+    "degc_per_index_unit": 66.64922801642014,
+    "ci95_low": 63.88110469292416,
+    "ci95_high": 69.41735133991611,
+    "intercept_degc": -26.12934795132727,
+    "r2": 0.17516499997761914,
+    "n": 10489,
+    "stderr": 1.4123078181101927,
+    "relative_ci_width": 0.08306542793906034,
+    "caveat": "Slope is degC of SURFACE temperature (satellite LST, +33 days) per unit of an AIR temperature index (ground traverse). Surface temperature varies more than air temperature, so this slope likely OVERSTATES degC of air temperature per index unit. Direction of bias is known; magnitude is not."
+  },
+  "ceiling_cap_rate_pct": 46.907388833166166,
+  "ceiling_calls": 23928,
+  "actionable_share": 0.182,
+  "saturation_k": 2.0,
+  "uncertainty_combination": "conservative",
+  "results": {
+    "1000000": {
+      "naive": {
+        "selections": 553,
+        "cells_treated": 553,
+        "total_cost_usd": 999999.9999999963,
+        "budget_usd": 1000000.0,
+        "budget_used_pct": 99.99999999999962,
+        "total_cooling_provisional": 0.04925669131757936,
+        "cooling_per_million_usd": 0.049256691317579544,
+        "by_intervention": {
+          "street_trees": 551,
+          "cool_roof": 2
+        },
+        "total_cooling_index_low": 0.021117239391027966,
+        "total_cooling_index_central": 0.09303850827894965,
+        "total_cooling_index_high": 0.257481638797758,
+        "total_cooling_degc_low": 1.3489925803637997,
+        "total_cooling_degc_central": 6.200944752591308,
+        "total_cooling_degc_high": 17.873693384001342,
+        "mean_cooling_degc_per_treated_cell_central": 0.01121328165025553
+      },
+      "greedy": {
+        "selections": 62,
+        "cells_treated": 62,
+        "total_cost_usd": 999430.1999999997,
+        "budget_usd": 1000000.0,
+        "budget_used_pct": 99.94301999999998,
+        "total_cooling_provisional": 0.2166666671270202,
+        "cooling_per_million_usd": 0.21679019417966383,
+        "by_intervention": {
+          "cool_roof": 61,
+          "cool_pavement": 1
+        },
+        "total_cooling_index_low": 0.10232761948985539,
+        "total_cooling_index_central": 0.2166666671270202,
+        "total_cooling_index_high": 0.24578051978654725,
+        "total_cooling_degc_low": 6.536801373609159,
+        "total_cooling_degc_central": 14.440666100906572,
+        "total_cooling_degc_high": 17.06143269452995,
+        "mean_cooling_degc_per_treated_cell_central": 0.23291396936946085
+      },
+      "optimized": {
+        "selections": 61,
+        "cells_treated": 61,
+        "total_cost_usd": 999920.0749999997,
+        "budget_usd": 1000000.0,
+        "budget_used_pct": 99.99200749999997,
+        "total_cooling_provisional": 0.21738181032070547,
+        "cooling_per_million_usd": 0.21739918595064264,
+        "by_intervention": {
+          "cool_roof": 61
+        },
+        "total_cooling_index_low": 0.10264592327159253,
+        "total_cooling_index_central": 0.21738181032070547,
+        "total_cooling_index_high": 0.24529132369479048,
+        "total_cooling_degc_low": 6.557134970814463,
+        "total_cooling_degc_central": 14.488329842686891,
+        "total_cooling_degc_high": 17.02747399755436,
+        "mean_cooling_degc_per_treated_cell_central": 0.23751360397847363
+      }
+    },
+    "5000000": {
+      "naive": {
+        "selections": 553,
+        "cells_treated": 553,
+        "total_cost_usd": 4999999.999999985,
+        "budget_usd": 5000000.0,
+        "budget_used_pct": 99.9999999999997,
+        "total_cooling_provisional": 0.1101413101328309,
+        "cooling_per_million_usd": 0.02202826202656625,
+        "by_intervention": {
+          "street_trees": 551,
+          "cool_roof": 2
+        },
+        "total_cooling_index_low": 0.09553290156995378,
+        "total_cooling_index_central": 0.42101045204469983,
+        "total_cooling_index_high": 1.1652613721836402,
+        "total_cooling_degc_low": 6.102747286809037,
+        "total_cooling_degc_central": 28.060021615623317,
+        "total_cooling_degc_high": 80.88935807570451,
+        "mean_cooling_degc_per_treated_cell_central": 0.05074144957617236
+      },
+      "greedy": {
+        "selections": 245,
+        "cells_treated": 245,
+        "total_cost_usd": 4999560.025000001,
+        "budget_usd": 5000000.0,
+        "budget_used_pct": 99.99120050000002,
+        "total_cooling_provisional": 0.7794823399999997,
+        "cooling_per_million_usd": 0.15591018731693287,
+        "by_intervention": {
+          "cool_roof": 245
+        },
+        "total_cooling_index_low": 0.36806522286828325,
+        "total_cooling_index_central": 0.7794823399999997,
+        "total_cooling_index_high": 0.7794823399999997,
+        "total_cooling_degc_low": 23.512413035873266,
+        "total_cooling_degc_central": 51.95189621343271,
+        "total_cooling_degc_high": 54.10959945903993,
+        "mean_cooling_degc_per_treated_cell_central": 0.21204855597319475
+      },
+      "optimized": {
+        "selections": 254,
+        "cells_treated": 254,
+        "total_cost_usd": 4999822.300000001,
+        "budget_usd": 5000000.0,
+        "budget_used_pct": 99.99644600000002,
+        "total_cooling_provisional": 0.8010066703207047,
+        "cooling_per_million_usd": 0.1602070278219097,
+        "by_intervention": {
+          "cool_roof": 254
+        },
+        "total_cooling_index_low": 0.37822883662838597,
+        "total_cooling_index_central": 0.8010066703207047,
+        "total_cooling_index_high": 0.8289161836947897,
+        "total_cooling_degc_low": 24.161675910540833,
+        "total_cooling_degc_central": 53.38647621287812,
+        "total_cooling_degc_high": 57.54116595488366,
+        "mean_cooling_degc_per_treated_cell_central": 0.2101829772160556
+      }
+    },
+    "10000000": {
+      "naive": {
+        "selections": 553,
+        "cells_treated": 553,
+        "total_cost_usd": 9999999.99999997,
+        "budget_usd": 10000000.0,
+        "budget_used_pct": 99.9999999999997,
+        "total_cooling_provisional": 0.1557633345673923,
+        "cooling_per_million_usd": 0.015576333456739278,
+        "by_intervention": {
+          "street_trees": 551,
+          "cool_roof": 2
+        },
+        "total_cooling_index_low": 0.16837262804315964,
+        "total_cooling_index_central": 0.7447989260573123,
+        "total_cooling_index_high": 2.061305423980337,
+        "total_cooling_degc_low": 10.75582947944786,
+        "total_cooling_degc_central": 49.64027344917865,
+        "total_cooling_degc_high": 143.0903628353178,
+        "mean_cooling_degc_per_treated_cell_central": 0.08976541310882215
+      },
+      "greedy": {
+        "selections": 453,
+        "cells_treated": 453,
+        "total_cost_usd": 9997189.974999998,
+        "budget_usd": 10000000.0,
+        "budget_used_pct": 99.97189974999998,
+        "total_cooling_provisional": 1.2991614999999987,
+        "cooling_per_million_usd": 0.1299526670243154,
+        "by_intervention": {
+          "cool_roof": 453
+        },
+        "total_cooling_index_low": 0.6134534966364898,
+        "total_cooling_index_central": 1.2991614999999987,
+        "total_cooling_index_high": 1.2991614999999987,
+        "total_cooling_degc_low": 39.188087042876006,
+        "total_cooling_degc_central": 86.58811104365432,
+        "total_cooling_degc_high": 90.18435029279233,
+        "mean_cooling_degc_per_treated_cell_central": 0.1911437329881994
+      },
+      "optimized": {
+        "selections": 462,
+        "cells_treated": 459,
+        "total_cost_usd": 9999770.675000003,
+        "budget_usd": 10000000.0,
+        "budget_used_pct": 99.99770675000002,
+        "total_cooling_provisional": 1.313382115963498,
+        "cooling_per_million_usd": 0.1313412235789595,
+        "by_intervention": {
+          "cool_roof": 459,
+          "cool_pavement": 3
+        },
+        "total_cooling_index_low": 0.6202841764444965,
+        "total_cooling_index_central": 1.313382115963498,
+        "total_cooling_index_high": 1.3484887365465392,
+        "total_cooling_degc_low": 39.624438414815124,
+        "total_cooling_degc_central": 87.53590411953954,
+        "total_cooling_degc_high": 93.60851640277069,
+        "mean_cooling_degc_per_treated_cell_central": 0.19071003076152404
+      }
+    },
+    "25000000": {
+      "naive": {
+        "selections": 553,
+        "cells_treated": 553,
+        "total_cost_usd": 24999999.999999925,
+        "budget_usd": 25000000.0,
+        "budget_used_pct": 99.9999999999997,
+        "total_cooling_provisional": 0.2462834565879014,
+        "cooling_per_million_usd": 0.009851338263516085,
+        "by_intervention": {
+          "street_trees": 551,
+          "cool_roof": 2
+        },
+        "total_cooling_index_low": 0.2893125308762098,
+        "total_cooling_index_central": 1.2846397770212468,
+        "total_cooling_index_high": 2.6966223402478433,
+        "total_cooling_degc_low": 18.48160407387801,
+        "total_cooling_degc_central": 85.6202494176522,
+        "total_cooling_degc_high": 187.19238042405135,
+        "mean_cooling_degc_per_treated_cell_central": 0.15482866079141447
+      },
+      "greedy": {
+        "selections": 1507,
+        "cells_treated": 552,
+        "total_cost_usd": 24997754.400000013,
+        "budget_usd": 25000000.0,
+        "budget_used_pct": 99.99101760000005,
+        "total_cooling_provisional": 2.4629564154910106,
+        "cooling_per_million_usd": 0.09852710671847426,
+        "by_intervention": {
+          "cool_pavement": 531,
+          "cool_roof": 512,
+          "street_trees": 464
+        },
+        "total_cooling_index_low": 1.024289753010223,
+        "total_cooling_index_central": 2.4629564154910106,
+        "total_cooling_index_high": 4.579569327362918,
+        "total_cooling_degc_low": 65.43276094793549,
+        "total_cooling_degc_central": 164.15414373056518,
+        "total_cooling_degc_high": 317.901572983055,
+        "mean_cooling_degc_per_treated_cell_central": 0.29738069516406734
+      },
+      "optimized": {
+        "selections": 1522,
+        "cells_treated": 552,
+        "total_cost_usd": 24997887.55000001,
+        "budget_usd": 25000000.0,
+        "budget_used_pct": 99.99155020000003,
+        "total_cooling_provisional": 2.474781180588669,
+        "cooling_per_million_usd": 0.09899961249280315,
+        "by_intervention": {
+          "cool_pavement": 531,
+          "cool_roof": 513,
+          "street_trees": 478
+        },
+        "total_cooling_index_low": 1.026396755087527,
+        "total_cooling_index_central": 2.474781180588669,
+        "total_cooling_index_high": 4.64312773972468,
+        "total_cooling_degc_low": 65.56735856822395,
+        "total_cooling_degc_central": 164.94225519579962,
+        "total_cooling_degc_high": 322.3136296245787,
+        "mean_cooling_degc_per_treated_cell_central": 0.29880843332572393
+      }
+    }
+  },
+  "composition_change_10m": {
+    "Cool roof coating": {
+      "picks_provisional": 107,
+      "spend_provisional": 1567321.81,
+      "picks_real": 459.0,
+      "spend_real": 9964318.18
+    },
+    "Pocket park / vegetated lot conversion": {
+      "picks_provisional": 62,
+      "spend_provisional": 3351750.0,
+      "picks_real": 0.0,
+      "spend_real": 0.0
+    },
+    "Reflective pavement coating": {
+      "picks_provisional": 531,
+      "spend_provisional": 5080890.12,
+      "picks_real": 3.0,
+      "spend_real": 35452.49
+    }
+  },
+  "note": "Cooling values are literature-derived estimates transferred from other cities, not measurements or predicted outcomes for this study area."
+}
