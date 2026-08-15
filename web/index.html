@@ -3,24 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HeatAgent — NYC Urban Heat Island Index (Phase 1)</title>
+<title>HeatAgent — NYC Urban Heat Island Index</title>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.13.0/mapbox-gl.css"
+      integrity="sha256-8p6+yyCBwNgtPP/pwFlC4ZMHCxiA9GSZG25t8KPg60c=" crossorigin="anonymous">
 
 <style>
   :root {
-    --ink:        #1f2328;
-    --ink-2:      #4a5058;
-    --muted:      #6b7280;
-    --surface:    #ffffff;
-    --page:       #f4f5f7;
-    --border:     #dfe2e6;
-    --grid:       #e9ebee;
-    --cool:       #1b5fa8;  /* low UHI Index  */
-    --neutral:    #e2ddd7;  /* index = 1.00   */
-    --warm:       #a32b18;  /* high UHI Index */
-    --accent:     #b0502f;
+    /* Dark theme — tuned to sit under mapbox/dark-v11 without competing with it. */
+    --page:       #0e1117;
+    --surface:    #171b22;
+    --surface-2:  #1e232c;
+    --border:     #2a303a;
+    --grid:       #232932;
+    --ink:        #e8eaed;
+    --ink-2:      #b6bcc6;
+    --muted:      #8b929e;
+
+    /* Shared value ramp: blue (cool) -> yellow -> orange -> red (hot).
+       The map heatmap, the map points, the legend, and the histogram all read
+       from these same stops, so one visual scale explains the whole page.
+       Blue reaches yellow through a pale bridge rather than through cyan/green:
+       a green band would be a hue the data does not mean, and the pale step
+       lands almost exactly on the 1.00 city-mean, which reads as the pivot. */
+    --ramp-0:     #2166ac;
+    --ramp-1:     #7fb0d8;
+    --ramp-2:     #f1e5c0;
+    --ramp-3:     #f2c14e;
+    --ramp-4:     #e8873a;
+    --ramp-5:     #d1372a;
   }
 
   * { box-sizing: border-box; }
@@ -34,17 +45,18 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 56px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 34px 24px 56px; }
 
-  header { margin-bottom: 24px; }
-  h1 { font-size: 23px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
-  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  header { margin-bottom: 22px; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.015em; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; max-width: 76ch; }
 
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
     margin-bottom: 20px;
+    overflow: hidden;
   }
   .card-head {
     display: flex;
@@ -52,80 +64,125 @@
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
-    padding: 14px 18px;
+    padding: 15px 18px;
     border-bottom: 1px solid var(--border);
   }
   .card-title { font-size: 15px; font-weight: 600; margin: 0; }
   .card-note { font-size: 13px; color: var(--muted); margin: 3px 0 0; }
   .card-body { padding: 18px; }
 
-  /* ---- stats panel ---- */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    margin-bottom: 20px;
-  }
-  .stat { background: var(--surface); padding: 14px 18px; }
-  .stat-label {
-    font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em;
-    color: var(--muted); margin: 0 0 4px;
-  }
-  .stat-value {
-    font-size: 21px; font-weight: 600; margin: 0;
-    font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
-  }
-
   /* ---- controls ---- */
-  .toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .toggle {
+    display: inline-flex; border: 1px solid var(--border);
+    border-radius: 7px; overflow: hidden; background: var(--surface-2);
+  }
   .toggle button {
-    appearance: none; border: 0; background: var(--surface); cursor: pointer;
+    appearance: none; border: 0; background: transparent; cursor: pointer;
     font: inherit; font-size: 13.5px; color: var(--ink-2);
-    padding: 7px 15px;
+    padding: 7px 16px; transition: background 120ms, color 120ms;
   }
   .toggle button + button { border-left: 1px solid var(--border); }
-  .toggle button:hover { background: #f0f1f3; }
-  .toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .toggle button:hover { background: #262c36; color: var(--ink); }
+  .toggle button[aria-pressed="true"] { background: var(--ink); color: #0e1117; font-weight: 500; }
+  .toggle button:focus-visible { outline: 2px solid var(--ramp-2); outline-offset: -2px; }
 
   /* ---- map ---- */
-  #map { height: 520px; border-radius: 0 0 8px 8px; background: #eceff1; }
-  .leaflet-container { font: inherit; }
+  .map-shell { position: relative; }
+  #map { height: 560px; background: #12161d; }
+  .mapboxgl-canvas:focus { outline: none; }
+
+  /* Stats panel — floating card over the top-left of the map. */
+  .stats-panel {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    background: rgba(16, 20, 27, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid #333a45;
+    border-radius: 9px;
+    padding: 13px 15px 12px;
+    min-width: 186px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+  .stats-panel h3 {
+    margin: 0 0 10px; font-size: 10.5px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted);
+  }
+  .stats-panel dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 6px 18px; }
+  .stats-panel dt { font-size: 12.5px; color: var(--ink-2); }
+  .stats-panel dd {
+    margin: 0; text-align: right; font-size: 13.5px; font-weight: 600;
+    color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .stats-panel .count { font-size: 19px; letter-spacing: -0.01em; }
 
   /* ---- legend ---- */
   .legend {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 18px; border-top: 1px solid var(--border);
-    font-size: 12.5px; color: var(--muted);
+    display: flex; align-items: center; gap: 11px;
+    padding: 13px 18px; border-top: 1px solid var(--border);
+    font-size: 12.5px; color: var(--muted); flex-wrap: wrap;
   }
   .legend-ramp {
-    flex: 1; height: 10px; border-radius: 5px; min-width: 120px;
-    background: linear-gradient(to right, var(--cool), var(--neutral), var(--warm));
+    flex: 1; height: 9px; border-radius: 5px; min-width: 130px;
+    background: linear-gradient(to right,
+      var(--ramp-0), var(--ramp-1), var(--ramp-2), var(--ramp-3), var(--ramp-4), var(--ramp-5));
   }
-  .legend-tick { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .legend-tick { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-2); }
 
   /* ---- chart ---- */
-  .chart-box { position: relative; height: 300px; }
+  .chart-box { position: relative; height: 310px; }
 
-  /* ---- popup / status ---- */
-  .uhi-popup { font-variant-numeric: tabular-nums; font-size: 13px; line-height: 1.6; }
-  .uhi-popup b { font-size: 15px; }
+  /* ---- popup ---- */
+  .mapboxgl-popup-content {
+    background: #171b22; color: var(--ink);
+    border: 1px solid #333a45; border-radius: 8px;
+    padding: 11px 14px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+    font: inherit;
+  }
+  .mapboxgl-popup-close-button { color: var(--muted); font-size: 17px; padding: 2px 7px; }
+  .mapboxgl-popup-close-button:hover { background: transparent; color: var(--ink); }
+  .mapboxgl-popup-tip { display: none; }
+  .uhi-popup { font-variant-numeric: tabular-nums; font-size: 12.5px; line-height: 1.65; }
+  .uhi-popup .value { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .uhi-popup .delta { color: var(--ink-2); }
+  .uhi-popup .coords { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
   .swatch {
-    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
-    vertical-align: baseline; margin-right: 5px;
+    display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+    margin-right: 7px; vertical-align: middle;
   }
 
-  .status { padding: 18px; color: var(--muted); font-size: 14px; }
-  .status.error { color: #8c2f1c; }
-  .status code {
-    background: #f0f1f3; padding: 1px 5px; border-radius: 3px;
-    font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* ---- notices (token missing, data missing, library blocked) ---- */
+  .notice {
+    display: flex; align-items: center; justify-content: center;
+    height: 560px; padding: 32px; text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 40%, #1b212b 0%, #12161d 70%);
   }
+  .notice-inner { max-width: 46ch; }
+  .notice-icon { font-size: 26px; line-height: 1; margin-bottom: 14px; opacity: 0.85; }
+  .notice h3 { margin: 0 0 9px; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .notice p { margin: 0 0 9px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+  .notice p:last-child { margin-bottom: 0; }
+  .notice a { color: var(--ramp-2); }
+  .notice code, .steps code {
+    background: #232932; color: #d8dde5; padding: 1.5px 6px; border-radius: 4px;
+    font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .steps {
+    margin: 14px 0 0; padding: 0; list-style: none;
+    text-align: left; font-size: 13px; color: var(--ink-2);
+  }
+  .steps li { padding: 5px 0 5px 26px; position: relative; line-height: 1.55; }
+  .steps li::before {
+    content: counter(step); counter-increment: step;
+    position: absolute; left: 0; top: 5px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #2a313c; color: var(--ink-2);
+    font-size: 10.5px; font-weight: 600; text-align: center; line-height: 18px;
+  }
+  .steps { counter-reset: step; }
 
-  footer { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
   footer a { color: var(--ink-2); }
 </style>
 </head>
@@ -135,35 +192,42 @@
   <header>
     <h1>HeatAgent — NYC Urban Heat Island Index</h1>
     <p class="sub">
-      Ground-traverse measurements across the Bronx and Manhattan, 24 July 2021.
-      2025 EY Open Science AI &amp; Data Challenge training data. Phase 1: data exploration only.
+      11,229 ground-traverse measurements across the Bronx and Manhattan, 24 July 2021.
+      2025 EY Open Science AI &amp; Data Challenge training data. Phase 1: data exploration only —
+      no model or prediction is shown here.
     </p>
   </header>
-
-  <section class="stats" id="stats" aria-label="Dataset summary statistics">
-    <div class="stat"><p class="stat-label">Points</p><p class="stat-value" id="s-count">—</p></div>
-    <div class="stat"><p class="stat-label">Min UHI Index</p><p class="stat-value" id="s-min">—</p></div>
-    <div class="stat"><p class="stat-label">Mean UHI Index</p><p class="stat-value" id="s-mean">—</p></div>
-    <div class="stat"><p class="stat-label">Max UHI Index</p><p class="stat-value" id="s-max">—</p></div>
-  </section>
 
   <section class="card">
     <div class="card-head">
       <div>
         <h2 class="card-title">Spatial distribution</h2>
-        <p class="card-note" id="map-note">Heatmap weighted by normalised UHI Index.</p>
+        <p class="card-note" id="map-note">Heat intensity weighted by UHI Index.</p>
       </div>
       <div class="toggle" role="group" aria-label="Map layer">
         <button id="btn-heat" type="button" aria-pressed="true">Heatmap</button>
         <button id="btn-points" type="button" aria-pressed="false">Points</button>
       </div>
     </div>
-    <div id="map"></div>
+
+    <div class="map-shell">
+      <div id="map"></div>
+      <div class="stats-panel" id="stats-panel" hidden>
+        <h3>Dataset</h3>
+        <dl>
+          <dt>Points</dt><dd class="count" id="s-count">—</dd>
+          <dt>Min UHI Index</dt><dd id="s-min">—</dd>
+          <dt>Mean UHI Index</dt><dd id="s-mean">—</dd>
+          <dt>Max UHI Index</dt><dd id="s-max">—</dd>
+        </dl>
+      </div>
+    </div>
+
     <div class="legend">
       <span class="legend-tick" id="lg-lo">—</span>
       <span class="legend-ramp" aria-hidden="true"></span>
       <span class="legend-tick" id="lg-hi">—</span>
-      <span>&nbsp;cooler → warmer than city mean (1.00)</span>
+      <span>&nbsp;cooler → warmer (1.00 = city-wide mean)</span>
     </div>
   </section>
 
@@ -179,21 +243,16 @@
     </div>
   </section>
 
-  <div class="card" id="status-card" hidden>
-    <p class="status error" id="status"></p>
-  </div>
-
   <footer>
-    Basemap © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+    Basemap © <a href="https://www.mapbox.com/about/maps/">Mapbox</a> ©
+    <a href="https://www.openstreetmap.org/about/">OpenStreetMap</a>.
     Ground data: CAPA Strategies (see <code>data/raw/DATA_SOURCES.md</code>).
   </footer>
 
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"
-        integrity="sha256-65UqrlgGoRAnKfKRuriH3eeDrOhZgZo1SCenduc+SGo=" crossorigin=""></script>
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.13.0/mapbox-gl.js"
+        integrity="sha256-e83CuTiNUQxiCl28xkcDV7J6MGCgU3/AyimooJDvpSI=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
         integrity="sha256-0q+JdOlScWOHcunpUk21uab1jW7C1deBQARHtKMcaB4=" crossorigin="anonymous"></script>
 
@@ -201,43 +260,89 @@
 (function () {
   "use strict";
 
-  var COOL = [27, 95, 168];      // --cool
-  var NEUTRAL = [226, 221, 215]; // --neutral
-  var WARM = [163, 43, 24];      // --warm
-  var MIDPOINT = 1.0;            // UHI Index 1.0 == city-wide mean temperature
+  /* ------------------------------------------------------------------ *
+   *  MAPBOX ACCESS TOKEN — paste yours below.
+   *
+   *  The map will not load until you do. Getting one is free and takes
+   *  about a minute; no credit card is required:
+   *
+   *    1. Sign up at https://account.mapbox.com/auth/signup/
+   *    2. Open your account dashboard at https://account.mapbox.com/
+   *    3. Under "Access tokens", copy the token labelled
+   *       "Default public token" (it starts with  pk.  )
+   *    4. Paste it between the quotes below, replacing the placeholder.
+   *
+   *  This is a *public* token — it is meant to be visible in client-side
+   *  code. Do not paste a secret token (one starting with  sk.  ) here.
+   *  Mapbox's free tier covers far more map loads than a demo needs.
+   * ------------------------------------------------------------------ */
+  const MAPBOX_TOKEN = "REPLACE_WITH_YOUR_TOKEN";
 
-  // The full range is dominated by a thin tail: 90% of points sit within
-  // ~±0.026 of the mean, so a min-max domain leaves nearly every mark a pale
-  // neutral that disappears against the basemap. Clip the colour domain to
-  // p5–p95 and clamp beyond it.
-  var CLIP = 0.05;
+  var PLACEHOLDER = "REPLACE_WITH_YOUR_TOKEN";
+  var MAP_STYLE = "mapbox://styles/mapbox/dark-v11";
+  var MIDPOINT = 1.0;   // UHI Index 1.0 == city-wide mean temperature
 
-  function lerp(a, b, t) {
+  // The one value ramp used by the heatmap, the points, the legend and the
+  // histogram. Kept in sync with the --ramp-* custom properties in the CSS.
+  var RAMP = ["#2166ac", "#7fb0d8", "#f1e5c0", "#f2c14e", "#e8873a", "#d1372a"];
+
+  var mapEl = document.getElementById("map");
+
+  // ---- notices ---------------------------------------------------------
+  // Anything that stops the map from drawing replaces the map box with an
+  // explanation, rather than leaving a blank rectangle or a console-only error.
+  // keepStats: the data itself loaded fine and the panel still tells the truth
+  // (a missing token costs you the basemap, not the numbers).
+  function notice(icon, title, bodyHtml, keepStats) {
+    mapEl.className = "notice";
+    mapEl.removeAttribute("style");
+    mapEl.innerHTML =
+      '<div class="notice-inner"><div class="notice-icon">' + icon + "</div>" +
+      "<h3>" + title + "</h3>" + bodyHtml + "</div>";
+    document.getElementById("stats-panel").hidden = !keepStats;
+  }
+
+  function tokenNotice() {
+    notice("🗺️", "Add your free Mapbox token at the top of this file to load the map.",
+      '<p>Get one at <a href="https://account.mapbox.com/auth/signup/" target="_blank" rel="noopener">mapbox.com</a> — ' +
+      "it is free and takes about a minute.</p>" +
+      '<ol class="steps">' +
+        '<li>Sign up at <a href="https://account.mapbox.com/auth/signup/" target="_blank" rel="noopener">mapbox.com</a>.</li>' +
+        '<li>Open your <a href="https://account.mapbox.com/" target="_blank" rel="noopener">account dashboard</a> and copy the <strong>Default public token</strong> (it starts with <code>pk.</code>).</li>' +
+        "<li>Open <code>web/index.html</code>, find <code>const MAPBOX_TOKEN</code> near the bottom, and paste the token in place of <code>REPLACE_WITH_YOUR_TOKEN</code>.</li>" +
+        "<li>Reload this page.</li>" +
+      "</ol>", true);
+  }
+
+  // ---- helpers ---------------------------------------------------------
+  function hexToRgb(hex) {
+    return [
+      parseInt(hex.slice(1, 3), 16),
+      parseInt(hex.slice(3, 5), 16),
+      parseInt(hex.slice(5, 7), 16)
+    ];
+  }
+
+  // Sample the shared ramp at t in [0, 1] — used for the histogram bars and
+  // the popup swatch, so they match what Mapbox interpolates on the map.
+  function rampColor(t) {
+    t = Math.max(0, Math.min(1, t));
+    var seg = 1 / (RAMP.length - 1);
+    var i = Math.min(RAMP.length - 2, Math.floor(t / seg));
+    var f = (t - i * seg) / seg;
+    var a = hexToRgb(RAMP[i]), b = hexToRgb(RAMP[i + 1]);
     return "rgb(" +
-      Math.round(a[0] + (b[0] - a[0]) * t) + "," +
-      Math.round(a[1] + (b[1] - a[1]) * t) + "," +
-      Math.round(a[2] + (b[2] - a[2]) * t) + ")";
+      Math.round(a[0] + (b[0] - a[0]) * f) + "," +
+      Math.round(a[1] + (b[1] - a[1]) * f) + "," +
+      Math.round(a[2] + (b[2] - a[2]) * f) + ")";
   }
 
-  function quantile(sorted, p) {
-    var i = (sorted.length - 1) * p;
-    var lo = Math.floor(i), hi = Math.ceil(i);
-    return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
-  }
-
-  // Diverging scale: one hue each side of a neutral midpoint anchored at 1.00,
-  // symmetric so equal departures from the city mean get equal colour weight.
-  function makeScale(span) {
-    return function (v) {
-      var t = Math.max(-1, Math.min(1, (v - MIDPOINT) / span));
-      return t < 0 ? lerp(NEUTRAL, COOL, -t) : lerp(NEUTRAL, WARM, t);
-    };
-  }
-
-  function fail(html) {
-    var card = document.getElementById("status-card");
-    document.getElementById("status").innerHTML = html;
-    card.hidden = false;
+  // ---- boot ------------------------------------------------------------
+  if (typeof mapboxgl === "undefined" || typeof Chart === "undefined") {
+    notice("🔌", "Could not load the map libraries.",
+      "<p>Mapbox GL JS and Chart.js are loaded from a CDN, so this page needs an " +
+      "internet connection the first time it opens. Check your connection and reload.</p>");
+    return;
   }
 
   fetch("data.json")
@@ -247,135 +352,266 @@
     })
     .then(render)
     .catch(function (err) {
-      fail(
-        "<strong>Could not load data.json.</strong><br>" + err.message +
-        "<br><br>This page must be served over HTTP — opening it as a <code>file://</code> URL " +
+      notice("📄", "Could not load data.json.",
+        "<p>" + err.message + "</p>" +
+        "<p>This page must be served over HTTP — opening it as a <code>file://</code> URL " +
         "blocks <code>fetch()</code> under the browser's CORS rules. From the " +
-        "<code>web/</code> directory run <code>python -m http.server 8000</code> " +
-        "and open <code>http://localhost:8000</code>. If the server is running, check that " +
-        "<code>web/data.json</code> exists — generate it with <code>python scripts/eda.py</code>."
-      );
+        "<code>web/</code> directory run <code>python -m http.server 8000</code>, then open " +
+        "<code>http://localhost:8000</code>.</p>" +
+        "<p>If the server is already running, generate the file with " +
+        "<code>python scripts/eda.py</code>.</p>");
     });
 
   function render(points) {
     if (!Array.isArray(points) || points.length === 0) {
-      fail("<strong>data.json contained no points.</strong> Re-run <code>python scripts/eda.py</code>.");
+      notice("📄", "data.json contained no points.",
+        "<p>Re-run <code>python scripts/eda.py</code> to regenerate it.</p>");
       return;
     }
 
-    // ---- summary stats -------------------------------------------------
+    // ---- summary stats and bounds --------------------------------------
     var min = Infinity, max = -Infinity, sum = 0;
-    var latSum = 0, lonSum = 0;
-    for (var i = 0; i < points.length; i++) {
-      var v = points[i].uhi_index;
-      if (v < min) min = v;
-      if (v > max) max = v;
-      sum += v;
-      latSum += points[i].lat;
-      lonSum += points[i].lon;
-    }
-    var mean = sum / points.length;
+    var minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
 
-    var sorted = points.map(function (p) { return p.uhi_index; }).sort(function (a, b) { return a - b; });
-    var clipLo = quantile(sorted, CLIP);
-    var clipHi = quantile(sorted, 1 - CLIP);
-    var colorSpan = Math.max(MIDPOINT - clipLo, clipHi - MIDPOINT) || 1;
-    var scale = makeScale(colorSpan);
+    for (var i = 0; i < points.length; i++) {
+      var p = points[i];
+      if (p.uhi_index < min) min = p.uhi_index;
+      if (p.uhi_index > max) max = p.uhi_index;
+      sum += p.uhi_index;
+      if (p.lat < minLat) minLat = p.lat;
+      if (p.lat > maxLat) maxLat = p.lat;
+      if (p.lon < minLon) minLon = p.lon;
+      if (p.lon > maxLon) maxLon = p.lon;
+    }
+
+    var mean = sum / points.length;
+    var span = (max - min) || 1;
+    var normalize = function (v) { return (v - min) / span; };  // 0-1 across the dataset
 
     document.getElementById("s-count").textContent = points.length.toLocaleString();
     document.getElementById("s-min").textContent = min.toFixed(4);
     document.getElementById("s-mean").textContent = mean.toFixed(4);
     document.getElementById("s-max").textContent = max.toFixed(4);
-    document.getElementById("lg-lo").textContent = "≤ " + (MIDPOINT - colorSpan).toFixed(3);
-    document.getElementById("lg-hi").textContent = "≥ " + (MIDPOINT + colorSpan).toFixed(3);
+    document.getElementById("lg-lo").textContent = min.toFixed(3);
+    document.getElementById("lg-hi").textContent = max.toFixed(3);
 
-    // ---- map -----------------------------------------------------------
-    var map = L.map("map", { preferCanvas: true })
-      .setView([latSum / points.length, lonSum / points.length], 12);
+    buildHistogram(points, min, span, normalize);
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
-
-    var span = max - min || 1;
-
-    // Heatmap layer — weight is the min-max normalised UHI Index.
-    var heatLayer = L.heatLayer(
-      points.map(function (p) { return [p.lat, p.lon, (p.uhi_index - min) / span]; }),
-      {
-        radius: 12,
-        blur: 16,
-        minOpacity: 0.35,
-        max: 1.0,
-        gradient: { 0.0: "#1b5fa8", 0.35: "#7ea9d1", 0.5: "#e2ddd7", 0.7: "#cb8067", 1.0: "#a32b18" }
-      }
-    );
-
-    // Points layer — same diverging scale, drawn on the shared canvas renderer.
-    var renderer = L.canvas({ padding: 0.3 });
-    var pointLayer = L.layerGroup(points.map(function (p) {
-      var color = scale(p.uhi_index);
-      return L.circleMarker([p.lat, p.lon], {
-        renderer: renderer,
-        radius: 3.6,
-        // A dark hairline, not a white one: the OSM basemap is light and busy,
-        // so a white ring would erase near-neutral marks entirely.
-        color: "#2b3036",
-        weight: 0.5,
-        opacity: 0.55,
-        fillColor: color,
-        fillOpacity: 0.9
-      }).bindPopup(
-        '<div class="uhi-popup"><span class="swatch" style="background:' + color + '"></span>' +
-        "<b>" + p.uhi_index.toFixed(4) + "</b> UHI Index<br>" +
-        (p.uhi_index >= MIDPOINT
-          ? "+" + ((p.uhi_index - MIDPOINT) * 100).toFixed(2) + "% vs city mean"
-          : ((p.uhi_index - MIDPOINT) * 100).toFixed(2) + "% vs city mean") +
-        "<br>" + p.lat.toFixed(5) + ", " + p.lon.toFixed(5) + "</div>"
-      );
-    }));
-
-    var bounds = L.latLngBounds(points.map(function (p) { return [p.lat, p.lon]; }));
-    map.fitBounds(bounds, { padding: [24, 24] });
-
-    heatLayer.addTo(map);
-
-    var btnHeat = document.getElementById("btn-heat");
-    var btnPoints = document.getElementById("btn-points");
-    var note = document.getElementById("map-note");
-
-    function show(view) {
-      var heat = view === "heat";
-      if (heat) {
-        map.removeLayer(pointLayer);
-        heatLayer.addTo(map);
-        note.textContent = "Heatmap weighted by normalised UHI Index.";
-      } else {
-        map.removeLayer(heatLayer);
-        pointLayer.addTo(map);
-        note.textContent = "One circle per measurement point — click a point for its value.";
-      }
-      btnHeat.setAttribute("aria-pressed", String(heat));
-      btnPoints.setAttribute("aria-pressed", String(!heat));
+    // The histogram and stats are independent of Mapbox, so they are built
+    // first — a missing token costs you the map, not the whole page.
+    if (!MAPBOX_TOKEN || MAPBOX_TOKEN === PLACEHOLDER) {
+      tokenNotice();
+      return;
     }
 
-    btnHeat.addEventListener("click", function () { show("heat"); });
-    btnPoints.addEventListener("click", function () { show("points"); });
+    buildMap(points, min, max, span, normalize);
+  }
 
-    // Deep link: ?view=points opens straight into the points layer.
-    if (new URLSearchParams(location.search).get("view") === "points") show("points");
+  // ---- map -------------------------------------------------------------
+  function buildMap(points, min, max, span, normalize) {
+    mapboxgl.accessToken = MAPBOX_TOKEN;
 
-    // ---- histogram ------------------------------------------------------
+    // GeoJSON FeatureCollection: uhi_index carried raw, plus a 0-1 normalised
+    // copy so the style expressions can read a fixed domain.
+    var geojson = {
+      type: "FeatureCollection",
+      features: points.map(function (p) {
+        return {
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [p.lon, p.lat] },
+          properties: { uhi_index: p.uhi_index, uhi_norm: normalize(p.uhi_index) }
+        };
+      })
+    };
+
+    var bounds = [
+      [Math.min.apply(null, points.map(function (p) { return p.lon; })),
+       Math.min.apply(null, points.map(function (p) { return p.lat; }))],
+      [Math.max.apply(null, points.map(function (p) { return p.lon; })),
+       Math.max.apply(null, points.map(function (p) { return p.lat; }))]
+    ];
+
+    var map;
+    try {
+      map = new mapboxgl.Map({
+        container: "map",
+        style: MAP_STYLE,
+        bounds: bounds,
+        fitBoundsOptions: { padding: { top: 40, bottom: 40, left: 210, right: 40 } },
+        attributionControl: true,
+        cooperativeGestures: false
+      });
+    } catch (err) {
+      notice("🗺️", "Mapbox GL JS could not start.", "<p>" + err.message + "</p>");
+      return;
+    }
+
+    map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
+    map.addControl(new mapboxgl.FullscreenControl(), "top-right");
+    map.scrollZoom.disable();   // page scrolls past the map instead of zooming it
+
+    // An invalid or revoked token surfaces here, not as a blank map. Mapbox
+    // fires this once per failed request, so tear the map down and latch.
+    var reported = false;
+    map.on("error", function (e) {
+      var msg = (e && e.error && e.error.message) || "";
+      if (reported || !/access token|401|Unauthorized|Not Authorized/i.test(msg)) return;
+      reported = true;
+      try { map.remove(); } catch (_) { /* already torn down */ }
+      notice("🔑", "Mapbox rejected that access token.",
+        "<p>Check that you pasted the <strong>Default public token</strong> " +
+        "(starting <code>pk.</code>) from your " +
+        '<a href="https://account.mapbox.com/" target="_blank" rel="noopener">Mapbox dashboard</a>, ' +
+        "with no stray spaces or quotes.</p>" +
+        '<p style="font-size:12px;opacity:0.75">Mapbox reported: ' + msg + "</p>", true);
+    });
+
+    map.on("load", function () {
+      document.getElementById("stats-panel").hidden = false;
+
+      map.addSource("uhi", { type: "geojson", data: geojson });
+
+      // -- heatmap layer ------------------------------------------------
+      map.addLayer({
+        id: "uhi-heat",
+        type: "heatmap",
+        source: "uhi",
+        paint: {
+          // Weight each point by its normalised UHI Index, so hotter readings
+          // contribute more to the accumulated density.
+          "heatmap-weight": [
+            "interpolate", ["linear"], ["get", "uhi_norm"],
+            0, 0.05,
+            1, 1
+          ],
+          "heatmap-intensity": [
+            "interpolate", ["linear"], ["zoom"],
+            10, 0.8,
+            16, 2.4
+          ],
+          // Blue -> cyan -> yellow -> orange -> red, transparent at zero density
+          // so the dark basemap shows through where there are no readings.
+          "heatmap-color": [
+            "interpolate", ["linear"], ["heatmap-density"],
+            0.00, "rgba(33, 102, 172, 0)",
+            0.12, RAMP[0],
+            0.30, RAMP[1],
+            0.48, RAMP[2],
+            0.66, RAMP[3],
+            0.83, RAMP[4],
+            1.00, RAMP[5]
+          ],
+          "heatmap-radius": [
+            "interpolate", ["linear"], ["zoom"],
+            10, 8,
+            13, 16,
+            16, 30
+          ],
+          "heatmap-opacity": [
+            "interpolate", ["linear"], ["zoom"],
+            14, 0.9,
+            16.5, 0.65
+          ]
+        }
+      });
+
+      // -- points layer -------------------------------------------------
+      map.addLayer({
+        id: "uhi-points",
+        type: "circle",
+        source: "uhi",
+        layout: { visibility: "none" },
+        paint: {
+          "circle-color": [
+            "interpolate", ["linear"], ["get", "uhi_norm"],
+            0.00, RAMP[0],
+            0.20, RAMP[1],
+            0.40, RAMP[2],
+            0.60, RAMP[3],
+            0.80, RAMP[4],
+            1.00, RAMP[5]
+          ],
+          "circle-radius": [
+            "interpolate", ["linear"], ["zoom"],
+            10, 1.8,
+            13, 3.2,
+            16, 6
+          ],
+          "circle-opacity": 0.9,
+          // A dark hairline keeps dense clusters from fusing into one blob.
+          "circle-stroke-width": 0.5,
+          "circle-stroke-color": "#0e1117",
+          "circle-stroke-opacity": 0.5
+        }
+      });
+
+      // -- popups -------------------------------------------------------
+      var popup = new mapboxgl.Popup({ closeButton: true, closeOnClick: true, offset: 10 });
+
+      map.on("click", "uhi-points", function (e) {
+        var f = e.features[0];
+        var v = f.properties.uhi_index;
+        var lon = f.geometry.coordinates[0];
+        var lat = f.geometry.coordinates[1];
+        var delta = (v - MIDPOINT) * 100;
+
+        popup
+          .setLngLat(f.geometry.coordinates.slice())
+          .setHTML(
+            '<div class="uhi-popup">' +
+              '<div><span class="swatch" style="background:' + rampColor(normalize(v)) + '"></span>' +
+              '<span class="value">' + v.toFixed(4) + "</span></div>" +
+              '<div class="delta">' + (delta >= 0 ? "+" : "") + delta.toFixed(2) +
+              "% vs city-wide mean</div>" +
+              '<div class="coords">' + lat.toFixed(5) + ", " + lon.toFixed(5) + "</div>" +
+            "</div>"
+          )
+          .addTo(map);
+      });
+
+      map.on("mouseenter", "uhi-points", function () { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "uhi-points", function () { map.getCanvas().style.cursor = ""; });
+
+      // -- layer toggle -------------------------------------------------
+      var btnHeat = document.getElementById("btn-heat");
+      var btnPoints = document.getElementById("btn-points");
+      var note = document.getElementById("map-note");
+
+      function show(view) {
+        var heat = view === "heat";
+        map.setLayoutProperty("uhi-heat", "visibility", heat ? "visible" : "none");
+        map.setLayoutProperty("uhi-points", "visibility", heat ? "none" : "visible");
+        if (heat) popup.remove();
+        note.textContent = heat
+          ? "Heat intensity weighted by UHI Index."
+          : "One circle per measurement point — click a point for its exact value.";
+        btnHeat.setAttribute("aria-pressed", String(heat));
+        btnPoints.setAttribute("aria-pressed", String(!heat));
+      }
+
+      btnHeat.addEventListener("click", function () { show("heat"); });
+      btnPoints.addEventListener("click", function () { show("points"); });
+
+      // Deep link: ?view=points opens straight into the points layer.
+      if (new URLSearchParams(location.search).get("view") === "points") show("points");
+    });
+  }
+
+  // ---- histogram -------------------------------------------------------
+  function buildHistogram(points, min, span, normalize) {
     var BINS = 60;
     var width = span / BINS;
     var counts = new Array(BINS).fill(0);
-    for (var j = 0; j < points.length; j++) {
-      var idx = Math.min(BINS - 1, Math.floor((points[j].uhi_index - min) / width));
+
+    for (var i = 0; i < points.length; i++) {
+      var idx = Math.min(BINS - 1, Math.floor((points[i].uhi_index - min) / width));
       counts[idx]++;
     }
 
     var centers = counts.map(function (_, k) { return min + width * (k + 0.5); });
+
+    Chart.defaults.color = "#8b929e";
+    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
 
     new Chart(document.getElementById("hist"), {
       type: "bar",
@@ -384,20 +620,26 @@
         datasets: [{
           label: "Measurement points",
           data: counts,
-          backgroundColor: centers.map(scale),
+          backgroundColor: centers.map(function (c) { return rampColor(normalize(c)); }),
           borderWidth: 0,
           borderRadius: 2,
           categoryPercentage: 1.0,
-          barPercentage: 0.92   // 2px-ish surface gap between adjacent bars
+          barPercentage: 0.9
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { display: false },  // single series — the title names it
+          legend: { display: false },   // single series — the card title names it
           tooltip: {
             displayColors: false,
+            backgroundColor: "#0e1117",
+            borderColor: "#333a45",
+            borderWidth: 1,
+            titleColor: "#e8eaed",
+            bodyColor: "#b6bcc6",
+            padding: 10,
             callbacks: {
               title: function (items) {
                 var k = items[0].dataIndex;
@@ -414,16 +656,21 @@
         },
         scales: {
           x: {
-            title: { display: true, text: "UHI Index (1.00 = city-wide mean temperature)", color: "#6b7280" },
+            title: {
+              display: true,
+              text: "UHI Index (1.00 = city-wide mean temperature)",
+              color: "#8b929e"
+            },
             grid: { display: false },
-            ticks: { color: "#6b7280", maxTicksLimit: 12, autoSkip: true, maxRotation: 0 }
+            border: { color: "#2a303a" },
+            ticks: { color: "#8b929e", maxTicksLimit: 12, autoSkip: true, maxRotation: 0 }
           },
           y: {
             beginAtZero: true,
-            title: { display: true, text: "Number of points", color: "#6b7280" },
-            grid: { color: "#e9ebee", drawTicks: false },
+            title: { display: true, text: "Number of points", color: "#8b929e" },
+            grid: { color: "#232932", drawTicks: false },
             border: { display: false },
-            ticks: { color: "#6b7280", padding: 8 }
+            ticks: { color: "#8b929e", padding: 8 }
           }
         }
       }

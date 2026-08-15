@@ -109,3 +109,82 @@ cd web && python -m http.server 8000
 
 Git history has one commit per numbered setup step. Full EDA output: `docs/eda_summary.txt`.
 Full provenance: `data/raw/DATA_SOURCES.md`.
+
+---
+
+# Phase 1.1 — Mapbox upgrade
+
+**Date:** 15 August 2026 · **Scope:** frontend only. The data pipeline
+(`fetch_dataset.py`, `eda.py`) and every Phase 1 figure are untouched; `web/index.html` is
+the only file whose behaviour changed.
+
+## What changed
+
+`web/index.html` was moved off Leaflet/OSM onto **Mapbox GL JS 3.13.0** with the
+`mapbox://styles/mapbox/dark-v11` base style, for a darker and more presentation-ready
+look. `data.json` is converted in-browser to a GeoJSON `FeatureCollection` and used as a
+single source for two layers:
+
+- **Heatmap** — Mapbox GL's native `type: "heatmap"` (no plugin). `heatmap-weight` is
+  driven by the UHI Index normalized 0–1 across the dataset min/max; `heatmap-color` is an
+  `interpolate` expression over `heatmap-density`, transparent at zero density and running
+  blue → yellow → orange → red.
+- **Points** — `type: "circle"`, small radius, colored by the same ramp on the same
+  `interpolate` expression, with a click popup giving exact latitude, longitude, UHI Index,
+  and percentage departure from the city-wide mean.
+
+A toggle switches between the two. The stats panel moved from a row above the map into a
+floating dark card overlaying the map's top-left corner, and the Chart.js histogram was
+restyled for the dark theme — bars carry the same ramp as the map, so one color scale
+explains the whole page.
+
+**One deviation worth stating.** The brief specified a blue → yellow → orange → red heatmap
+ramp and "the same red/blue scale" for the points. Those are resolved into a *single* ramp
+used everywhere, so the legend explains both layers. That ramp reaches yellow from blue
+through a pale bridge rather than through cyan/green: a green band would be a hue the data
+does not mean, and the pale step lands almost exactly on the 1.00 city-mean, which reads
+naturally as the pivot between cooler and warmer.
+
+## No build step — confirmed
+
+Still one self-contained static HTML file. Verified served with
+`python -m http.server 8000` from `web/` and loaded in headless Chrome: no npm, no bundler,
+no framework, no backend, and no new project dependencies. Mapbox GL JS and Chart.js are
+CDN `<script>` tags, both pinned with SRI hashes.
+
+## Fallback handling — confirmed working
+
+Tested by loading the page as committed, with `MAPBOX_TOKEN` left at
+`"REPLACE_WITH_YOUR_TOKEN"`:
+
+- The map area is replaced by a clear message — *"Add your free Mapbox token at the top of
+  this file to load the map. Get one at mapbox.com"* — followed by four numbered steps
+  (sign up → copy the **Default public token** → paste over the placeholder → reload).
+- No blank map, no broken canvas, no console-only error.
+- The histogram, the legend, and the stats panel (11,229 / 0.9561 / 1.0000 / 1.0460) still
+  render, because they depend on `data.json` rather than on Mapbox. A missing token costs
+  the basemap, not the page.
+
+Three further failure paths were given the same treatment and verified: an **invalid or
+revoked token** (Mapbox's 401 is caught in the map's `error` handler and reported as
+*"Mapbox rejected that access token"* rather than a blank tile grid), **`data.json` missing
+or the page opened over `file://`**, and **the CDN libraries being unreachable**.
+
+## Testing caveat — read this
+
+The page was tested **with the placeholder token and with a deliberately invalid `pk.`
+token only.** This report cannot embed a real personal Mapbox token, so:
+
+- **Verified:** the page loads, the libraries load, `data.json` parses, the histogram and
+  stats panel render, the layer-toggle buttons are present and wired, and both the
+  missing-token and rejected-token paths display correctly. The invalid-token test confirms
+  the Mapbox code path genuinely executes — the library initialized, constructed the map,
+  and issued an authenticated style request that came back 401.
+- **Not verified end-to-end:** the rendered dark basemap, the heatmap layer, and the circle
+  points drawing on screen. Those require a valid token, and Mapbox refuses to serve style
+  or tile data without one.
+
+The layer definitions follow Mapbox GL's documented expression syntax, but **anyone
+presenting this should paste in their token and load the page once beforehand** rather than
+trusting it live. The scope note from Phase 1 is unchanged: no feature engineering, no ML
+model, no satellite imagery, and no agent logic — this phase changed presentation only.
