@@ -1,0 +1,11 @@
+{
+  "degc_per_index_unit": 66.64922801642014,
+  "ci95_low": 63.88110469292416,
+  "ci95_high": 69.41735133991611,
+  "intercept_degc": -26.12934795132727,
+  "r2": 0.17516499997761914,
+  "n": 10489,
+  "stderr": 1.4123078181101927,
+  "relative_ci_width": 0.08306542793906034,
+  "caveat": "Slope is degC of SURFACE temperature (satellite LST, +33 days) per unit of an AIR temperature index (ground traverse). Surface temperature varies more than air temperature, so this slope likely OVERSTATES degC of air temperature per index unit. Direction of bias is known; magnitude is not."
+}
