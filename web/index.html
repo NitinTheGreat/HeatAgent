@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeatAgent — NYC Urban Heat Island Index (Phase 1)</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+<style>
+  :root {
+    --ink:        #1f2328;
+    --ink-2:      #4a5058;
+    --muted:      #6b7280;
+    --surface:    #ffffff;
+    --page:       #f4f5f7;
+    --border:     #dfe2e6;
+    --grid:       #e9ebee;
+    --cool:       #1b5fa8;  /* low UHI Index  */
+    --neutral:    #e2ddd7;  /* index = 1.00   */
+    --warm:       #a32b18;  /* high UHI Index */
+    --accent:     #b0502f;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 56px; }
+
+  header { margin-bottom: 24px; }
+  h1 { font-size: 23px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 15px; font-weight: 600; margin: 0; }
+  .card-note { font-size: 13px; color: var(--muted); margin: 3px 0 0; }
+  .card-body { padding: 18px; }
+
+  /* ---- stats panel ---- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .stat { background: var(--surface); padding: 14px 18px; }
+  .stat-label {
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin: 0 0 4px;
+  }
+  .stat-value {
+    font-size: 21px; font-weight: 600; margin: 0;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+  }
+
+  /* ---- controls ---- */
+  .toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .toggle button {
+    appearance: none; border: 0; background: var(--surface); cursor: pointer;
+    font: inherit; font-size: 13.5px; color: var(--ink-2);
+    padding: 7px 15px;
+  }
+  .toggle button + button { border-left: 1px solid var(--border); }
+  .toggle button:hover { background: #f0f1f3; }
+  .toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+  /* ---- map ---- */
+  #map { height: 520px; border-radius: 0 0 8px 8px; background: #eceff1; }
+  .leaflet-container { font: inherit; }
+
+  /* ---- legend ---- */
+  .legend {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 18px; border-top: 1px solid var(--border);
+    font-size: 12.5px; color: var(--muted);
+  }
+  .legend-ramp {
+    flex: 1; height: 10px; border-radius: 5px; min-width: 120px;
+    background: linear-gradient(to right, var(--cool), var(--neutral), var(--warm));
+  }
+  .legend-tick { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---- chart ---- */
+  .chart-box { position: relative; height: 300px; }
+
+  /* ---- popup / status ---- */
+  .uhi-popup { font-variant-numeric: tabular-nums; font-size: 13px; line-height: 1.6; }
+  .uhi-popup b { font-size: 15px; }
+  .swatch {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    vertical-align: baseline; margin-right: 5px;
+  }
+
+  .status { padding: 18px; color: var(--muted); font-size: 14px; }
+  .status.error { color: #8c2f1c; }
+  .status code {
+    background: #f0f1f3; padding: 1px 5px; border-radius: 3px;
+    font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  footer a { color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>HeatAgent — NYC Urban Heat Island Index</h1>
+    <p class="sub">
+      Ground-traverse measurements across the Bronx and Manhattan, 24 July 2021.
+      2025 EY Open Science AI &amp; Data Challenge training data. Phase 1: data exploration only.
+    </p>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Dataset summary statistics">
+    <div class="stat"><p class="stat-label">Points</p><p class="stat-value" id="s-count">—</p></div>
+    <div class="stat"><p class="stat-label">Min UHI Index</p><p class="stat-value" id="s-min">—</p></div>
+    <div class="stat"><p class="stat-label">Mean UHI Index</p><p class="stat-value" id="s-mean">—</p></div>
+    <div class="stat"><p class="stat-label">Max UHI Index</p><p class="stat-value" id="s-max">—</p></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Spatial distribution</h2>
+        <p class="card-note" id="map-note">Heatmap weighted by normalised UHI Index.</p>
+      </div>
+      <div class="toggle" role="group" aria-label="Map layer">
+        <button id="btn-heat" type="button" aria-pressed="true">Heatmap</button>
+        <button id="btn-points" type="button" aria-pressed="false">Points</button>
+      </div>
+    </div>
+    <div id="map"></div>
+    <div class="legend">
+      <span class="legend-tick" id="lg-lo">—</span>
+      <span class="legend-ramp" aria-hidden="true"></span>
+      <span class="legend-tick" id="lg-hi">—</span>
+      <span>&nbsp;cooler → warmer than city mean (1.00)</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">UHI Index distribution</h2>
+        <p class="card-note">All measurement points, 60 equal-width bins. Bar colour matches the map scale.</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-box"><canvas id="hist"></canvas></div>
+    </div>
+  </section>
+
+  <div class="card" id="status-card" hidden>
+    <p class="status error" id="status"></p>
+  </div>
+
+  <footer>
+    Basemap © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+    Ground data: CAPA Strategies (see <code>data/raw/DATA_SOURCES.md</code>).
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"
+        integrity="sha256-65UqrlgGoRAnKfKRuriH3eeDrOhZgZo1SCenduc+SGo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+        integrity="sha256-0q+JdOlScWOHcunpUk21uab1jW7C1deBQARHtKMcaB4=" crossorigin="anonymous"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  var COOL = [27, 95, 168];      // --cool
+  var NEUTRAL = [226, 221, 215]; // --neutral
+  var WARM = [163, 43, 24];      // --warm
+  var MIDPOINT = 1.0;            // UHI Index 1.0 == city-wide mean temperature
+
+  // The full range is dominated by a thin tail: 90% of points sit within
+  // ~±0.026 of the mean, so a min-max domain leaves nearly every mark a pale
+  // neutral that disappears against the basemap. Clip the colour domain to
+  // p5–p95 and clamp beyond it.
+  var CLIP = 0.05;
+
+  function lerp(a, b, t) {
+    return "rgb(" +
+      Math.round(a[0] + (b[0] - a[0]) * t) + "," +
+      Math.round(a[1] + (b[1] - a[1]) * t) + "," +
+      Math.round(a[2] + (b[2] - a[2]) * t) + ")";
+  }
+
+  function quantile(sorted, p) {
+    var i = (sorted.length - 1) * p;
+    var lo = Math.floor(i), hi = Math.ceil(i);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
+  }
+
+  // Diverging scale: one hue each side of a neutral midpoint anchored at 1.00,
+  // symmetric so equal departures from the city mean get equal colour weight.
+  function makeScale(span) {
+    return function (v) {
+      var t = Math.max(-1, Math.min(1, (v - MIDPOINT) / span));
+      return t < 0 ? lerp(NEUTRAL, COOL, -t) : lerp(NEUTRAL, WARM, t);
+    };
+  }
+
+  function fail(html) {
+    var card = document.getElementById("status-card");
+    document.getElementById("status").innerHTML = html;
+    card.hidden = false;
+  }
+
+  fetch("data.json")
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " fetching data.json");
+      return r.json();
+    })
+    .then(render)
+    .catch(function (err) {
+      fail(
+        "<strong>Could not load data.json.</strong><br>" + err.message +
+        "<br><br>This page must be served over HTTP — opening it as a <code>file://</code> URL " +
+        "blocks <code>fetch()</code> under the browser's CORS rules. From the " +
+        "<code>web/</code> directory run <code>python -m http.server 8000</code> " +
+        "and open <code>http://localhost:8000</code>. If the server is running, check that " +
+        "<code>web/data.json</code> exists — generate it with <code>python scripts/eda.py</code>."
+      );
+    });
+
+  function render(points) {
+    if (!Array.isArray(points) || points.length === 0) {
+      fail("<strong>data.json contained no points.</strong> Re-run <code>python scripts/eda.py</code>.");
+      return;
+    }
+
+    // ---- summary stats -------------------------------------------------
+    var min = Infinity, max = -Infinity, sum = 0;
+    var latSum = 0, lonSum = 0;
+    for (var i = 0; i < points.length; i++) {
+      var v = points[i].uhi_index;
+      if (v < min) min = v;
+      if (v > max) max = v;
+      sum += v;
+      latSum += points[i].lat;
+      lonSum += points[i].lon;
+    }
+    var mean = sum / points.length;
+
+    var sorted = points.map(function (p) { return p.uhi_index; }).sort(function (a, b) { return a - b; });
+    var clipLo = quantile(sorted, CLIP);
+    var clipHi = quantile(sorted, 1 - CLIP);
+    var colorSpan = Math.max(MIDPOINT - clipLo, clipHi - MIDPOINT) || 1;
+    var scale = makeScale(colorSpan);
+
+    document.getElementById("s-count").textContent = points.length.toLocaleString();
+    document.getElementById("s-min").textContent = min.toFixed(4);
+    document.getElementById("s-mean").textContent = mean.toFixed(4);
+    document.getElementById("s-max").textContent = max.toFixed(4);
+    document.getElementById("lg-lo").textContent = "≤ " + (MIDPOINT - colorSpan).toFixed(3);
+    document.getElementById("lg-hi").textContent = "≥ " + (MIDPOINT + colorSpan).toFixed(3);
+
+    // ---- map -----------------------------------------------------------
+    var map = L.map("map", { preferCanvas: true })
+      .setView([latSum / points.length, lonSum / points.length], 12);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var span = max - min || 1;
+
+    // Heatmap layer — weight is the min-max normalised UHI Index.
+    var heatLayer = L.heatLayer(
+      points.map(function (p) { return [p.lat, p.lon, (p.uhi_index - min) / span]; }),
+      {
+        radius: 12,
+        blur: 16,
+        minOpacity: 0.35,
+        max: 1.0,
+        gradient: { 0.0: "#1b5fa8", 0.35: "#7ea9d1", 0.5: "#e2ddd7", 0.7: "#cb8067", 1.0: "#a32b18" }
+      }
+    );
+
+    // Points layer — same diverging scale, drawn on the shared canvas renderer.
+    var renderer = L.canvas({ padding: 0.3 });
+    var pointLayer = L.layerGroup(points.map(function (p) {
+      var color = scale(p.uhi_index);
+      return L.circleMarker([p.lat, p.lon], {
+        renderer: renderer,
+        radius: 3.6,
+        // A dark hairline, not a white one: the OSM basemap is light and busy,
+        // so a white ring would erase near-neutral marks entirely.
+        color: "#2b3036",
+        weight: 0.5,
+        opacity: 0.55,
+        fillColor: color,
+        fillOpacity: 0.9
+      }).bindPopup(
+        '<div class="uhi-popup"><span class="swatch" style="background:' + color + '"></span>' +
+        "<b>" + p.uhi_index.toFixed(4) + "</b> UHI Index<br>" +
+        (p.uhi_index >= MIDPOINT
+          ? "+" + ((p.uhi_index - MIDPOINT) * 100).toFixed(2) + "% vs city mean"
+          : ((p.uhi_index - MIDPOINT) * 100).toFixed(2) + "% vs city mean") +
+        "<br>" + p.lat.toFixed(5) + ", " + p.lon.toFixed(5) + "</div>"
+      );
+    }));
+
+    var bounds = L.latLngBounds(points.map(function (p) { return [p.lat, p.lon]; }));
+    map.fitBounds(bounds, { padding: [24, 24] });
+
+    heatLayer.addTo(map);
+
+    var btnHeat = document.getElementById("btn-heat");
+    var btnPoints = document.getElementById("btn-points");
+    var note = document.getElementById("map-note");
+
+    function show(view) {
+      var heat = view === "heat";
+      if (heat) {
+        map.removeLayer(pointLayer);
+        heatLayer.addTo(map);
+        note.textContent = "Heatmap weighted by normalised UHI Index.";
+      } else {
+        map.removeLayer(heatLayer);
+        pointLayer.addTo(map);
+        note.textContent = "One circle per measurement point — click a point for its value.";
+      }
+      btnHeat.setAttribute("aria-pressed", String(heat));
+      btnPoints.setAttribute("aria-pressed", String(!heat));
+    }
+
+    btnHeat.addEventListener("click", function () { show("heat"); });
+    btnPoints.addEventListener("click", function () { show("points"); });
+
+    // Deep link: ?view=points opens straight into the points layer.
+    if (new URLSearchParams(location.search).get("view") === "points") show("points");
+
+    // ---- histogram ------------------------------------------------------
+    var BINS = 60;
+    var width = span / BINS;
+    var counts = new Array(BINS).fill(0);
+    for (var j = 0; j < points.length; j++) {
+      var idx = Math.min(BINS - 1, Math.floor((points[j].uhi_index - min) / width));
+      counts[idx]++;
+    }
+
+    var centers = counts.map(function (_, k) { return min + width * (k + 0.5); });
+
+    new Chart(document.getElementById("hist"), {
+      type: "bar",
+      data: {
+        labels: centers.map(function (c) { return c.toFixed(3); }),
+        datasets: [{
+          label: "Measurement points",
+          data: counts,
+          backgroundColor: centers.map(scale),
+          borderWidth: 0,
+          borderRadius: 2,
+          categoryPercentage: 1.0,
+          barPercentage: 0.92   // 2px-ish surface gap between adjacent bars
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },  // single series — the title names it
+          tooltip: {
+            displayColors: false,
+            callbacks: {
+              title: function (items) {
+                var k = items[0].dataIndex;
+                return "UHI Index " + (min + width * k).toFixed(4) +
+                       " – " + (min + width * (k + 1)).toFixed(4);
+              },
+              label: function (item) {
+                var n = item.parsed.y;
+                return n.toLocaleString() + " points (" +
+                       (n / points.length * 100).toFixed(1) + "%)";
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            title: { display: true, text: "UHI Index (1.00 = city-wide mean temperature)", color: "#6b7280" },
+            grid: { display: false },
+            ticks: { color: "#6b7280", maxTicksLimit: 12, autoSkip: true, maxRotation: 0 }
+          },
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: "Number of points", color: "#6b7280" },
+            grid: { color: "#e9ebee", drawTicks: false },
+            border: { display: false },
+            ticks: { color: "#6b7280", padding: 8 }
+          }
+        }
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
