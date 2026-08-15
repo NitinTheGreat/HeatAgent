@@ -111,7 +111,15 @@ def cross_validate(name: str, X, y, folds, target_std: float, params=None):
         per_fold.append(metrics(y[test_idx], pred, target_std))
 
     pooled = metrics(y, oof, target_std)
-    pooled["fold_rmse_std"] = float(np.std([f["rmse"] for f in per_fold]))
+    # Per-fold scores are kept in full, not just summarised. With five folds the
+    # spread across them is the only thing that says whether a gap between two
+    # models is real, and Phase 4 compares against these numbers directly.
+    for key in ("rmse", "mae", "r2"):
+        pooled[f"{key}_mean"] = float(np.mean([f[key] for f in per_fold]))
+        pooled[f"{key}_std"] = float(np.std([f[key] for f in per_fold]))
+    pooled["per_fold_r2"] = [round(f["r2"], 4) for f in per_fold]
+    pooled["per_fold_rmse"] = [round(f["rmse"], 6) for f in per_fold]
+    pooled["fold_rmse_std"] = pooled["rmse_std"]
     pooled["fold_r2_min"] = float(np.min([f["r2"] for f in per_fold]))
     pooled["fold_r2_max"] = float(np.max([f["r2"] for f in per_fold]))
     return pooled, oof

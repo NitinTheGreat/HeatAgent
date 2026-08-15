@@ -17,7 +17,8 @@
     { file: "phase1_dataset.html",  label: "Phase 1 · Dataset",  ready: true },
     { file: "phase2_features.html", label: "Phase 2 · Features", ready: true },
     { file: "phase3_model.html",    label: "Phase 3 · Model",    ready: true },
-    { file: "phase4_agent.html",    label: "Phase 4 · Agent",    ready: false }
+    { file: "phase4_comparison.html", label: "Phase 4 · Comparison", ready: true },
+    { file: "phase5_recommend.html", label: "Phase 5 · Recommend",  ready: false }
   ];
 
   // Basename of the page being viewed; a bare directory URL means index.html.

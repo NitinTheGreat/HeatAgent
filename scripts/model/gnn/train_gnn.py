@@ -114,7 +114,17 @@ def sever_edges(edge_index: np.ndarray, train_idx: np.ndarray,
 
 def run_split(x_all, y_all, edge_index, train_idx, val_idx, test_idx,
               device, epochs, patience, target_std, verbose=False):
-    """Train on one split; return (metrics_full, metrics_severed, info)."""
+    """Train on one split; return (metrics_full, metrics_severed, info, predictions).
+
+    The target is standardised on the training rows before fitting and inverted
+    afterwards: it sits at ~1.0 with a standard deviation of ~0.016, so a freshly
+    initialised network would otherwise spend its whole budget travelling to the
+    offset instead of learning the signal.
+    """
+    y_mean = float(y_all[train_idx].mean())
+    y_sd = float(y_all[train_idx].std()) + 1e-12
+    y_scaled = ((y_all - y_mean) / y_sd).astype("float32")
+
     model = GraphRegressor(x_all.shape[1]).to(device)
     optimiser = torch.optim.AdamW(model.parameters(), lr=cfg.LEARNING_RATE,
                                   weight_decay=cfg.WEIGHT_DECAY)
@@ -122,7 +132,7 @@ def run_split(x_all, y_all, edge_index, train_idx, val_idx, test_idx,
     loss_fn = nn.MSELoss()
 
     x = torch.from_numpy(x_all).to(device)
-    y = torch.from_numpy(y_all).to(device)
+    y = torch.from_numpy(y_scaled).to(device)
     ei_full = torch.from_numpy(edge_index).to(device)
     # Training must never aggregate from the test rows either.
     ei_train = torch.from_numpy(sever_edges(edge_index, train_idx, test_idx)).to(device)
@@ -163,6 +173,8 @@ def run_split(x_all, y_all, edge_index, train_idx, val_idx, test_idx,
         ei_sev = torch.from_numpy(sever_edges(edge_index, train_idx, test_idx)).to(device)
         pred_sev = model(x, ei_sev).squeeze(-1)[te].float().cpu().numpy()
 
+    pred_full = pred_full * y_sd + y_mean       # back to index units
+    pred_sev = pred_sev * y_sd + y_mean
     truth = y_all[np.asarray(test_idx)]
     return (dc.metrics(truth, pred_full, target_std),
             dc.metrics(truth, pred_sev, target_std),

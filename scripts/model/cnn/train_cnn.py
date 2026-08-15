@@ -138,43 +138,72 @@ def augment(batch: torch.Tensor, generator: np.random.Generator) -> torch.Tensor
     return batch
 
 
+def residency(patches_memmap, device: torch.device) -> tuple[torch.Tensor, str]:
+    """Get the patch array off the memmap and as close to the compute as it fits.
+
+    Fancy-indexing a 687 MB memmap once per batch is what makes this slow — the
+    first attempt spent its time in page faults and float casts with the GPU
+    idling at a third utilisation. The whole array is fp16 and fits in 4 GB
+    alongside a small model, so it is uploaded once and every batch is then a
+    device-side gather.
+    """
+    array = np.ascontiguousarray(patches_memmap)
+    tensor = torch.from_numpy(array)
+    if device.type == "cuda":
+        try:
+            return tensor.to(device), "gpu"
+        except torch.cuda.OutOfMemoryError:
+            torch.cuda.empty_cache()
+            return tensor.pin_memory(), "cpu-pinned"
+    return tensor, "cpu"
+
+
 def make_batcher(patches, tabular, targets, indices, *, batch_size, shuffle,
-                 augmentation, use_tabular, generator, mean, std):
-    """Return a callable yielding (inputs, target) batches for one split."""
+                 augmentation, use_tabular, generator, mean, std, device):
+    """Return a callable yielding (inputs, target) batches for one split.
+
+    `patches` is a torch tensor (on GPU when it fits), so slicing, casting,
+    normalising and augmenting all happen where the model already is.
+    """
+    index_tensor = torch.from_numpy(np.asarray(indices)).to(patches.device)
+    tabular_tensor = torch.from_numpy(tabular.astype("float32")).to(device)
+    target_tensor = torch.from_numpy(targets.astype("float32"))
+    mean = mean.to(patches.device)
+    std = std.to(patches.device)
 
     def batches():
-        order = indices.copy()
+        order = index_tensor
         if shuffle:
-            generator.shuffle(order)
+            order = index_tensor[torch.randperm(len(index_tensor), device=index_tensor.device)]
         for start in range(0, len(order), batch_size):
             chunk = order[start:start + batch_size]
             if len(chunk) < 2 and shuffle:
                 continue  # BatchNorm needs at least two rows in training
-            x = torch.from_numpy(
-                np.ascontiguousarray(patches[chunk]).astype("float32"))
+            x = patches.index_select(0, chunk).float()
             x = (x - mean) / std
             if augmentation:
                 x = augment(x, generator)
-            y = torch.from_numpy(targets[chunk].astype("float32"))
+            cpu_chunk = chunk.cpu()
+            y = target_tensor.index_select(0, cpu_chunk)
             if use_tabular:
-                t = torch.from_numpy(tabular[chunk].astype("float32"))
-                yield (x, t), y
+                t = tabular_tensor.index_select(0, chunk.to(device))
+                yield (x.to(device, non_blocking=True), t), y
             else:
-                yield (x,), y
+                yield (x.to(device, non_blocking=True),), y
 
     return batches
 
 
-def fold_normaliser(patches, train_indices) -> tuple[torch.Tensor, torch.Tensor]:
+def fold_normaliser(patches: torch.Tensor, train_indices) -> tuple[torch.Tensor, torch.Tensor]:
     """Per-channel mean/std from the training rows of this fold only."""
-    sample = train_indices
+    sample = np.asarray(train_indices)
     if len(sample) > 3000:   # 3k patches is ample for a channel mean
         sample = np.random.default_rng(cfg.RANDOM_SEED).choice(sample, 3000, replace=False)
-    block = np.ascontiguousarray(patches[np.sort(sample)]).astype("float32")
-    mean = block.mean(axis=(0, 2, 3), keepdims=True)
-    std = block.std(axis=(0, 2, 3), keepdims=True) + 1e-6
-    return (torch.from_numpy(mean.squeeze(0)[None]),
-            torch.from_numpy(std.squeeze(0)[None]))
+    idx = torch.from_numpy(np.sort(sample)).to(patches.device)
+    block = patches.index_select(0, idx).float()
+    mean = block.mean(dim=(0, 2, 3), keepdim=True)
+    std = block.std(dim=(0, 2, 3), keepdim=True) + 1e-6
+    return mean, std
 
 
 # ---------------------------------------------------------------------------
@@ -198,12 +227,17 @@ def main() -> int:
 
     frame, features, prep = load_model_data(verbose=False)
     target_std = prep["target_std"]
-    patches = np.load(cfg.PATCH_ARRAY, mmap_mode="r")
+    patches_raw = np.load(cfg.PATCH_ARRAY, mmap_mode="r")
     meta = json.loads(cfg.PATCH_META.read_text(encoding="utf-8"))
 
-    if len(patches) != len(frame):
-        raise SystemExit(f"patch array has {len(patches):,} rows but model_data.csv has "
+    if len(patches_raw) != len(frame):
+        raise SystemExit(f"patch array has {len(patches_raw):,} rows but model_data.csv has "
                          f"{len(frame):,} — re-run extract_patches.")
+
+    patches, where = residency(patches_raw, device)
+    print(f"Patch tensor resident on {where} "
+          f"({patches.element_size() * patches.nelement() / 1e6:.0f} MB, "
+          f"{patches.dtype})")
 
     y = frame[cfg.TARGET].to_numpy(dtype="float64")
     tabular_raw = frame[features].to_numpy(dtype="float64")
@@ -260,6 +294,12 @@ def main() -> int:
             t_mean = tabular_raw[train_idx].mean(axis=0)
             t_std = tabular_raw[train_idx].std(axis=0) + 1e-9
             tabular = (tabular_raw - t_mean) / t_std
+            # The target sits at ~1.0 with a standard deviation of ~0.016, so a
+            # freshly initialised network starts a thousand standard deviations
+            # away and burns its capacity travelling to the offset. Standardise
+            # it on the training rows, then invert before scoring.
+            y_mean, y_std = y[train_idx].mean(), y[train_idx].std() + 1e-12
+            y_scaled = (y - y_mean) / y_std
 
             # A small inner validation slice, carved out by block so it stays
             # spatially honest, drives early stopping.
@@ -274,22 +314,24 @@ def main() -> int:
 
             model = build()
             train_batches = make_batcher(
-                patches, tabular, y, fit_idx, batch_size=args.batch_size, shuffle=True,
-                augmentation=True, use_tabular=use_tabular, generator=generator,
-                mean=mean, std=std)
+                patches, tabular, y_scaled, fit_idx, batch_size=args.batch_size,
+                shuffle=True, augmentation=True, use_tabular=use_tabular,
+                generator=generator, mean=mean, std=std, device=device)
             val_batches = make_batcher(
-                patches, tabular, y, val_idx, batch_size=args.batch_size, shuffle=False,
-                augmentation=False, use_tabular=use_tabular, generator=generator,
-                mean=mean, std=std)
+                patches, tabular, y_scaled, val_idx, batch_size=args.batch_size,
+                shuffle=False, augmentation=False, use_tabular=use_tabular,
+                generator=generator, mean=mean, std=std, device=device)
             test_batches = make_batcher(
-                patches, tabular, y, test_idx, batch_size=args.batch_size, shuffle=False,
-                augmentation=False, use_tabular=use_tabular, generator=generator,
-                mean=mean, std=std)
+                patches, tabular, y_scaled, test_idx, batch_size=args.batch_size,
+                shuffle=False, augmentation=False, use_tabular=use_tabular,
+                generator=generator, mean=mean, std=std, device=device)
 
             model, info = dc.train_one_fold(
                 model, train_batches, val_batches, device, epochs, patience,
                 verbose=smoke)
-            prediction, truth = dc.predict(model, test_batches, device)
+            prediction, _ = dc.predict(model, test_batches, device)
+            prediction = prediction * y_std + y_mean      # back to index units
+            truth = y[test_idx]
             oof[test_local] = prediction
             scores = dc.metrics(truth, prediction, target_std)
             per_fold.append(scores)
@@ -313,6 +355,8 @@ def main() -> int:
         t_mean = tabular_raw[train_idx].mean(axis=0)
         t_std = tabular_raw[train_idx].std(axis=0) + 1e-9
         tabular = (tabular_raw - t_mean) / t_std
+        y_mean, y_std = y[train_idx].mean(), y[train_idx].std() + 1e-12
+        y_scaled = (y - y_mean) / y_std
 
         inner = blocks[train_idx]
         unique = np.unique(inner)
@@ -324,19 +368,20 @@ def main() -> int:
         model = build()
         model, info = dc.train_one_fold(
             model,
-            make_batcher(patches, tabular, y, fit_idx, batch_size=args.batch_size,
+            make_batcher(patches, tabular, y_scaled, fit_idx, batch_size=args.batch_size,
                          shuffle=True, augmentation=True, use_tabular=use_tabular,
-                         generator=generator, mean=mean, std=std),
-            make_batcher(patches, tabular, y, val_idx, batch_size=args.batch_size,
+                         generator=generator, mean=mean, std=std, device=device),
+            make_batcher(patches, tabular, y_scaled, val_idx, batch_size=args.batch_size,
                          shuffle=False, augmentation=False, use_tabular=use_tabular,
-                         generator=generator, mean=mean, std=std),
+                         generator=generator, mean=mean, std=std, device=device),
             device, epochs, patience)
-        prediction, truth = dc.predict(
-            model, make_batcher(patches, tabular, y, holdout_idx,
+        prediction, _ = dc.predict(
+            model, make_batcher(patches, tabular, y_scaled, holdout_idx,
                                 batch_size=args.batch_size, shuffle=False,
                                 augmentation=False, use_tabular=use_tabular,
-                                generator=generator, mean=mean, std=std), device)
-        holdout = dc.metrics(truth, prediction, target_std)
+                                generator=generator, mean=mean, std=std, device=device), device)
+        prediction = prediction * y_std + y_mean
+        holdout = dc.metrics(y[holdout_idx], prediction, target_std)
         results["spatial_holdout"] = holdout
         print(f"Held-out neighbourhoods ({len(holdout_idx):,} points): "
               f"RMSE {holdout['rmse']:.6f} ({holdout['rmse_pct_of_std']:.1f}% of std)  "

@@ -235,11 +235,53 @@ See [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md) for results, SHAP drivers, th
 surface, and limitations — including that anthropogenic heat sources (steam system, AC
 exhaust, subway venting) are not observable from satellite and remain unmodelled.
 
+### 5. Benchmark the deep models (Phase 4)
+
+Phase 4 asks one question: does a bigger model actually do better here? A CNN on satellite
+image patches, a hybrid that also sees the tabular features, and a GraphSAGE network on the
+spatial neighbour graph, all scored under the **identical** Phase 3 protocol.
+
+```bash
+python -m scripts.model.cnn.extract_patches          # 64x64x8 patches, ~690 MB, cached
+python -m scripts.model.cnn.train_cnn --smoke-test   # always run this first
+python -m scripts.model.cnn.train_cnn                # image-only CNN
+python -m scripts.model.cnn.train_cnn_hybrid         # CNN + tabular features
+python -m scripts.model.gnn.build_graph              # k-NN graph + leakage audit
+python -m scripts.model.gnn.train_gnn                # GraphSAGE
+python -m scripts.model.compare_models               # one table, one verdict
+```
+
+Every training script takes `--smoke-test` (200 samples, 2 epochs, under a minute) to prove
+the pipeline end to end before committing to a full run, and `--batch-size N` to drop the
+batch size if VRAM is tight.
+
+**Hardware.** Developed on a 4 GB laptop RTX 3050. Models are deliberately small (212k–218k
+parameters for the CNNs, 22k for the GNN), mixed precision is on by default, and the whole
+patch tensor is uploaded to the GPU once so batches are device-side gathers rather than
+memmap reads. Peak usage is about 1.7 GB. If CUDA is unavailable the scripts fall back to
+CPU automatically and log that they did.
+
+**PyTorch install.** The CUDA build is a large download and pip stages it through your temp
+directory, so make sure the drive holding `%TEMP%` has several GB free — or redirect it:
+
+```powershell
+$env:TMP = "F:\pip-scratch\tmp"; $env:TEMP = $env:TMP
+pip install --cache-dir F:\pip-scratch\cache torch --index-url https://download.pytorch.org/whl/cu121
+pip install torch-geometric
+```
+
+`torch-geometric` installs cleanly with pip on Windows — the fiddly `torch-scatter` /
+`torch-sparse` extensions are not needed for the layers used here. If it fails anyway,
+`train_gnn.py` falls back to an equivalent mean-aggregation layer written in plain PyTorch
+and records which path it took.
+
+See [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md) for the comparison table and the verdict.
+
 ---
 
 ## Viewing the map
 
-### 5. Serve the page
+### 6. Serve the page
 
 **No API key, token, or account is needed.** The basemap is CARTO's dark tile set, which is
 free to use with attribution, and every library loads from a public CDN. Nothing to sign up
@@ -318,6 +360,7 @@ the measurement vehicle drove down that street.
 | 1 | Dataset acquisition, EDA, visualization | complete — [`docs/SETUP_REPORT.md`](docs/SETUP_REPORT.md) |
 | 2 | Feature engineering from satellite and GIS sources | complete — [`docs/PHASE2_REPORT.md`](docs/PHASE2_REPORT.md) |
 | 3 | Baseline predictive model, spatial evaluation, SHAP | complete — [`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md) |
+| 4 | Deep-learning benchmark (CNN, hybrid, GNN) vs the baseline | complete — [`docs/PHASE4_REPORT.md`](docs/PHASE4_REPORT.md) |
 | 5 | Cooling-intervention recommendations | not started |
 | 6 | Impact and cost estimation | not started |
 | 7 | Agent layer | not started |
