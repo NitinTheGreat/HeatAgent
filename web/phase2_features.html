@@ -12,7 +12,60 @@
 
 <style>
   /* Page-specific only — everything shared lives in common/style.css. */
-  #map { height: 560px; background: #12161d; }
+  #map { height: 620px; background: #12161d; }
+
+  /* ---- layer control, floating top-right over the map ---- */
+  .layer-panel {
+    top: 14px; right: 14px; width: 246px;
+    max-height: calc(100% - 28px); overflow-y: auto;
+    padding: 13px 15px 14px;
+  }
+  .layer-panel h3 { margin-top: 0; }
+  .layer-panel h3 + h3, .layer-group + .layer-group { margin-top: 14px; }
+  .layer-group { border-top: 1px solid #2c333e; padding-top: 12px; }
+  .layer-group:first-of-type { border-top: 0; padding-top: 0; }
+
+  .layer-opt {
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 6px; margin: 0 -6px; border-radius: 5px;
+    font-size: 13px; color: var(--ink-2); cursor: pointer;
+  }
+  .layer-opt:hover { background: #232a34; color: var(--ink); }
+  .layer-opt input { accent-color: var(--ramp-4); margin: 0; cursor: pointer; }
+  .layer-opt .dot {
+    width: 10px; height: 10px; border-radius: 2px; flex: none;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .layer-legend { margin-top: 11px; font-size: 11px; color: var(--muted); }
+  .layer-legend .bar { height: 8px; border-radius: 4px; margin-bottom: 5px; }
+  .layer-legend .ends { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+
+  .about-panel {
+    bottom: 14px; left: 14px; right: 14px; max-width: 560px;
+    padding: 12px 15px 13px;
+  }
+  .about-panel h3 { margin-bottom: 6px; }
+  .about-panel p { margin: 0; font-size: 12.8px; line-height: 1.6; color: var(--ink-2); }
+  .about-panel .caveat { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; }
+
+  .phase-badge {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 900; padding: 6px 13px; border-radius: 20px;
+    background: rgba(16, 20, 27, 0.9); border: 1px solid #333a45;
+    font-size: 11.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap;
+    pointer-events: none;
+  }
+  .phase-badge b { color: var(--ramp-4); font-weight: 600; }
+
+  /* Stats card sits below the phase badge on this page. */
+  .stats-panel { top: 52px; }
+
+  @media (max-width: 900px) {
+    .layer-panel { position: static; width: auto; max-height: none; margin: 12px 0 0; }
+    .about-panel, .phase-badge, .stats-panel { position: static; transform: none;
+      margin: 12px 0 0; max-width: none; }
+  }
 </style>
 </head>
 <body>
@@ -22,9 +75,10 @@
     <span class="phase-tag">Phase 2 · Feature Engineering</span>
     <h1>NYC Urban Heat Island Index</h1>
     <p class="sub">
-      11,229 ground-traverse measurements across the Bronx and Manhattan, 24 July 2021.
-      2025 EY Open Science AI &amp; Data Challenge training data. Phase 1: data exploration only —
-      no model or prediction is shown here.
+      The same 11,229 ground-traverse readings, now with the satellite and map layers that
+      might explain them: vegetation, built-up surface, reflectivity, surface temperature,
+      buildings, water and parks. Switch a layer on and compare it against the measured heat.
+      Phase 2 builds features only — nothing here is a prediction.
     </p>
   </header>
 
@@ -42,6 +96,9 @@
 
     <div class="map-shell">
       <div id="map"></div>
+
+      <div class="phase-badge">HeatAgent — <b>Phase 2: Feature Engineering</b></div>
+
       <div class="map-panel stats-panel" id="stats-panel" hidden>
         <h3>Dataset</h3>
         <dl>
@@ -50,6 +107,26 @@
           <dt>Mean UHI Index</dt><dd id="s-mean">—</dd>
           <dt>Max UHI Index</dt><dd id="s-max">—</dd>
         </dl>
+      </div>
+
+      <div class="map-panel layer-panel" id="layer-panel" hidden>
+        <div class="layer-group">
+          <h3>Satellite layer</h3>
+          <div id="raster-options"></div>
+          <div class="layer-legend" id="raster-legend" hidden>
+            <div class="bar" id="legend-bar"></div>
+            <div class="ends"><span id="legend-lo">—</span><span id="legend-hi">—</span></div>
+          </div>
+        </div>
+        <div class="layer-group">
+          <h3>Map layers</h3>
+          <div id="vector-options"></div>
+        </div>
+      </div>
+
+      <div class="map-panel about-panel" id="about-panel" hidden>
+        <h3 id="about-title">About this layer</h3>
+        <p id="about-text"></p>
       </div>
     </div>
 
@@ -211,7 +288,7 @@
       scrollWheelZoom: false,   // page scrolls past the map instead of zooming it
       zoomControl: false        // re-added on the right, clear of the stats card
     });
-    L.control.zoom({ position: "topright" }).addTo(map);
+    L.control.zoom({ position: "bottomright" }).addTo(map);   // clear of the layer panel
 
     L.tileLayer(TILE_URL, {
       maxZoom: 20,
@@ -314,6 +391,215 @@
 
     // Deep link: ?view=points opens straight into the points layer.
     if (new URLSearchParams(location.search).get("view") === "points") show("points");
+
+    initFeatureLayers(map);
+  }
+
+  // ---- Phase 2 feature layers -----------------------------------------
+  // Raster overlays behave like radio buttons — only one at a time, because two
+  // stacked semi-transparent rasters read as a third colour that means nothing.
+  // Vector layers are independent checkboxes drawn on top.
+  var RASTERS = [
+    {
+      id: "none", label: "None", title: "No satellite layer",
+      about: "Just the measured street readings on the base map. Pick a layer above to " +
+             "see one of the things we measured at every reading point."
+    },
+    {
+      id: "ndvi", label: "Vegetation (NDVI)", title: "Vegetation",
+      ramp: ["#a50026", "#f46d43", "#fee08b", "#d9ef8b", "#66bd63", "#006837"],
+      lo: "bare / paved", hi: "dense greenery",
+      about: "How green each spot is. Green means trees, grass and parks, which cool the " +
+             "air by shading the ground and releasing water vapour. Red and brown mean " +
+             "little or no plant life, which usually runs hotter."
+    },
+    {
+      id: "ndbi", label: "Built-up surface (NDBI)", title: "Built-up surface",
+      ramp: ["#313695", "#74add1", "#e0f3f8", "#fee090", "#f46d43", "#a50026"],
+      lo: "little built", hi: "densely built",
+      about: "How much hard construction is on the ground — concrete, asphalt, rooftops. " +
+             "Red means dense hard surfaces, which soak up sunlight all day and give it " +
+             "back as heat well into the evening. Blue means less of it."
+    },
+    {
+      id: "albedo", label: "Reflectivity (albedo)", title: "Reflectivity",
+      ramp: ["#00224e", "#35456c", "#666970", "#948e5d", "#cdbb2f", "#fde725"],
+      lo: "absorbs sunlight", hi: "reflects sunlight",
+      about: "How much sunlight the surface bounces straight back. Bright yellow means pale " +
+             "roofs and concrete that reflect it away; dark blue means asphalt, dark roofs, " +
+             "tree cover and water, which absorb it.",
+      caveat: "Read this one carefully: in a city of tall towers it also picks up building " +
+              "shadow, so the darkest patches here are often deep street canyons rather than " +
+              "genuinely dark materials."
+    },
+    {
+      id: "lst", label: "Surface temperature", title: "Surface temperature",
+      ramp: ["#313695", "#74add1", "#e0f3f8", "#fee090", "#f46d43", "#a50026"],
+      lo: "coolest", hi: "hottest", unit: " °C",
+      about: "How hot the ground and rooftops themselves are, measured from space. This is " +
+             "surface temperature, not air temperature — a black roof in full sun can be far " +
+             "hotter than the air above it.",
+      caveat: "Taken on 26 August 2021, about a month after the street readings: every " +
+              "satellite pass during July was hidden behind cloud. It shows the pattern of " +
+              "hot and cool places, not conditions on the day of the traverse."
+    }
+  ];
+
+  var VECTORS = [
+    {
+      id: "buildings", label: "Buildings", color: "#b98b5e", title: "Buildings",
+      about: "Every building footprint in the study area. Where they cluster tightly there " +
+             "is little open ground left to cool down overnight."
+    },
+    {
+      id: "water", label: "Water", color: "#3f8fd2", title: "Water",
+      about: "Rivers, ponds and harbour. Water warms up far more slowly than land, so the " +
+             "shore stays cooler than a block of pavement a few streets inland."
+    },
+    {
+      id: "parks", label: "Parks", color: "#4a9e6a", title: "Parks",
+      about: "Parks and recreation grounds. Big green spaces are usually the coolest places " +
+             "on the map, and the effect reaches a little way past the park boundary."
+    }
+  ];
+
+  function initFeatureLayers(map) {
+    var panel = document.getElementById("layer-panel");
+    var about = document.getElementById("about-panel");
+    var rasterBox = document.getElementById("raster-options");
+    var vectorBox = document.getElementById("vector-options");
+    var legend = document.getElementById("raster-legend");
+
+    var overlays = {};   // id -> L.ImageOverlay
+    var vectorLayers = {};
+
+    function setAbout(entry) {
+      document.getElementById("about-title").textContent = entry.title;
+      document.getElementById("about-text").innerHTML =
+        entry.about + (entry.caveat ? '<span class="caveat">' + entry.caveat + "</span>" : "");
+      about.hidden = false;
+    }
+
+    function showLegend(entry, bounds) {
+      if (!entry.ramp || !bounds) { legend.hidden = true; return; }
+      document.getElementById("legend-bar").style.background =
+        "linear-gradient(to right," + entry.ramp.join(",") + ")";
+      var unit = entry.unit || "";
+      document.getElementById("legend-lo").textContent =
+        entry.lo + (unit ? " " + bounds.vmin.toFixed(1) + unit : "");
+      document.getElementById("legend-hi").textContent =
+        entry.hi + (unit ? " " + bounds.vmax.toFixed(1) + unit : "");
+      legend.hidden = false;
+    }
+
+    fetch("layers/bounds.json")
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; })
+      .then(function (allBounds) {
+        // --- raster radio group ---
+        RASTERS.forEach(function (entry, index) {
+          var bounds = allBounds[entry.id];
+          if (entry.id !== "none" && !bounds) return;   // layer not generated — omit it
+
+          var label = document.createElement("label");
+          label.className = "layer-opt";
+          label.innerHTML =
+            '<input type="radio" name="raster" value="' + entry.id + '"' +
+            (index === 0 ? " checked" : "") + ">" +
+            "<span>" + entry.label + "</span>";
+          rasterBox.appendChild(label);
+
+          if (bounds) {
+            overlays[entry.id] = L.imageOverlay(
+              "layers/" + entry.id + ".png",
+              [[bounds.south, bounds.west], [bounds.north, bounds.east]],
+              { opacity: 0.72, interactive: false }
+            );
+          }
+
+          label.querySelector("input").addEventListener("change", function () {
+            Object.keys(overlays).forEach(function (key) {
+              if (map.hasLayer(overlays[key])) map.removeLayer(overlays[key]);
+            });
+            if (overlays[entry.id]) {
+              overlays[entry.id].addTo(map);
+              overlays[entry.id].bringToFront();
+              Object.keys(vectorLayers).forEach(function (key) {
+                if (map.hasLayer(vectorLayers[key])) vectorLayers[key].bringToFront();
+              });
+            }
+            setAbout(entry);
+            showLegend(entry, allBounds[entry.id]);
+          });
+        });
+
+        setAbout(RASTERS[0]);
+        panel.hidden = false;
+
+        // Deep link: ?layer=ndvi opens with that overlay already on.
+        var wanted = new URLSearchParams(location.search).get("layer");
+        if (wanted) {
+          var input = rasterBox.querySelector('input[value="' + wanted + '"]');
+          if (input) { input.checked = true; input.dispatchEvent(new Event("change")); }
+        }
+      });
+
+    // --- vector checkboxes ---
+    VECTORS.forEach(function (entry) {
+      var label = document.createElement("label");
+      label.className = "layer-opt";
+      label.innerHTML =
+        '<input type="checkbox" value="' + entry.id + '">' +
+        '<span class="dot" style="background:' + entry.color + '"></span>' +
+        "<span>" + entry.label + "</span>";
+      vectorBox.appendChild(label);
+
+      var input = label.querySelector("input");
+      input.addEventListener("change", function () {
+        if (!input.checked) {
+          if (vectorLayers[entry.id]) map.removeLayer(vectorLayers[entry.id]);
+          return;
+        }
+        setAbout(entry);
+
+        if (vectorLayers[entry.id]) {
+          vectorLayers[entry.id].addTo(map).bringToFront();
+          return;
+        }
+        // Loaded on first use — buildings.geojson is ~9 MB, so fetching all
+        // three up front would stall the page for something nobody clicked.
+        input.disabled = true;
+        fetch("layers/" + entry.id + ".geojson")
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (geojson) {
+            vectorLayers[entry.id] = L.geoJSON(geojson, {
+              renderer: L.canvas({ padding: 0.3 }),
+              style: {
+                color: entry.color,
+                weight: entry.id === "buildings" ? 0.3 : 0.8,
+                opacity: 0.85,
+                fillColor: entry.color,
+                fillOpacity: entry.id === "buildings" ? 0.55 : 0.35
+              }
+            });
+            if (input.checked) vectorLayers[entry.id].addTo(map).bringToFront();
+            input.disabled = false;
+          })
+          .catch(function (err) {
+            input.checked = false;
+            input.disabled = false;
+            setAbout({
+              title: entry.title + " — could not load",
+              about: "layers/" + entry.id + ".geojson did not load (" + err.message +
+                     "). Run <code>python scripts/build_features.py</code> to generate the " +
+                     "layer files, and make sure the page is served over HTTP."
+            });
+          });
+      });
+    });
   }
 
   // ---- histogram -------------------------------------------------------

@@ -1,6 +1,6 @@
 # HeatAgent — Phase 2 Report: Feature Engineering
 
-**Generated:** 15 August 2026, 12:38 · **Runtime:** 125.7s · **Cache:** 20 hits / 0 misses (100% hit rate)
+**Generated:** 15 August 2026, 12:53 · **Runtime:** 104.4s · **Cache:** 20 hits / 0 misses (100% hit rate)
 
 Feature matrix: **11,229 rows x 26 columns** (22 engineered features + 4 original)  
 Output: `data/processed/features.csv`
@@ -18,8 +18,8 @@ Output: `data/processed/features.csv`
 
 **Scenes actually used**
 
-- Sentinel-2: `S2A_MSIL2A_20210731T153911_R011_T18TWL_20210801T071615` — 2021-07-31, scene cloud 4.814701%, cloud over the AOI 6.567%
-- Landsat: `LC08_L2SP_014032_20210826_02_T1` (landsat-8) — 2021-08-26, scene cloud 8.84%, cloud over the AOI 0.409%, **+33 days** from the traverse (selection stage: `widened`)
+- Sentinel-2: `S2A_MSIL2A_20210731T153911_R011_T18TWL_20210801T071615` — 2021-07-31, scene cloud 4.81%, cloud over the AOI 6.57%
+- Landsat: `LC08_L2SP_014032_20210826_02_T1` (landsat-8) — 2021-08-26, scene cloud 8.84%, cloud over the AOI 0.41%, AOI coverage 100.0%, **+33 days** from the traverse (selection stage: `widened`)
 - Buildings: 106,369 footprints, 106,192 carrying a roof height
 - OSM water: 472 polygons (natural=water, waterway=riverbank)
 - OSM parks: 1,558 polygons (leisure=park, landuse=recreation_ground)

@@ -181,14 +181,15 @@ def format_report(
     if "sentinel2_scene" in provenance:
         add(f"- Sentinel-2: `{provenance['sentinel2_scene']}` — "
             f"{str(provenance.get('sentinel2_datetime'))[:10]}, "
-            f"scene cloud {provenance.get('sentinel2_scene_cloud_pct')}%, "
-            f"cloud over the AOI {provenance.get('sentinel2_aoi_cloud_pct')}%")
+            f"scene cloud {float(provenance.get('sentinel2_scene_cloud_pct') or 0):.2f}%, "
+            f"cloud over the AOI {float(provenance.get('sentinel2_aoi_cloud_pct') or 0):.2f}%")
     if "landsat_scene" in provenance:
         add(f"- Landsat: `{provenance['landsat_scene']}` "
             f"({provenance.get('landsat_platform')}) — "
             f"{str(provenance.get('landsat_datetime'))[:10]}, "
-            f"scene cloud {provenance.get('landsat_scene_cloud_pct')}%, "
-            f"cloud over the AOI {provenance.get('landsat_aoi_cloud_pct')}%, "
+            f"scene cloud {float(provenance.get('landsat_scene_cloud_pct') or 0):.2f}%, "
+            f"cloud over the AOI {float(provenance.get('landsat_aoi_cloud_pct') or 0):.2f}%, "
+            f"AOI coverage {float(provenance.get('landsat_aoi_coverage_pct') or 0):.1f}%, "
             f"**{provenance.get('landsat_offset_days'):+d} days** from the traverse "
             f"(selection stage: `{provenance.get('landsat_selection_stage')}`)")
     if "buildings_total" in provenance:
