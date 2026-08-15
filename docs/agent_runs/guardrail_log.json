@@ -526,5 +526,165 @@
     "numeric_fidelity_pct": 100.0,
     "n_violations": 0,
     "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "[scripted] Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "[scripted] Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 49,
+    "numbers_traced": 49,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "[scripted] What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "[scripted] Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "[scripted] How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "[scripted] Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T04:31:57",
+    "query": "[scripted] Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
   }
 ]
