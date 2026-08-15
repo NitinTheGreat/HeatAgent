@@ -1,0 +1,236 @@
+{
+ "cooling_is_provisional": true,
+ "cooling_note": "Cooling values are placeholder coefficients pending Phase 6. Compare strategies against each other; do not read the absolute numbers.",
+ "percentile": 90.0,
+ "hotspots": 554,
+ "cells_scored": 5537,
+ "bronx_hotspots": 517,
+ "manhattan_hotspots": 37,
+ "mean_actionable_share": 0.18238282824687682,
+ "mean_diagnostic_share": 0.7464249994730353,
+ "budgets": [
+  1000000,
+  5000000,
+  10000000,
+  25000000
+ ],
+ "strategies": [
+  "naive",
+  "greedy",
+  "optimized"
+ ],
+ "results": {
+  "1000000": {
+   "naive": {
+    "selections": 553,
+    "cells_treated": 553,
+    "total_cost_usd": 999999.9999999963,
+    "budget_usd": 1000000.0,
+    "budget_used_pct": 99.99999999999962,
+    "total_cooling_provisional": 0.04925669131757936,
+    "cooling_per_million_usd": 0.049256691317579544,
+    "by_intervention": {
+     "street_trees": 551,
+     "cool_roof": 2
+    }
+   },
+   "greedy": {
+    "selections": 137,
+    "cells_treated": 137,
+    "total_cost_usd": 999971.25,
+    "budget_usd": 1000000.0,
+    "budget_used_pct": 99.997125,
+    "total_cooling_provisional": 0.0606993446654857,
+    "cooling_per_million_usd": 0.06070108982181808,
+    "by_intervention": {
+     "cool_pavement": 137
+    }
+   },
+   "optimized": {
+    "selections": 137,
+    "cells_treated": 137,
+    "total_cost_usd": 999999.375,
+    "budget_usd": 1000000.0,
+    "budget_used_pct": 99.9999375,
+    "total_cooling_provisional": 0.06066524004515705,
+    "cooling_per_million_usd": 0.06066527796095577,
+    "by_intervention": {
+     "cool_pavement": 137
+    }
+   }
+  },
+  "5000000": {
+   "naive": {
+    "selections": 553,
+    "cells_treated": 553,
+    "total_cost_usd": 4999999.999999985,
+    "budget_usd": 5000000.0,
+    "budget_used_pct": 99.9999999999997,
+    "total_cooling_provisional": 0.1101413101328309,
+    "cooling_per_million_usd": 0.02202826202656625,
+    "by_intervention": {
+     "street_trees": 551,
+     "cool_roof": 2
+    }
+   },
+   "greedy": {
+    "selections": 521,
+    "cells_treated": 521,
+    "total_cost_usd": 4999938.75,
+    "budget_usd": 5000000.0,
+    "budget_used_pct": 99.998775,
+    "total_cooling_provisional": 0.2644014952754539,
+    "cooling_per_million_usd": 0.052880946846689654,
+    "by_intervention": {
+     "cool_pavement": 521
+    }
+   },
+   "optimized": {
+    "selections": 535,
+    "cells_treated": 531,
+    "total_cost_usd": 4999873.25,
+    "budget_usd": 5000000.0,
+    "budget_used_pct": 99.99746499999999,
+    "total_cooling_provisional": 0.2669748036553134,
+    "cooling_per_million_usd": 0.05339631432763088,
+    "by_intervention": {
+     "cool_pavement": 531,
+     "cool_roof": 4
+    }
+   }
+  },
+  "10000000": {
+   "naive": {
+    "selections": 553,
+    "cells_treated": 553,
+    "total_cost_usd": 9999999.99999997,
+    "budget_usd": 10000000.0,
+    "budget_used_pct": 99.9999999999997,
+    "total_cooling_provisional": 0.1557633345673923,
+    "cooling_per_million_usd": 0.015576333456739278,
+    "by_intervention": {
+     "street_trees": 551,
+     "cool_roof": 2
+    }
+   },
+   "greedy": {
+    "selections": 542,
+    "cells_treated": 532,
+    "total_cost_usd": 9998263.099999998,
+    "budget_usd": 10000000.0,
+    "budget_used_pct": 99.98263099999998,
+    "total_cooling_provisional": 0.37937683891421803,
+    "cooling_per_million_usd": 0.03794427443244799,
+    "by_intervention": {
+     "cool_pavement": 531,
+     "cool_roof": 11
+    }
+   },
+   "optimized": {
+    "selections": 700,
+    "cells_treated": 545,
+    "total_cost_usd": 9999961.775000002,
+    "budget_usd": 10000000.0,
+    "budget_used_pct": 99.99961775000003,
+    "total_cooling_provisional": 0.4084919094932344,
+    "cooling_per_million_usd": 0.0408493470959527,
+    "by_intervention": {
+     "cool_pavement": 531,
+     "cool_roof": 107,
+     "pocket_park": 62
+    }
+   }
+  },
+  "25000000": {
+   "naive": {
+    "selections": 553,
+    "cells_treated": 553,
+    "total_cost_usd": 24999999.999999925,
+    "budget_usd": 25000000.0,
+    "budget_used_pct": 99.9999999999997,
+    "total_cooling_provisional": 0.2462834565879014,
+    "cooling_per_million_usd": 0.009851338263516085,
+    "by_intervention": {
+     "street_trees": 551,
+     "cool_roof": 2
+    }
+   },
+   "greedy": {
+    "selections": 764,
+    "cells_treated": 545,
+    "total_cost_usd": 24998412.575000003,
+    "budget_usd": 25000000.0,
+    "budget_used_pct": 99.99365030000001,
+    "total_cooling_provisional": 0.7137900302528667,
+    "cooling_per_million_usd": 0.02855341426626033,
+    "by_intervention": {
+     "cool_pavement": 531,
+     "cool_roof": 124,
+     "pocket_park": 109
+    }
+   },
+   "optimized": {
+    "selections": 993,
+    "cells_treated": 546,
+    "total_cost_usd": 24998041.750000007,
+    "budget_usd": 25000000.0,
+    "budget_used_pct": 99.99216700000004,
+    "total_cooling_provisional": 0.8014941416472328,
+    "cooling_per_million_usd": 0.03206227710405486,
+    "by_intervention": {
+     "cool_pavement": 531,
+     "pocket_park": 289,
+     "cool_roof": 173
+    }
+   }
+  }
+ },
+ "interventions": {
+  "street_trees": {
+   "name": "Street tree planting",
+   "colour": "#4a9e6a",
+   "unit": "tree",
+   "cost_per_unit_usd": 3300.0,
+   "cost_is_assumed": false,
+   "description": "Plant street trees along kerbs and in sidewalk pits. Shades the pavement and cools the air by transpiring water.",
+   "viable_hotspots": 551
+  },
+  "cool_roof": {
+   "name": "Cool roof coating",
+   "colour": "#7fb0d8",
+   "unit": "1,000 m\u00b2 of roof",
+   "cost_per_unit_usd": 26900.0,
+   "cost_is_assumed": false,
+   "description": "Coat existing dark roofs with a high-reflectance white coating so they absorb less sunlight. Cheapest roof-side lever.",
+   "viable_hotspots": 537
+  },
+  "green_roof": {
+   "name": "Green roof",
+   "colour": "#2e7d5b",
+   "unit": "1,000 m\u00b2 of roof",
+   "cost_per_unit_usd": 215000.0,
+   "cost_is_assumed": false,
+   "description": "Convert roof area to a vegetated assembly. Cools by shading and evapotranspiration and holds stormwater, but needs structural capacity and costs far more than a coating.",
+   "viable_hotspots": 499
+  },
+  "cool_pavement": {
+   "name": "Reflective pavement coating",
+   "colour": "#c9a227",
+   "unit": "1,000 m\u00b2 of pavement",
+   "cost_per_unit_usd": 7500.0,
+   "cost_is_assumed": false,
+   "description": "Apply a light-coloured sealant to asphalt so the road surface reflects more sunlight and stores less heat.",
+   "viable_hotspots": 531
+  },
+  "pocket_park": {
+   "name": "Pocket park / vegetated lot conversion",
+   "colour": "#8e6bb5",
+   "unit": "1,000 m\u00b2 of converted lot",
+   "cost_per_unit_usd": 250000.0,
+   "cost_is_assumed": true,
+   "description": "Convert a vacant or hard-surfaced lot into planted open space. The largest per-square-metre cooling lever available, and the most expensive and slowest to deliver.",
+   "viable_hotspots": 475
+  }
+ },
+ "hotspots_with_no_option": 1
+}
