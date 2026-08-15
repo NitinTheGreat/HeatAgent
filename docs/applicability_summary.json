@@ -1,0 +1,59 @@
+{
+  "hotspots_screened": 554,
+  "hotspots_with_no_viable_intervention": 1,
+  "albedo_guard": "Enforced at import over the whole catalogue and again inside applicability._read(), which is the only path by which this module reads a feature value. No albedo_* column can reach a decision.",
+  "by_intervention": {
+    "street_trees": {
+      "name": "Street tree planting",
+      "viable_cells": 551,
+      "viable_pct": 99.45848375451264,
+      "median_capacity_units": 21.608,
+      "unit": "tree",
+      "top_exclusion_reasons": {
+        "already well vegetated (NDVI N) \u2014 little room or need for more canopy": 3
+      }
+    },
+    "cool_roof": {
+      "name": "Cool roof coating",
+      "viable_cells": 537,
+      "viable_pct": 96.93140794223827,
+      "median_capacity_units": 3.477,
+      "unit": "1,000 m\u00b2 of roof",
+      "top_exclusion_reasons": {
+        "too little roof area to be worth mobilising: N building footprint": 17
+      }
+    },
+    "green_roof": {
+      "name": "Green roof",
+      "viable_cells": 499,
+      "viable_pct": 90.07220216606498,
+      "median_capacity_units": 3.518,
+      "unit": "1,000 m\u00b2 of roof",
+      "top_exclusion_reasons": {
+        "too little roof area for a green-roof programme: N building footprint": 47,
+        "mean roof height N m suggests low-rise stock unlikely to carry a saturated green-roof load without retrofit": 8
+      }
+    },
+    "cool_pavement": {
+      "name": "Reflective pavement coating",
+      "viable_cells": 531,
+      "viable_pct": 95.84837545126354,
+      "median_capacity_units": 4.938,
+      "unit": "1,000 m\u00b2 of pavement",
+      "top_exclusion_reasons": {
+        "surface is not predominantly impervious (NDBI N)": 23
+      }
+    },
+    "pocket_park": {
+      "name": "Pocket park / vegetated lot conversion",
+      "viable_cells": 475,
+      "viable_pct": 85.74007220216606,
+      "median_capacity_units": 0.985,
+      "unit": "1,000 m\u00b2 of converted lot",
+      "top_exclusion_reasons": {
+        "no available open land: N of the area is building footprint": 43,
+        "already green (NDVI N) \u2014 conversion would add little": 36
+      }
+    }
+  }
+}
