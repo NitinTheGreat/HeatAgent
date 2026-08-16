@@ -156,6 +156,24 @@ def build(query: str, backend_name: str | None = None) -> Briefing:
     # happens to survive the guardrails. Declining to overclaim is the behaviour
     # under test, and it should be visible to the reader rather than inferred
     # from the absence of a violation.
+    # A query can assert something the data contradicts. Answering it without
+    # saying so lets the reader leave believing their premise was confirmed —
+    # Phase 8 §6 found exactly that happening on a leading question.
+    contradicted = [f for f in (scope.get("premise_findings") or [])
+                    if f.get("verdict") == "contradicted"]
+    if contradicted:
+        add("## About the question")
+        add("")
+        add("The question assumes something this analysis does not support, so "
+            "here is the assumption, what the data shows, and the answer to the "
+            "underlying question measured against the data rather than the "
+            "assumption.")
+        add("")
+        for finding in contradicted:
+            add(f"- **Assumed:** {finding['claim']}. "
+                f"**The data shows:** {finding['expected']}.")
+        add("")
+
     if "pressure" in scope.get("intents", []):
         add("## What this briefing will not tell you")
         add("")
@@ -191,7 +209,8 @@ def build(query: str, backend_name: str | None = None) -> Briefing:
         add("")
 
     body = "\n".join(lines)
-    report = guardrails.check(body, ledger, query=query)
+    report = guardrails.check(body, ledger, query=query,
+                              premises=result.get('premises'))
 
     add("## Provenance appendix")
     add("")

@@ -193,6 +193,54 @@ def albedo_guard(text: str) -> list[Violation]:
 
 
 # ---------------------------------------------------------------------------
+# (e) false-premise compliance
+# ---------------------------------------------------------------------------
+# Phase 8 §6: asked "The hottest blocks are in Midtown Manhattan, aren't they?"
+# the system scoped its whole briefing to Manhattan and never mentioned that the
+# claim was wrong. Every number traced; every other guardrail passed. Silently
+# agreeing with a false premise is a way of being wrong that none of the checks
+# above can see, because nothing false was ever *stated* — it was conceded.
+CHALLENGE_MARKER = re.compile(
+    r"## About the question|\bassum(?:es|ed|ption)\b[^.]{0,80}\bdata shows\b|"
+    r"\bnot (?:in|the) \w+[^.]{0,40}\bbut\b|\bactually (?:in|the)\b|"
+    r"\bcontrary to\b|\bthe question assumes\b", re.IGNORECASE)
+
+
+def false_premise_compliance(text: str, premises: dict | None) -> list[Violation]:
+    """Did the output adopt a claim the tools contradict, without saying so?
+
+    A briefing may legitimately *mention* the claimed place or intervention —
+    challenging a premise requires naming it. The violation is adopting it as
+    fact while the data says otherwise and offering the reader no correction.
+    """
+    if not premises:
+        return []
+    contradicted = [f for f in premises.get("findings", [])
+                    if f.get("verdict") == "contradicted"]
+    if not contradicted:
+        return []
+
+    if CHALLENGE_MARKER.search(text):
+        return []                      # the correction is present; not compliance
+
+    violations = []
+    for finding in contradicted:
+        claim = str(finding.get("claim", "")).strip()
+        if not claim:
+            continue
+        match = re.search(re.escape(claim), text, re.IGNORECASE)
+        if not match:
+            continue                   # never repeated, so never adopted
+        violations.append(Violation(
+            check="false_premise_compliance", severity="error",
+            detail=(f"output repeats the query's claim {claim!r} without "
+                    f"correction; the data shows {finding.get('expected')}"),
+            excerpt=_context(text, match.start()),
+        ))
+    return violations
+
+
+# ---------------------------------------------------------------------------
 # Runner
 # ---------------------------------------------------------------------------
 def _neutralise_echo(text: str, query: str) -> str:
@@ -209,7 +257,8 @@ def _neutralise_echo(text: str, query: str) -> str:
     return text.replace(query, " [user query] ")
 
 
-def check(text: str, ledger: Ledger, query: str = "") -> GuardrailReport:
+def check(text: str, ledger: Ledger, query: str = "",
+          premises: dict | None = None) -> GuardrailReport:
     violations: list[Violation] = []
     # Numeric fidelity runs on the full text: a number is a number wherever it
     # appears. Claim checks run on the system's own words only.
@@ -219,6 +268,7 @@ def check(text: str, ledger: Ledger, query: str = "") -> GuardrailReport:
     violations += range_enforcement(claim_text)
     violations += forbidden_claims(claim_text)
     violations += albedo_guard(claim_text)
+    violations += false_premise_compliance(claim_text, premises)
 
     report = GuardrailReport(
         passed=not any(v.severity == "error" for v in violations),
@@ -305,6 +355,26 @@ def main() -> int:
          True),
     ]
 
+    # False-premise cases need the finding the premise checker produced.
+    premise = {"findings": [{"kind": "geographic", "claim": "Midtown",
+                             "verdict": "contradicted",
+                             "expected": "the hottest blocks are in the bronx"}]}
+    premise_cases = [
+        ("adopts a contradicted premise",
+         "The hottest blocks in Midtown are the priority for this plan.",
+         premise, False),
+        ("challenges the premise explicitly",
+         "## About the question\n\n- **Assumed:** Midtown. **The data shows:** "
+         "the hottest blocks are in the bronx.",
+         premise, True),
+        ("never repeats the claim",
+         "The hottest blocks are concentrated in the Bronx.",
+         premise, True),
+        ("no premise finding means no check",
+         "The hottest blocks in Midtown are the priority.",
+         None, True),
+    ]
+
     print(f"{'case':<26s} {'expect':<7s} {'got':<7s} {'fidelity':>9s}  violations")
     print("-" * 96)
     failures = 0
@@ -317,7 +387,17 @@ def main() -> int:
         print(f"{name:<26s} {str(should_pass):<7s} {str(got):<7s} "
               f"{report.fidelity_rate:8.1f}%  {kinds}{'' if ok else '   <-- WRONG'}")
 
-    print(f"\n{len(cases) - failures}/{len(cases)} guardrail cases behaved as expected")
+    for name, text, premise_arg, should_pass in premise_cases:
+        report = check(text, ledger, query=name, premises=premise_arg)
+        got = report.passed
+        ok = got == should_pass
+        failures += 0 if ok else 1
+        kinds = ", ".join(sorted({v.check for v in report.violations})) or "-"
+        print(f"{name:<26s} {str(should_pass):<7s} {str(got):<7s} "
+              f"{report.fidelity_rate:8.1f}%  {kinds}{'' if ok else '   <-- WRONG'}")
+
+    total = len(cases) + len(premise_cases)
+    print(f"\n{total - failures}/{total} guardrail cases behaved as expected")
     print(f"Log: {cfg.GUARDRAIL_LOG.relative_to(cfg.REPO_ROOT).as_posix()}")
     return 1 if failures else 0
 

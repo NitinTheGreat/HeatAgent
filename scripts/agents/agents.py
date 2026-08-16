@@ -303,18 +303,54 @@ def make_graph(runner: Runner):
     return graph.compile()
 
 
-def run_query(query: str, backend_name: str | None = None) -> dict:
+def resolve_scope(query: str, router: str = "regex",
+                  router_provider: str | None = None) -> dict:
+    """Produce the routing decision, by regex or by model.
+
+    This one function is the entire difference between the `regex` arm and the
+    `llm_routed` arm. Everything downstream — tools, ledger, guardrails, prose
+    backend — is identical, so a difference between those arms is attributable
+    to how the decision was made and to nothing else.
+
+    A failed LLM routing decision propagates. It is never repaired with
+    `parse_scope`, because a silent fallback would turn this arm into the regex
+    arm on precisely the queries the model found hardest.
+    """
+    if router == "regex":
+        scope = parse_scope(query)
+        scope["router"] = "regex"
+        return scope
+    if router == "llm":
+        from .llm_router import route
+        return route(query, router_provider).as_scope()
+    raise ValueError(f"unknown router {router!r}; use 'regex' or 'llm'")
+
+
+def run_query(query: str, backend_name: str | None = None,
+              router: str = "regex", router_provider: str | None = None) -> dict:
     """Run one query end to end. Returns state, ledger and trace."""
     runner = Runner(backend=get_backend(backend_name))
     runner.ledger.query = query
-    scope = parse_scope(query)
+    scope = resolve_scope(query, router, router_provider)
+
+    # Premise checking runs for every arm that has a routing decision to check,
+    # so the false-premise capability is not something one arm has and another
+    # lacks. See premise_check.py.
+    from .premise_check import check_premises
+    premises = check_premises(query, runner.toolbox, scope)
+    if premises.contradicted:
+        # A contradicted geographic assertion must not narrow the analysis to
+        # the place the query wrongly named — that is the Phase 8 G4 failure.
+        scope = premises.corrected_scope(scope)
 
     graph = make_graph(runner)
     state = graph.invoke({"query": query, "scope": scope, "trace": [], "errors": []})
+    state["premises"] = premises.as_dict()
 
     return {
         "query": query,
         "scope": scope,
+        "premises": premises.as_dict(),
         "backend": runner.backend.name,
         "model": getattr(runner.backend, "model", "deterministic-template"),
         "state": state,
