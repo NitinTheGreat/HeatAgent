@@ -56,11 +56,32 @@ METRICS = {
 
 
 def load() -> dict[str, dict]:
+    """Condition results, preferring the rescored copy when one exists.
+
+    Conditions run sequentially over about an hour, so a metric corrected
+    part-way through would score early and late conditions by different rules
+    and the arm contrast would quietly absorb the difference. `rescore.py`
+    re-applies one code version to every stored output; if it has been run, its
+    results are the ones analysed.
+    """
     out = {}
     for path in sorted(IN_DIR.glob("*.json")):
-        if path.stem.startswith(("analysis", "semantic_probe")):
+        if path.name.endswith(".rescored.json") or \
+                path.stem.startswith(("analysis", "semantic_probe")):
             continue
-        out[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+        payload = json.loads(path.read_text(encoding="utf-8"))
+
+        rescored = path.with_name(path.stem + ".rescored.json")
+        if rescored.exists():
+            # A rescored copy written before the raw results were regenerated is
+            # stale, and silently preferring it would report an old condition's
+            # metrics against a new condition's data. Ignore it and say so.
+            if rescored.stat().st_mtime < path.stat().st_mtime:
+                print(f"<!-- WARNING: {rescored.name} is older than {path.name}; "
+                      f"ignoring it. Re-run scripts.ablation.rescore. -->")
+            else:
+                payload = json.loads(rescored.read_text(encoding="utf-8"))
+        out[path.stem] = payload
     return out
 
 

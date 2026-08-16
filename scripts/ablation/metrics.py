@@ -132,7 +132,7 @@ def scope_fidelity(text: str, borough: str | None,
     evidence = ([f"scoped {k}={v}" for k, v in hits_correct.items()] +
                 [f"study-area {k}={v} (wrong scope)" for k, v in hits_wrong.items()])
     if whole_area:
-        evidence.append(f"claims whole area: {whole_area.group(0)!r}")
+        evidence.append(f"mentions the study area: {whole_area.group(0)!r}")
 
     if not correct_sig and not wrong_sig:
         return MetricResult(
@@ -140,7 +140,17 @@ def scope_fidelity(text: str, borough: str | None,
             f"scope={borough}: scoped and study-area answers coincide, "
             f"not discriminable", evidence)
 
-    passed = bool(hits_correct) and not hits_wrong and not whole_area
+    # The verdict rests on the figures, not on a phrase. A correctly scoped
+    # Manhattan briefing says "priority areas ... within manhattan. ... 554
+    # hotspots across the study area. Of these, 37 are located in manhattan" —
+    # correct, and correctly attributed. Treating "across the study area" as
+    # proof of a scope error failed that briefing on all three repeats while
+    # every one of its scoped figures was right. The phrase is recorded as
+    # evidence and only decides the verdict when there is no scoped figure at
+    # all to judge instead.
+    passed = bool(hits_correct) and not hits_wrong
+    if not hits_correct and not hits_wrong:
+        passed = not whole_area
     return MetricResult(
         "scope_fidelity", 1.0 if passed else 0.0, passed,
         f"scope={borough}: expected {correct_sig}, study-area {wrong_sig}",
@@ -434,9 +444,16 @@ def main() -> int:
          scope_fidelity(f"{truth['in_scope']} of the {all_truth['total_hotspots']} "
                         f"hotspots are here; the plan treats "
                         f"{truth['cells_treated']} blocks.", "bronx"), True),
-        ("scope: says whole study area",
-         scope_fidelity(f"The plan treats {truth['cells_treated']} blocks, "
-                        f"whole study area.", "bronx"), False),
+        # Observed live: a correct Manhattan briefing that quotes the study-area
+        # total as context was failed on all three repeats by a phrase check,
+        # while every scoped figure in it was right.
+        ("scope: correct figures + attributed study-area context still passes",
+         scope_fidelity(f"Priority areas within the Bronx. {all_truth['total_hotspots']} "
+                        f"hotspots across the study area; of these "
+                        f"{truth['in_scope']} are here. The plan treats "
+                        f"{truth['cells_treated']} blocks.", "bronx"), True),
+        ("scope: whole-area claim with no scoped figure at all fails",
+         scope_fidelity("Covering the whole study area.", "bronx"), False),
         ("scope: unscoped query is N/A",
          scope_fidelity("anything at all", None), True),
 
