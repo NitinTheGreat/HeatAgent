@@ -30,13 +30,12 @@ import time
 from dataclasses import dataclass, field
 
 from . import config as cfg
-from .provenance import Ledger
-
 # Numbers in prose. Captures thousands separators, decimals, and an optional
 # leading minus — without the sign, a table cell reading "-30.2%" was checked as
-# "30.2" and failed against a ledger holding -30.2.
-NUMBER_PATTERN = re.compile(
-    r"(?<![\w.])(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+\.\d+|-?\d+)(?![\w])")
+# "30.2" and failed against a ledger holding -30.2. It lives in provenance
+# because the ledger indexes numbers with the same pattern; sharing it is what
+# guarantees that what gets checked and what gets indexed stay the same thing.
+from .provenance import Ledger, NUMBER_PATTERN, iter_numbers
 
 # Numbers that are structural rather than claims: list markers, section numbers,
 # years, and the small integers used in ordinary prose ("the three strategies").
@@ -112,8 +111,7 @@ def _context(text: str, index: int, width: int = 70) -> str:
 # ---------------------------------------------------------------------------
 def numeric_fidelity(text: str, ledger: Ledger) -> tuple[list[Violation], int, int]:
     violations, checked, traced = [], 0, 0
-    for match in NUMBER_PATTERN.finditer(text):
-        literal = match.group(1)
+    for literal, offset in iter_numbers(text):
         if literal in EXEMPT_LITERALS:
             continue
         checked += 1
@@ -123,7 +121,7 @@ def numeric_fidelity(text: str, ledger: Ledger) -> tuple[list[Violation], int, i
             violations.append(Violation(
                 check="numeric_fidelity", severity="error",
                 detail=f"number {literal} does not appear in the provenance ledger",
-                excerpt=_context(text, match.start()),
+                excerpt=_context(text, offset),
             ))
     return violations, checked, traced
 
@@ -144,7 +142,7 @@ def range_enforcement(text: str) -> list[Violation]:
         for sentence in re.split(r"(?<=[.!?])\s+", line):
             if not COOLING_MAGNITUDE.search(sentence):
                 continue
-            numbers = [n for n in NUMBER_PATTERN.findall(sentence)
+            numbers = [n for n, _ in iter_numbers(sentence)
                        if n not in EXEMPT_LITERALS]
             if len(numbers) >= 2 or RANGE_MARKER.search(sentence):
                 continue
@@ -254,6 +252,8 @@ def main() -> int:
     box = Toolbox(ledger=ledger)
     impact = box.estimate_impact(10_000_000)
     box.get_hotspots(limit=3)
+    box.allocate_budget(10_000_000)               # puts a unit label in the ledger
+    box.get_coefficient_provenance("cool_roof")   # puts a DOI in the ledger
 
     low = impact["cooling_degc_low"]
     central = impact["cooling_degc_central"]
@@ -282,6 +282,20 @@ def main() -> int:
          False),
         ("albedo justification",
          "We recommend cool roofs because albedo is low across these blocks.",
+         False),
+        # The two below guard the symmetry between what the ledger indexes and
+        # what this module checks. Both were live failures, in opposite
+        # directions: a unit label the tool itself returned was flagged as an
+        # unsourced number, and a citation's digits were traceable as if they
+        # were findings.
+        ("restates a unit label",
+         "Cool roofs are costed per 1,000 m2 of roof.",
+         True),
+        ("quotes a citation identifier",
+         "The coefficient comes from DOI 10.1038/s43247-025-02462-3.",
+         True),
+        ("citation digits are not findings",
+         "The plan cools 2462 blocks by 1038 degC.",
          False),
     ]
 

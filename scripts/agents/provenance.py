@@ -20,12 +20,45 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 from dataclasses import dataclass, field, asdict
 from typing import Any
 
 # Prose may round; these are the precisions a number is allowed to appear at.
 ALLOWED_PRECISIONS = (0, 1, 2, 3, 4, 5, 6)
+
+# The canonical "this is a number" pattern, defined here and imported by
+# guardrails so that indexing and checking cannot drift apart. A number is
+# indexed out of a tool-returned string if and only if the guardrail would count
+# that same substring as a number in prose — symmetry by construction.
+NUMBER_PATTERN = re.compile(
+    r"(?<![\w.])(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+\.\d+|-?\d+)(?![\w])")
+
+_TOKEN = re.compile(r"\S+")
+
+
+def _is_identifier(token: str) -> bool:
+    """A DOI, URL or path — an address, not a quantity.
+
+    "10.1038/s43247-025-02462-3" contains the digit runs 1038, 25 and 2462, each
+    of which the number pattern happily matches because a hyphen is not a word
+    character. Indexing those would hand a model a pool of meaningless digits it
+    could restate as findings; checking them would fail a briefing for correctly
+    quoting a citation. Neither is wanted, so identifiers are invisible to both
+    sides — which only holds because both sides call `iter_numbers`.
+    """
+    return "/" in token or "\\" in token
+
+
+def iter_numbers(text: str):
+    """Yield (literal, offset) for every number in `text` that is a quantity."""
+    for token in _TOKEN.finditer(text):
+        chunk = token.group(0)
+        if _is_identifier(chunk):
+            continue
+        for match in NUMBER_PATTERN.finditer(chunk):
+            yield match.group(1), token.start() + match.start()
 
 
 def _flatten(value: Any, prefix: str = "") -> dict[str, Any]:
@@ -96,6 +129,18 @@ class Ledger:
             if isinstance(value, float):
                 for key in self._number_keys(value):
                     self._index.setdefault(key, set()).add(f"{call_id}:{path}")
+            elif isinstance(value, str):
+                # Numbers embedded in strings a tool returned are traceable too.
+                # A unit label like "1,000 m2 of roof" is definitional, not a
+                # claim, and flagging the 1,000 inside it as unsourced was a
+                # false positive — it did come from a tool, just as text.
+                for literal, _ in iter_numbers(value):
+                    try:
+                        number = float(literal.replace(",", ""))
+                    except ValueError:
+                        continue
+                    for key in self._number_keys(number):
+                        self._index.setdefault(key, set()).add(f"{call_id}:{path}")
         return call
 
     @staticmethod
