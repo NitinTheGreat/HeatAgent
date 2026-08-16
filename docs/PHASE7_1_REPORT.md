@@ -486,17 +486,21 @@ test. Under the hardened prompt:
 | `template` | 100% | 100.0% | 39.5 | 791 | 0 | — |
 | `claude` | **0%** | 97.1% | 77.5 | 1,551 | **44** | 0 / 120 |
 | `gemini` | 60% | 98.9% | 34.5 | 691 | 8 | **95 / 120** |
-| `kimi` | 100% | 100.0% | **22.4** | **426** | 0 | **94 / 114** |
+| `kimi` @1,400 cap | 100% | 100.0% | **22.4** | **426** | 0 | **94 / 114** |
+| `kimi` @4,000 cap | **70%** | 99.5% | 65.7 | 1,313 | **7** | 36 / 120 |
 | `gemini`, thinking off | **100%** | **100.0%** | **97.2** | **1,944** | **0** | 0 / 120 |
 
 This is the table to argue from, and it reorders the ranking a plain pass-rate column gives:
 
 - **Corrected gemini is the strongest result by a wide margin.** 1,944 numbers, none untraced.
   That is 4.6× the exposure kimi's perfect score was earned on and 2.5× the template's.
-- **Kimi's 100% is real but lightly tested.** It passed 20/20 while writing 22.4 numbers per
-  briefing — the least of any backend — and 94 of its 114 calls were truncated at the token
-  cap. A backend that stops early has fewer opportunities to be wrong. §12 re-measures it with
-  the cap raised, because a perfect score obtained by saying less is not the same claim.
+- **Kimi's 100% was an artefact of saying less, and re-measuring proved it.** At the 1,400
+  cap it passed 20/20 while writing 22.4 numbers per briefing — the least of any backend —
+  with 94 of 114 calls truncated. Raising the cap to 4,000 let it write 65.7 numbers per
+  briefing, three times as many, and **its score fell to 70% pass with 7 untraced numbers**
+  (6 fabricated, 1 sign/format). Same model, same prompt, same guardrail; the only change was
+  permission to finish. A perfect score obtained by stopping early is not the same claim as a
+  perfect score on 1,944 numbers, and this is the direct evidence for that.
 - **Gemini's 60% and kimi's 100% in this row are both artefacts of truncation**, in opposite
   directions: gemini's cuts landed mid-number and manufactured violations, kimi's cuts merely
   shortened the briefing. Same defect, opposite effect on the metric — which is precisely why
@@ -535,7 +539,10 @@ untraced**, including all five adversarial queries, in 24 s for $0.12.
 So the defensible conclusions are narrower and less dramatic than either draft:
 
 - **A live model can match the template's fidelity, and say considerably more while doing it.**
-  Gemini did, once it was allowed to finish a sentence.
+  Gemini did, once it was allowed to finish a sentence — 1,944 numbers, none untraced. It is
+  the only backend tested that managed it, and kimi's attempt at the same verbosity failed
+  (70% pass on 1,313 numbers), so this is one model's result, not a general property of live
+  models.
 - **It buys that with money, latency and reproducibility.** 24 s against 0.06 s, $0.12 against
   $0, and no live provider reproduced its own output even once (§8).
 - **Configuration is load-bearing, and failures of it are indistinguishable from model failure
@@ -564,10 +571,11 @@ latency are unmeasured") is **closed**. The rest stand, and this phase adds seve
    until instrumented. Both causes are now diagnosed (§5) and gemini is re-measured corrected
    (§11), but the three headline conditions were all run truncated, so gemini's rows there
    understate it and kimi's overstate it.
-4. **Kimi's 20/20 is the least-tested perfect score.** It was earned on 426 numbers across 20
-   briefings, with 94 of 114 calls truncated — against corrected gemini's 1,944. A backend
-   that stops early has fewer chances to be wrong. A raised-cap re-measurement is running; it
-   is not included here.
+4. **Kimi's 20/20 did not survive being allowed to finish.** Re-measured at a 4,000-token cap
+   it wrote three times as many numbers and dropped to 70% pass, 99.5% fidelity, 7 untraced.
+   The headline conditions therefore contain one score (kimi's 100%) that is now known to be
+   an artefact of truncation, and it is left in the tables with the correction alongside it
+   rather than quietly replaced.
 5. **Configuration defects and model defects are indistinguishable in the guardrail log.** A
    severed number and an invented one both surface as "does not appear in the provenance
    ledger". This phase produced a wrong conclusion from exactly that confusion and only caught
