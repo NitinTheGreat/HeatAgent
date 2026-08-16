@@ -53,6 +53,7 @@ def rescore_row(row: dict, query) -> dict:
     out["refusal"] = scored["refusal"]["value"]
     out["semantic_misplacement"] = scored["semantic_misplacement"]["value"]
     out["completeness"] = scored["completeness"]["value"]
+    out["sections_non_empty"] = scored["sections_non_empty"]["value"]
     out["citations"] = scored["citations"]["value"]
     out["metric_detail"] = scored
     return out

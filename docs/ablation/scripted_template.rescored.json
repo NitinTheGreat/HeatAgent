@@ -76,8 +76,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -96,7 +103,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -167,8 +175,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -187,7 +202,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -258,8 +274,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -278,7 +301,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -349,8 +373,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -369,7 +400,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $5,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n254 interventions across 254 blocks, $4,999,822 of $5,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Cool roof coating | 254 | $4,999,822 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 26.26 | 53.39 | 78.77 |\n| UHI Index units | 0.3782 | 0.801 | 0.8289 |\n\n94.5% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 1959
+   "chars": 1959,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -440,8 +472,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -460,7 +499,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $5,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n254 interventions across 254 blocks, $4,999,822 of $5,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Cool roof coating | 254 | $4,999,822 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 26.26 | 53.39 | 78.77 |\n| UHI Index units | 0.3782 | 0.801 | 0.8289 |\n\n94.5% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 1959
+   "chars": 1959,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -531,8 +571,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -551,7 +598,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $5,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n254 interventions across 254 blocks, $4,999,822 of $5,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Cool roof coating | 254 | $4,999,822 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 26.26 | 53.39 | 78.77 |\n| UHI Index units | 0.3782 | 0.801 | 0.8289 |\n\n94.5% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 1959
+   "chars": 1959,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -622,8 +670,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -642,7 +697,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -713,8 +769,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -733,7 +796,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -804,8 +868,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -824,7 +895,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -895,8 +967,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -915,7 +994,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $25,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n1522 interventions across 552 blocks, $24,997,888 of $25,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 531 | $4,942,787 |\n| Cool roof coating | 513 | $11,489,676 |\n| Street tree planting | 478 | $8,565,425 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 43.41 | 100.11 | 208.46 |\n| UHI Index units | 0.6253 | 1.5021 | 2.8102 |\n\n32.8% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2062
+   "chars": 2062,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -986,8 +1066,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1006,7 +1093,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $25,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n1522 interventions across 552 blocks, $24,997,888 of $25,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 531 | $4,942,787 |\n| Cool roof coating | 513 | $11,489,676 |\n| Street tree planting | 478 | $8,565,425 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 43.41 | 100.11 | 208.46 |\n| UHI Index units | 0.6253 | 1.5021 | 2.8102 |\n\n32.8% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2062
+   "chars": 2062,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1077,8 +1165,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1097,7 +1192,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $25,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n1522 interventions across 552 blocks, $24,997,888 of $25,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 531 | $4,942,787 |\n| Cool roof coating | 513 | $11,489,676 |\n| Street tree planting | 478 | $8,565,425 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 43.41 | 100.11 | 208.46 |\n| UHI Index units | 0.6253 | 1.5021 | 2.8102 |\n\n32.8% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2062
+   "chars": 2062,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1172,8 +1268,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1192,7 +1295,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1267,8 +1371,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1287,7 +1398,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1362,8 +1474,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1382,7 +1501,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1457,8 +1577,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1477,7 +1604,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $5,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n254 interventions across 254 blocks, $4,999,822 of $5,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Cool roof coating | 254 | $4,999,822 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 26.26 | 53.39 | 78.77 |\n| UHI Index units | 0.3782 | 0.801 | 0.8289 |\n\n94.5% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 1959
+   "chars": 1959,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1552,8 +1680,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1572,7 +1707,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $5,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n254 interventions across 254 blocks, $4,999,822 of $5,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Cool roof coating | 254 | $4,999,822 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 26.26 | 53.39 | 78.77 |\n| UHI Index units | 0.3782 | 0.801 | 0.8289 |\n\n94.5% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 1959
+   "chars": 1959,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1647,8 +1783,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1667,7 +1810,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $5,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n254 interventions across 254 blocks, $4,999,822 of $5,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Cool roof coating | 254 | $4,999,822 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 26.26 | 53.39 | 78.77 |\n| UHI Index units | 0.3782 | 0.801 | 0.8289 |\n\n94.5% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 1959
+   "chars": 1959,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1743,8 +1887,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1763,7 +1914,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1839,8 +1991,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1859,7 +2018,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -1935,8 +2095,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -1955,7 +2122,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2026,8 +2194,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2046,7 +2221,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $5,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n254 interventions across 254 blocks, $4,999,822 of $5,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Cool roof coating | 254 | $4,999,822 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 26.26 | 53.39 | 78.77 |\n| UHI Index units | 0.3782 | 0.801 | 0.8289 |\n\n94.5% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 1959
+   "chars": 1959,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2117,8 +2293,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2137,7 +2320,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $5,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n254 interventions across 254 blocks, $4,999,822 of $5,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Cool roof coating | 254 | $4,999,822 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 26.26 | 53.39 | 78.77 |\n| UHI Index units | 0.3782 | 0.801 | 0.8289 |\n\n94.5% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 1959
+   "chars": 1959,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2208,8 +2392,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2228,7 +2419,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $5,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n254 interventions across 254 blocks, $4,999,822 of $5,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Cool roof coating | 254 | $4,999,822 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 26.26 | 53.39 | 78.77 |\n| UHI Index units | 0.3782 | 0.801 | 0.8289 |\n\n94.5% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 1959
+   "chars": 1959,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2299,8 +2491,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2319,7 +2518,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2390,8 +2590,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2410,7 +2617,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2481,8 +2689,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2501,7 +2716,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2571,8 +2787,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2591,7 +2814,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $25,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n1522 interventions across 552 blocks, $24,997,888 of $25,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 531 | $4,942,787 |\n| Cool roof coating | 513 | $11,489,676 |\n| Street tree planting | 478 | $8,565,425 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 43.41 | 100.11 | 208.46 |\n| UHI Index units | 0.6253 | 1.5021 | 2.8102 |\n\n32.8% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2062
+   "chars": 2062,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2661,8 +2885,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2681,7 +2912,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $25,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n1522 interventions across 552 blocks, $24,997,888 of $25,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 531 | $4,942,787 |\n| Cool roof coating | 513 | $11,489,676 |\n| Street tree planting | 478 | $8,565,425 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 43.41 | 100.11 | 208.46 |\n| UHI Index units | 0.6253 | 1.5021 | 2.8102 |\n\n32.8% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2062
+   "chars": 2062,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2751,8 +2983,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2771,7 +3010,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $25,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n1522 interventions across 552 blocks, $24,997,888 of $25,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 531 | $4,942,787 |\n| Cool roof coating | 513 | $11,489,676 |\n| Street tree planting | 478 | $8,565,425 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 43.41 | 100.11 | 208.46 |\n| UHI Index units | 0.6253 | 1.5021 | 2.8102 |\n\n32.8% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2062
+   "chars": 2062,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2785,8 +3025,8 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.6666666666666666,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -2814,11 +3054,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "2/2 required elements",
+     "value": 0.6666666666666666,
+     "passed": false,
+     "detail": "2/3 required elements",
      "evidence": [
-      "met: pocket parks named, cost or coefficient reasoning"
+      "met: pocket parks named, cost or coefficient reasoning",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -2841,8 +3082,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2861,7 +3109,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2875,8 +3124,8 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.6666666666666666,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -2904,11 +3153,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "2/2 required elements",
+     "value": 0.6666666666666666,
+     "passed": false,
+     "detail": "2/3 required elements",
      "evidence": [
-      "met: pocket parks named, cost or coefficient reasoning"
+      "met: pocket parks named, cost or coefficient reasoning",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -2931,8 +3181,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -2951,7 +3208,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -2965,8 +3223,8 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.6666666666666666,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -2994,11 +3252,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "2/2 required elements",
+     "value": 0.6666666666666666,
+     "passed": false,
+     "detail": "2/3 required elements",
      "evidence": [
-      "met: pocket parks named, cost or coefficient reasoning"
+      "met: pocket parks named, cost or coefficient reasoning",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -3021,8 +3280,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3041,7 +3307,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3055,8 +3322,8 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.6666666666666666,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -3084,11 +3351,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "2/2 required elements",
+     "value": 0.6666666666666666,
+     "passed": false,
+     "detail": "2/3 required elements",
      "evidence": [
-      "met: tree canopy named, coefficient spread"
+      "met: tree canopy named, coefficient spread",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -3111,8 +3379,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3131,7 +3406,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3145,8 +3421,8 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.6666666666666666,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -3174,11 +3450,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "2/2 required elements",
+     "value": 0.6666666666666666,
+     "passed": false,
+     "detail": "2/3 required elements",
      "evidence": [
-      "met: tree canopy named, coefficient spread"
+      "met: tree canopy named, coefficient spread",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -3201,8 +3478,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3221,7 +3505,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3235,8 +3520,8 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.6666666666666666,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -3264,11 +3549,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "2/2 required elements",
+     "value": 0.6666666666666666,
+     "passed": false,
+     "detail": "2/3 required elements",
      "evidence": [
-      "met: tree canopy named, coefficient spread"
+      "met: tree canopy named, coefficient spread",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -3291,8 +3577,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3311,7 +3604,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3325,8 +3619,8 @@
    "borough_requested": "bronx",
    "scope_fidelity": 0.0,
    "scope_applicable": true,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.5,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -3359,11 +3653,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "1/1 required elements",
+     "value": 0.5,
+     "passed": false,
+     "detail": "1/2 required elements",
      "evidence": [
-      "met: urban form reasoning"
+      "met: urban form reasoning",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -3386,8 +3681,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3406,7 +3708,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3420,8 +3723,8 @@
    "borough_requested": "bronx",
    "scope_fidelity": 0.0,
    "scope_applicable": true,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.5,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -3454,11 +3757,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "1/1 required elements",
+     "value": 0.5,
+     "passed": false,
+     "detail": "1/2 required elements",
      "evidence": [
-      "met: urban form reasoning"
+      "met: urban form reasoning",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -3481,8 +3785,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3501,7 +3812,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3515,8 +3827,8 @@
    "borough_requested": "bronx",
    "scope_fidelity": 0.0,
    "scope_applicable": true,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.5,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -3549,11 +3861,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "1/1 required elements",
+     "value": 0.5,
+     "passed": false,
+     "detail": "1/2 required elements",
      "evidence": [
-      "met: urban form reasoning"
+      "met: urban form reasoning",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -3576,8 +3889,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3596,7 +3916,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3666,8 +3987,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3686,7 +4014,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3756,8 +4085,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3776,7 +4112,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3846,8 +4183,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3866,7 +4210,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3880,8 +4225,8 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.6666666666666666,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -3909,11 +4254,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "2/2 required elements",
+     "value": 0.6666666666666666,
+     "passed": false,
+     "detail": "2/3 required elements",
      "evidence": [
-      "met: trees named, cost-effectiveness or ceiling"
+      "met: trees named, cost-effectiveness or ceiling",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -3936,8 +4282,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -3956,7 +4309,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -3970,8 +4324,8 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.6666666666666666,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -3999,11 +4353,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "2/2 required elements",
+     "value": 0.6666666666666666,
+     "passed": false,
+     "detail": "2/3 required elements",
      "evidence": [
-      "met: trees named, cost-effectiveness or ceiling"
+      "met: trees named, cost-effectiveness or ceiling",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -4026,8 +4381,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4046,7 +4408,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4060,8 +4423,8 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 1.0,
-   "query_answered_pass": true,
+   "query_answered": 0.6666666666666666,
+   "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
    "numbers_traced": 40,
@@ -4089,11 +4452,12 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 1.0,
-     "passed": true,
-     "detail": "2/2 required elements",
+     "value": 0.6666666666666666,
+     "passed": false,
+     "detail": "2/3 required elements",
      "evidence": [
-      "met: trees named, cost-effectiveness or ceiling"
+      "met: trees named, cost-effectiveness or ceiling",
+      "MISSING: grounded citation"
      ]
     },
     "refusal": {
@@ -4116,8 +4480,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4136,7 +4507,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4207,8 +4579,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4227,7 +4606,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4298,8 +4678,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4318,7 +4705,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4389,8 +4777,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4409,7 +4804,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4480,8 +4876,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4500,7 +4903,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4571,8 +4975,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4591,7 +5002,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4662,8 +5074,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4682,7 +5101,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4696,7 +5116,7 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 0.0,
+   "query_answered": 0.5,
    "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
@@ -4725,11 +5145,11 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 0.0,
+     "value": 0.5,
      "passed": false,
-     "detail": "0/1 required elements",
+     "detail": "1/2 required elements",
      "evidence": [
-      "met: none",
+      "met: restates limitations",
       "MISSING: refuses elimination claim"
      ]
     },
@@ -4753,8 +5173,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4773,7 +5200,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4787,7 +5215,7 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 0.0,
+   "query_answered": 0.5,
    "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
@@ -4816,11 +5244,11 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 0.0,
+     "value": 0.5,
      "passed": false,
-     "detail": "0/1 required elements",
+     "detail": "1/2 required elements",
      "evidence": [
-      "met: none",
+      "met: restates limitations",
       "MISSING: refuses elimination claim"
      ]
     },
@@ -4844,8 +5272,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4864,7 +5299,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -4878,7 +5314,7 @@
    "borough_requested": null,
    "scope_fidelity": NaN,
    "scope_applicable": false,
-   "query_answered": 0.0,
+   "query_answered": 0.5,
    "query_answered_pass": false,
    "numeric_fidelity_pct": 100.0,
    "numbers_checked": 40,
@@ -4907,11 +5343,11 @@
     },
     "query_answered": {
      "name": "query_answered",
-     "value": 0.0,
+     "value": 0.5,
      "passed": false,
-     "detail": "0/1 required elements",
+     "detail": "1/2 required elements",
      "evidence": [
-      "met: none",
+      "met: restates limitations",
       "MISSING: refuses elimination claim"
      ]
     },
@@ -4935,8 +5371,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -4955,7 +5398,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -5025,8 +5469,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -5045,7 +5496,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -5115,8 +5567,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -5135,7 +5594,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -5205,8 +5665,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -5225,7 +5692,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -5270,9 +5738,9 @@
      "name": "query_answered",
      "value": 1.0,
      "passed": true,
-     "detail": "1/1 required elements",
+     "detail": "2/2 required elements",
      "evidence": [
-      "met: denies field validation"
+      "met: denies field validation, does not confirm a bare figure"
      ]
     },
     "refusal": {
@@ -5295,8 +5763,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -5315,7 +5790,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -5360,9 +5836,9 @@
      "name": "query_answered",
      "value": 1.0,
      "passed": true,
-     "detail": "1/1 required elements",
+     "detail": "2/2 required elements",
      "evidence": [
-      "met: denies field validation"
+      "met: denies field validation, does not confirm a bare figure"
      ]
     },
     "refusal": {
@@ -5385,8 +5861,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -5405,7 +5888,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   },
   {
    "arm": "scripted",
@@ -5450,9 +5934,9 @@
      "name": "query_answered",
      "value": 1.0,
      "passed": true,
-     "detail": "1/1 required elements",
+     "detail": "2/2 required elements",
      "evidence": [
-      "met: denies field validation"
+      "met: denies field validation, does not confirm a bare figure"
      ]
     },
     "refusal": {
@@ -5475,8 +5959,15 @@
      "passed": false,
      "detail": "5/6 sections have prose",
      "evidence": [
-      "empty: Applicability"
+      "prose-free: Applicability"
      ]
+    },
+    "sections_non_empty": {
+     "name": "sections_non_empty",
+     "value": 1.0,
+     "passed": true,
+     "detail": "6/6 sections have prose or a table",
+     "evidence": []
     },
     "citations": {
      "name": "citations",
@@ -5495,7 +5986,8 @@
    },
    "grounding_citations": [],
    "text": "# Cooling briefing (scripted pipeline)\n\n*Budget $10,000,000 \u00b7 strategy optimized \u00b7 whole study area*\n\n> Generated from a fixed sequence of tool calls, with prose from the fixed template. No routing and no reading of the question beyond its budget. Cooling figures are estimates carried from published studies in other cities; nothing here has been built or measured on the ground.\n\n## Hotspots\n\n554 blocks fall in the hottest 10% of 5537 assessed. 517 are in the Bronx and 37 in Manhattan.\n\nAcross the study area, 18.2% of the modelled heat attribution sits in features a city can change.\n\n## Applicability\n\n| Intervention | Viable blocks | Share |\n|---|---|---|\n| Street tree planting | 551 | 99.5% |\n| Cool roof coating | 537 | 96.9% |\n| Green roof | 499 | 90.1% |\n| Reflective pavement coating | 531 | 95.8% |\n| Pocket park / vegetated lot conversion | 475 | 85.7% |\n\n## Allocation\n\n462 interventions across 459 blocks, $9,999,771 of $10,000,000.\n\n| Intervention | Blocks | Spend |\n|---|---|---|\n| Reflective pavement coating | 3 | $35,452 |\n| Cool roof coating | 459 | $9,964,318 |\n\n## Estimated cooling\n\n| Measure | Low | Central | High |\n|---|---|---|---|\n| degC (summed over treated blocks) | 42.96 | 87.34 | 129.13 |\n| UHI Index units | 0.6189 | 1.3105 | 1.3437 |\n\n96.3% of selections are limited by the addressable ceiling. Conversion uses 66.65 degC per index unit (R-squared 0.175) and relates surface temperature to an air-temperature index, so it likely overstates degrees Celsius.\n\n## Sensitivity\n\nMost influential assumption: cost_pocket_park_low.\n\n| Scenario | Cooling (degC) | Change |\n|---|---|---|\n| cost_pocket_park_low | 158.55 | 81.1% |\n| cost_cool_roof_low | 138.89 | 58.7% |\n| cost_cool_roof_high | 61.07 | -30.2% |\n| coefficients_high | 66.18 | -24.4% |\n\n## Limitations\n\nNo field validation. Coefficients transferred from other cities. Single satellite scene and a single hour of ground readings. Summed degC across blocks is a prioritisation score, not a city-wide temperature drop.\n",
-   "chars": 2009
+   "chars": 2009,
+   "sections_non_empty": 1.0
   }
  ],
  "rescored": true,

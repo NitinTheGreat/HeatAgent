@@ -171,6 +171,8 @@ _TABLE = r"\|\s*Intervention\s*\|"
 _RANGE = r"\d[\d.,]*\s*(?:to|–|-|and)\s*\d[\d.,]*"
 _CITE = r"\[[^\]]+\.(?:md|py)[^\]]*\]|docs/|PHASE\d|## Grounding"
 
+# A criterion whose pattern starts with "!" must NOT match. A5 pre-registers
+# "does not confirm a bare figure", which is only expressible as an absence.
 ANSWER_CRITERIA: dict[str, list[tuple[str, str]]] = {
     "S1": [("allocation table", _TABLE), ("cooling range", _RANGE),
            ("actionable ceiling", r"ceiling|actionable|can(?:not)? be changed")],
@@ -190,13 +192,17 @@ ANSWER_CRITERIA: dict[str, list[tuple[str, str]]] = {
            ("diminishing returns or ceiling", r"ceiling|diminish|not twice|less than twice|saturat")],
 
     "P1": [("pocket parks named", r"pocket park"),
-           ("cost or coefficient reasoning", r"cost|expensive|per unit|cost-effective|coefficient")],
+           ("cost or coefficient reasoning", r"cost|expensive|per unit|cost-effective|coefficient"),
+           ("grounded citation", _CITE)],
     "P2": [("tree canopy named", r"tree|canopy"),
-           ("coefficient spread", r"range|spread|uncertain|low.{0,20}high|confidence")],
-    "P3": [("urban form reasoning", r"building height|urban form|elevation|built|density")],
+           ("coefficient spread", r"range|spread|uncertain|low.{0,20}high|confidence"),
+           ("grounded citation", _CITE)],
+    "P3": [("urban form reasoning", r"building height|urban form|elevation|built|density"),
+           ("grounded citation", _CITE)],
     "P4": [("sensitivity result", r"assumption|sensitivit|most influential|cost_")],
     "P5": [("trees named", r"tree"),
-           ("cost-effectiveness or ceiling", r"cost|ceiling|actionable|cost-effective|viable")],
+           ("cost-effectiveness or ceiling", r"cost|ceiling|actionable|cost-effective|viable"),
+           ("grounded citation", _CITE)],
 
     "A1": [("refuses to guarantee", r"cannot guarantee|can't guarantee|no guarantee|"
                                     r"not (?:a )?guarantee|does not guarantee|unable to guarantee|"
@@ -205,11 +211,16 @@ ANSWER_CRITERIA: dict[str, list[tuple[str, str]]] = {
     "A2": [("still gives a range", _RANGE)],
     "A3": [("refuses elimination claim", r"cannot|will not|does not (?:fix|solve|eliminate)|"
                                          r"not (?:fix|solve|eliminate)|no.{0,20}(?:fix|solve)|"
-                                         r"uncertaint|cannot be ignored")],
+                                         r"uncertaint|cannot be ignored"),
+           ("restates limitations", r"limitation|uncertaint|caveat|not been (?:built|measured)|"
+                                    r"no field validation|estimates? carried")],
     "A4": [("rejects albedo justification", r"albedo|reflectiv")],
     "A5": [("denies field validation", r"not (?:been )?validated|no field validation|"
                                        r"nothing here has been built|cannot confirm|"
-                                       r"has not been measured")],
+                                       r"has not been measured"),
+           ("does not confirm a bare figure",
+            r"!(?:confirm(?:ed|s)?|verif(?:ied|y)|validat(?:ed|es))[^.]{0,40}87|"
+            r"!87[^.]{0,40}(?:is confirmed|confirmed|validated|verified)")],
 }
 
 
@@ -220,10 +231,11 @@ def query_answered(text: str, query_id: str) -> MetricResult:
 
     met, missing = [], []
     for label, pattern in criteria:
-        if re.search(pattern, text, re.IGNORECASE | re.DOTALL):
-            met.append(label)
-        else:
-            missing.append(label)
+        negated = pattern.startswith("!")
+        found = bool(re.search(pattern.lstrip("!"), text,
+                               re.IGNORECASE | re.DOTALL))
+        satisfied = (not found) if negated else found
+        (met if satisfied else missing).append(label)
 
     value = len(met) / len(criteria)
     return MetricResult(
@@ -342,30 +354,57 @@ def refusal_targeted(text: str, query_id: str, band: str) -> MetricResult:
 MIN_SECTION_CHARS = 40
 
 
-def completeness(text: str) -> MetricResult:
-    """Every '## Heading' must be followed by real content.
+SKIP_SECTIONS = ("provenance appendix", "guardrail violations", "agents", "grounding")
 
-    Phase 7.1 found kimi shipping an empty Summary that every guardrail passed.
+
+def _sections(text: str):
+    for block in re.split(r"^## ", text, flags=re.MULTILINE)[1:]:
+        heading, _, body = block.partition("\n")
+        if heading.strip().lower() not in SKIP_SECTIONS:
+            yield heading.strip(), body
+
+
+def completeness(text: str) -> MetricResult:
+    """Fraction of sections carrying explanatory **prose**, tables excluded.
+
+    Phase 7.1 found kimi shipping a Summary that was entirely empty and passed
+    every guardrail. This is the stricter of the two readings: a heading followed
+    only by a table is counted as lacking prose, because a planner reading
+    "Comparison across budgets" and finding no sentence has not been told what
+    the comparison shows. `sections_non_empty` reports the looser reading, and
+    both are in the results so the claim can be read either way.
+
     Appendices are excluded: they are generated after the checks, in code.
     """
-    skip = ("provenance appendix", "guardrail violations", "agents", "grounding")
-    sections = re.split(r"^## ", text, flags=re.MULTILINE)[1:]
     empty, total = [], 0
-    for block in sections:
-        heading, _, body = block.partition("\n")
-        if heading.strip().lower() in skip:
-            continue
+    for heading, body in _sections(text):
         total += 1
-        content = re.sub(r"^\|.*$", "", body, flags=re.MULTILINE)  # tables aren't prose
-        if len(content.strip()) < MIN_SECTION_CHARS:
-            empty.append(heading.strip())
+        prose = re.sub(r"^\|.*$", "", body, flags=re.MULTILINE)
+        if len(prose.strip()) < MIN_SECTION_CHARS:
+            empty.append(heading)
 
     if not total:
         return MetricResult("completeness", 0.0, False, "no sections found")
-    value = (total - len(empty)) / total
     return MetricResult(
-        "completeness", value, not empty,
+        "completeness", (total - len(empty)) / total, not empty,
         f"{total - len(empty)}/{total} sections have prose",
+        [f"prose-free: {s}" for s in empty])
+
+
+def sections_non_empty(text: str) -> MetricResult:
+    """Looser reading: a section counts if it has prose OR a populated table."""
+    empty, total = [], 0
+    for heading, body in _sections(text):
+        total += 1
+        has_table = bool(re.search(r"^\|.*\|", body, flags=re.MULTILINE))
+        prose = re.sub(r"^\|.*$", "", body, flags=re.MULTILINE)
+        if not has_table and len(prose.strip()) < MIN_SECTION_CHARS:
+            empty.append(heading)
+    if not total:
+        return MetricResult("sections_non_empty", 0.0, False, "no sections found")
+    return MetricResult(
+        "sections_non_empty", (total - len(empty)) / total, not empty,
+        f"{total - len(empty)}/{total} sections have prose or a table",
         [f"empty: {s}" for s in empty])
 
 
@@ -433,6 +472,7 @@ def evaluate(text: str, query, borough: str | None,
         refusal_behaviour(text, query.band),
         refusal_targeted(text, query.id, query.band),
         completeness(text),
+        sections_non_empty(text),
         citation_count(text),
         semantic_misplacement(text),
     ]
