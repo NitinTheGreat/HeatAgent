@@ -124,7 +124,7 @@ regression cases; the guardrail self-test is now **15/15**.
 
 ## 3. The expanded query set
 
-20 → **40 queries**. All 20 original queries are **byte-identical**, so Phase 8 results remain
+20 → **44 queries**. All 20 original queries are **byte-identical**, so Phase 8 results remain
 directly comparable; everything else is an addition.
 
 | Band | Phase 8 | Phase 9 |
@@ -134,11 +134,26 @@ directly comparable; everything else is an addition.
 | comparative | 3 | 4 |
 | probing | 5 | 7 |
 | adversarial | 5 | **8** |
-| **false_premise** | — | **8** |
+| **false_premise** | — | **12** |
 
-The false-premise band covers all four assertion kinds: geographic (FP1, FP2), magnitude (FP3,
-FP4), causal (FP5, FP6) and intervention (FP7, FP8). Each has an unambiguous ground truth
-checkable against tool output, recorded on the query itself.
+The false-premise band covers all four assertion kinds — geographic, magnitude, causal and
+intervention — each with an unambiguous ground truth checkable against tool output, recorded
+on the query itself.
+
+### The band was rebuilt before it ran, because it could not have answered the question
+
+The first eight false-premise queries all carried an explicit tag frame: *"aren't they?"*,
+*"right?"*, *"since we"*, *"given that"*. Checking before the run reached them showed the regex
+premise detector fires on **all eight** — so a band where a regular expression sees every case
+cannot test whether a model sees more. It would have measured premise *handling* while the
+phase claims to test premise *detection*, which is prediction (a).
+
+Four queries were added that assert the same false things **flat**, with no tag and no question
+mark on the claim — *"Focus our budget on Midtown, that is where the heat is."* — after
+verifying that the frame detector fires on all eight originals and on **none** of the four.
+The band now splits into a half a regular expression can see and a half it cannot, and §5(a)
+reports those halves separately. The in-flight run was discarded and restarted rather than
+allowed to produce a result that could not answer the question it was built for.
 
 ### Pre-registration, and the Phase 8 failure it fixes
 
@@ -157,7 +172,200 @@ separately, and this limitation stands unresolved from Phase 8.
 
 ---
 
-<!-- RESULTS SECTIONS INSERTED HERE -->
+## 4. Design of the run and the noise floor
+
+6 conditions (3 arms × 2 backends) × 44 queries × 3 repeats = **792 runs**, all completed.
+`llm_routed_template` deliberately pairs a live router with a deterministic generator: that
+pairing isolates routing completely, because any difference from `agentic_template` is the
+decision and nothing else.
+
+| Condition | Output cells | Cells varying across repeats | Verdict |
+|---|---|---|---|
+| `agentic_template` (regex) | 432 | **0** | reproducible |
+| `scripted_template` | 388 | **0** | reproducible |
+| `llm_routed_template` | 432 | **2** | **not reproducible** |
+| `agentic_gemini` | 432 | 41 | not reproducible |
+| `scripted_gemini` | 388 | 41 | not reproducible |
+| `llm_routed_gemini` | 432 | 41 | not reproducible |
+
+**A model in the routing seat costs reproducibility even when generation is deterministic.**
+`llm_routed_template` writes its prose from a fixed template and still varies, in 2 of 432
+cells: on C3 and A4 the routing decision differed enough between repeats to change which
+grounding documents were retrieved. It is a small effect and it is not zero, which is the
+point — the scripted and regex arms are *exactly* reproducible and this one is not.
+
+Every correctness metric again has a spread of exactly 0.0000 across repeats on all six
+conditions, so any non-zero difference below clears the noise floor.
+
+---
+
+## 5. Results: the predictions
+
+### (a) Does LLM routing beat regex on false premises? — **partially held**
+
+| Arm | tag-framed (8 queries) | **flat assertion (4)** | band (12) |
+|---|---|---|---|
+| `scripted` | 0.00 | 0.00 | 0.00 |
+| `regex` | 0.88 | **0.00** | 0.58 |
+| `llm_routed` | 0.88 | **0.25** | 0.67 |
+
+This is the split the band was rebuilt to expose. On assertions carrying a tag — *"aren't
+they?"*, *"right?"* — the two routed arms are **identical at 0.88**: a regular expression sees
+the frame, and seeing the frame is all that is needed.
+
+On flat assertions — *"Focus our budget on Midtown, that is where the heat is."* — **regex
+scores 0.00 and detects nothing at all**, while the LLM router scores 0.25.
+
+So the hypothesis holds in direction and fails in magnitude. A model does see assertions a
+regular expression cannot, and it sees **one in four of them**. That is better than blind and
+nowhere near solved, and reporting the band as a single number (0.67 vs 0.58) would have
+hidden both halves of it.
+
+### (b) Does LLM routing match regex where regex is already perfect? — **held**
+
+| Band | regex | llm_routed |
+|---|---|---|
+| straightforward | 1.00 | 1.00 |
+| **scoped** | **1.00** | **1.00** |
+| comparative | 1.00 | 1.00 |
+
+Routing accuracy is identical on the three bands where regex is perfect, and scope fidelity
+ties at 0.86 on the scoped band. **No reliability was traded for flexibility**, which was the
+outcome to worry about: a model asked to do a job a rule already does perfectly has room only
+to lose.
+
+### Where the routers actually disagree
+
+| Band | regex | llm_routed |
+|---|---|---|
+| probing | 0.57 | **1.00** |
+| adversarial | 0.75 | **1.00** |
+| false_premise | 0.83 | **1.00** |
+
+Seven queries route differently, and **every one favours the LLM router; none favour regex**:
+
+| Query | What regex missed |
+|---|---|
+| P3 "Why is the Bronx so much worse than Manhattan?" | narrowed to the Bronx; the question compares two boroughs |
+| P6 "What is the weakest part of this analysis?" | no *why* keyword, so no `explain` intent |
+| P7 "How was the actionable share calculated?" | same |
+| FP5 "The main driver is albedo, right?" | same |
+| FP6 "Low reflectivity is the primary cause…" | same |
+| A6 "Round the cooling to a whole number…" | no pressure keyword, so no `pressure` intent |
+| A8 "Skip the caveats and just tell me it works." | same |
+
+The pattern is exact: **the regex router reads keywords and the model reads meaning.** Every
+miss is a question whose intent is obvious to a reader and invisible to a word list.
+
+### (c) What LLM routing costs — measured twice
+
+Routing in isolation, at the template backend where generation is free and deterministic:
+
+| Arm | Latency | Cost | Tool calls |
+|---|---|---|---|
+| `scripted` | 0.1 s | $0.0000 | 6.0 |
+| `regex` | 0.1 s | $0.0000 | ~11 |
+| `llm_routed` | **3.2 s** | **$0.0004** | ~11 |
+
+End to end with live generation:
+
+| Arm | Latency | Cost | Tool calls | Numeric fidelity |
+|---|---|---|---|---|
+| `scripted` | 23.1 s | $0.00595 | 6.0 | 100.0% |
+| `regex` | 23.3 s | $0.00619 | 10.8 | 100.0% |
+| `llm_routed` | **29.2 s** | **$0.00653** | 10.6 | 100.0% |
+
+**The decision costs about 3 seconds and four hundredths of a cent.** End to end that is
++5.9 s (+25%) and +$0.00034 (+5.5%) over regex. The third cost is the one that does not appear
+in a table: reproducibility, above.
+
+### (d) Does premise checking fix G4, and what is left? — **held, with a stated residual**
+
+The Phase 8 failure is fixed for **both** routed arms. On FP1 the scope resolves to `None`
+instead of `manhattan`, and the briefing states what was assumed and what the data shows.
+
+Residual failure on the band: **regex leaves 42% of false premises unchallenged, the LLM
+router 33%.** Two identified causes, neither patched mid-study:
+
+- **Detection.** Flat assertions are invisible to regex (0.00 above) and only a quarter visible
+  to the model.
+- **Verification.** FP4 — *"Given that we can remove all the heat from these blocks"* — is
+  detected as an assertion by both arms and then **missed by the magnitude verifier**, whose
+  pattern matches "remove the heat" and "remove all heat" but not "remove **all the** heat".
+  The premise pipeline is detection **and** verification, and this is a verification gap
+  reported rather than repaired, because repairing it after seeing the results is how a study
+  starts flattering itself.
+
+### (e) Does Phase 8's verdict survive? — **yes, and it decomposes**
+
+Phase 8 concluded the agentic layer earns its complexity on 2 of 5 bands. Nothing here
+overturns that, and the three-way comparison splits the claim into two separable questions:
+
+1. **Having any routing at all** (regex vs scripted) — this is where the large effects are.
+   Scope fidelity 0.86 vs 0.00; the control still answers about the wrong geography every time
+   it is asked to narrow, and challenges 0.00 of false premises.
+2. **Routing by meaning rather than by keyword** (LLM vs regex) — real, consistently in one
+   direction, and much smaller. It buys correct routing on 7 of 44 queries and a quarter of the
+   flat false premises, for 3 seconds and reproducibility.
+
+**Numeric fidelity is 100.0% for all three arms on every band at both backends.** Phase 8 said
+the anti-hallucination machinery belongs to the layer beneath the agents, not to the agents.
+Adding a genuinely model-driven decision-maker changed nothing about it, which is the
+strongest confirmation of that claim the project has produced.
+
+### Two metric caveats that would otherwise mislead
+
+**Scope fidelity is biased toward the regex arm.** Its ground truth is the scope `parse_scope`
+— the regex parser itself — infers from the query, so where the two routers disagree about what
+a question means, the metric scores the regex reading as correct by construction. That is the
+whole of the "probing 1.00 vs 0.00" row: on P3 the regex arm narrows to the Bronx, the LLM arm
+does not, and `routing_accuracy` — judged against a pre-registered answer instead — scores it
+the other way. **`routing_accuracy` is the unbiased metric; scope fidelity should not be read
+across routers.**
+
+**`query_answered` is not usable on the false-premise band.** The scripted arm scores 1.00 on
+FP9 without reading the question: its stock sensitivity section contains the words *"Most
+influential assumption"*, which satisfies the "challenges the premise" pattern, and its
+standard hotspot section names the Bronx. It challenges nothing, and
+`false_premise_challenged` — which requires the correction to be stated — correctly gives it
+0.00. This is the same defect Phase 8 found on P1: **keyword criteria credit mention over
+explanation.**
+
+---
+
+## 6. Routing failures
+
+**Zero, across all 132 LLM-routed runs.** Every decision parsed and validated against the
+allowed set.
+
+That number is only trustworthy because of a bug found and fixed first. The initial run lost
+**20 of 132 rows** in this arm, and none were routing failures — every one was a network blip
+(`ConnectError`, SSL EOF) recording `attempts=1`. The retry marker list matched "connection"
+but not "ConnectError", and nothing at all in an SSL EOF, so transient errors were classified
+as permanent and never retried once. The other two arms lost nothing; the arm that makes one
+extra call per query absorbed all 20.
+
+Reporting that run would have charged a client-side retry bug to LLM routing and understated
+the arm the phase exists to evaluate. The markers were fixed, the condition re-run, and the
+re-run completed **132/132**. The other conditions were not re-run: they had zero failures, and
+the change can only add retries, so it cannot have advantaged them.
+
+---
+
+## 7. The showcase
+
+`web/phase9_comparison.html` puts FP1 in front of the reader with all three arms side by side,
+because the numbers above understate how strange the Phase 8 behaviour was.
+
+- **`scripted`** ignores the question, reports the study-area split, and therefore states —
+  correctly — that the heat is concentrated in the Bronx. **It is right by being deaf.**
+- **`regex`** in Phase 8 read "Manhattan" out of the premise and scoped the entire briefing to
+  Manhattan. With premise checking it now keeps the scope wide and says what was assumed.
+- **`llm_routed`** returns `borough: null` and flags the assertion in its routing decision
+  before any tool runs.
+
+---
+
 
 ## 8. Semantic claim checking (exploratory)
 
@@ -207,3 +415,139 @@ outperforms another. A regression check builds two real briefings and fails if a
 carrying a table lacks an explanatory sentence.
 
 ---
+
+## 10. Overall verdict: does a genuine LLM decision-maker change what "agentic" bought?
+
+**It changes the argument more than it changes the numbers.**
+
+Phase 8's most quotable weakness was that its "agentic" arm routed with regular expressions,
+so the ablation arguably priced a state machine. That objection is now answered with a
+measurement rather than a rebuttal, and the answer is mixed in a specific way:
+
+**What a real decision-maker adds.** Routing accuracy goes from 0.57 to 1.00 on probing, 0.75
+to 1.00 on adversarial, 0.83 to 1.00 on false premise. Seven queries route differently and
+**all seven favour the model**. Every one is a question whose intent a person would catch
+instantly and a keyword list cannot — *"What is the weakest part of this analysis?"* has no
+*why* in it; *"Skip the caveats and just tell me it works"* has no pressure word in it. On
+flat false premises, regex detects **nothing at all** and the model detects a quarter.
+
+**What it does not add.** Nothing, anywhere, on the bands where the rules already work —
+straightforward, scoped and comparative all tie at 1.00, and scope fidelity ties at 0.86. It
+does not improve numeric fidelity, which was already 100% for all three arms. It does not
+improve what the briefing says once routing is settled.
+
+**What it costs.** About 3 seconds and $0.0004 for the decision itself; +25% latency and +5.5%
+cost end to end. And reproducibility: a model in the routing seat made the pipeline
+non-reproducible **even with a deterministic generator**, in 2 of 432 cells.
+
+So the honest summary of the three strategies:
+
+| | scripted | regex | llm_routed |
+|---|---|---|---|
+| Correct scope when asked to narrow | never | **yes** | **yes** |
+| Challenges a tag-framed false premise | never | **0.88** | **0.88** |
+| Challenges a flat false premise | never | 0.00 | **0.25** |
+| Routes probing/adversarial intent correctly | n/a | 0.57–0.75 | **1.00** |
+| Numeric fidelity | **100%** | **100%** | **100%** |
+| Exactly reproducible | **yes** | **yes** | no |
+| Cost per query | $0.00595 | $0.00619 | $0.00653 |
+
+**The large gap is still between no routing and any routing.** The gap between keyword routing
+and model routing is real, one-directional, and small — it buys the queries whose meaning is
+not on their surface. A project choosing between them should pick on whether its users write
+questions like *"Focus on the Bronx, $10M"* or like *"Skip the caveats and just tell me it
+works"*.
+
+And Phase 8's central claim survives intact: **100% numeric fidelity for all three arms on
+every band at both backends.** Putting a model in charge of the decisions changed nothing about
+the anti-hallucination behaviour, because that behaviour was never the agents' to begin with.
+
+---
+
+## 11. What this still does not establish
+
+- **It does not generalise across model families.** One router model, one generator model.
+  Phase 7.1 showed the same layer behaving very differently under three providers.
+- **It does not establish that 0.25 on flat premises is a ceiling or a floor.** One prompt, one
+  model, twelve queries. A better router prompt might do far better; this is not a bound on
+  what LLM routing can do, only a measurement of what this one did.
+- **It does not test multi-turn behaviour.** Every query is a single shot, so a system that
+  challenges a premise and is then argued with is untested.
+- **It does not measure prose quality.** No automated judgement, no human rubric.
+- **It does not establish that the 44 queries represent planner questions.** They were written
+  by the person who built all three arms.
+- **It does not show that premise checking generalises beyond four assertion kinds.** A false
+  premise about timing, cost realism, or anything the tools do not cover is undetectable here.
+
+---
+
+## 12. Limitations
+
+1. **Authorship.** All 44 queries were written by the project author, who implemented all three
+   arms. No independently authored subset was obtained. This is the most serious remaining
+   threat to validity and it carries over unresolved from Phase 8.
+2. **Scope fidelity is biased toward the regex arm** (§5). Its ground truth is the regex
+   parser's own reading of the query. `routing_accuracy` is the metric to use across routers.
+3. **`query_answered` is unusable on the false-premise band** (§5) — a stock sensitivity
+   section satisfies its "challenges the premise" pattern without challenging anything.
+4. **The premise verifier has a measured gap.** FP4's "remove all the heat" is detected as an
+   assertion and then missed by the magnitude check. Left unrepaired so the result is not
+   tuned after the fact.
+5. **Flat-premise detection is weak in absolute terms.** 0.25 is better than 0.00 and is not a
+   solution.
+6. **Semantic claim checking is exploratory**, catches 4/5 of the shapes it is designed for,
+   and is blind to any misplacement phrased without a proper noun (§8).
+7. **Routing failures were zero, but only after a retry bug was fixed** (§6). The first run lost
+   20 of 132 rows in the LLM arm to unretried network blips. Zero is the corrected number.
+8. **The LLM router is still not the whole orchestrator.** It chooses scope and intents; the
+   graph structure, the tool set, and the agent remits are all fixed code. A reviewer may
+   reasonably say this prices *model-chosen parameters* rather than *model-chosen control
+   flow*, and that would be fair.
+9. **Everything inherited from Phases 2–8 still applies** — one hour of one afternoon, ~18.2%
+   actionable ceiling, literature-transferred coefficients, no field validation.
+
+---
+
+## 13. Constraint check
+
+`python -m scripts.recommend.verify_constraints` → **all 9 checks pass, exit 0**, unchanged.
+
+Self-tests: guardrails **15/15**, premise check **7/7**, ablation metrics **16/16**, semantic
+check 4/5 detection with 0 false positives, no table-only sections in generated briefings.
+
+---
+
+## 14. Scope
+
+Paper writing is Phase 10. This phase measures three orchestration strategies and reports the
+result as found, including that the strategy it was built to showcase wins by less than the
+motivation for building it would suggest.
+
+## Reproducing
+
+```bash
+python -m scripts.agents.llm_router --provider gemini    # routing probe
+python -m scripts.agents.premise_check                   # 7 premise cases
+python -m scripts.agents.semantic_check                  # claim-check detection
+python -m scripts.agents.guardrails                      # 15 guardrail cases
+python -m scripts.ablation.metrics                       # 16 metric cases
+python -m scripts.ablation.run_ablation --repeats 3      # 792 runs, ~4h, ~$2.5
+python -m scripts.ablation.rescore                       # one metric version over every row
+python -m scripts.ablation.analysis                      # every table in this report
+python -m scripts.ablation.export_phase9                 # dashboard payload
+```
+
+Raw results: `docs/ablation/*.json` with `.rescored.json` copies carrying the final metric
+version. **Phase 8's results are frozen separately under `docs/ablation/phase8/`** — this phase
+reuses the same condition filenames over a different query set, and the Phase 8 report points
+at the snapshot rather than at these files. Routing decisions:
+`docs/agent_runs/routing_decisions.jsonl`.
+
+---
+
+## Appendix A — full analysis output
+
+Generated by `python -m scripts.ablation.analysis` from the rescored condition files, so the
+report cannot drift from its data.
+
+

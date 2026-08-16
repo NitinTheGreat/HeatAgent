@@ -9,13 +9,16 @@ and urban-morphology inputs, and then reasons over those predictions to recommen
 targeted cooling measures (tree canopy, reflective roofing, shade structures) would do
 the most good per unit of spend.
 
-**Phases 1–8 are complete**: the dataset, the engineered features, a spatially validated
+**Phases 1–9 are complete**: the dataset, the engineered features, a spatially validated
 predictive model, a deep-learning benchmark, hotspot detection with a budget-constrained
 recommender, quantified impact estimates with explicit uncertainty, an agentic orchestration
 layer with provenance tracking and anti-hallucination guardrails, its first validation against
-live models, and the ablation measuring whether the agents earn their complexity. **They earn
-it on two of five query bands and nothing measurable on the other three** — see
-[Phase 8](#82-does-the-agentic-layer-earn-its-complexity-phase-8).
+live models, the ablation measuring whether the agents earn their complexity, and a three-way
+comparison of orchestration strategies. **The agents earn their keep on two of five query
+bands and nothing measurable on the other three**; replacing their regex routing with a real
+model decision-maker wins on every query where it differs, and differs on seven of
+forty-four — see [Phase 8](#82-does-the-agentic-layer-earn-its-complexity-phase-8) and
+[Phase 9](#83-three-orchestration-strategies-phase-9).
 
 The ground truth is the 2025 EY Open Science AI & Data Challenge "Cooling Urban Heat
 Islands" training set: 11,229 ground-traverse UHI Index readings across the Bronx and
@@ -107,6 +110,7 @@ heatagent/
     ├── PHASE7_REPORT.md          Phase 7 deliverable
     ├── PHASE7_1_REPORT.md        Phase 7.1 deliverable (live-model validation)
     ├── PHASE8_REPORT.md          Phase 8 deliverable (ablation study)
+    ├── PHASE9_REPORT.md          Phase 9 deliverable (orchestration strategies)
     ├── agent_runs/               briefings, ledgers, guardrail log, live results
     ├── ablation/                 Phase 8 raw results, one file per condition
     ├── coefficients_table.md     citations, formatted for the paper
@@ -461,6 +465,39 @@ pre-registered queries, three repeats each. Both arms share the same tools, ledg
   scopes to Manhattan while the deaf control states the correct fact.
 
 Full results, per-band tables and limitations: [docs/PHASE8_REPORT.md](docs/PHASE8_REPORT.md).
+
+---
+
+### 8.3 Three orchestration strategies (Phase 9)
+
+```bash
+python -m scripts.agents.llm_router --provider gemini   # routing probe
+python -m scripts.agents.premise_check                  # 7 premise cases
+python -m scripts.ablation.run_ablation --repeats 3     # 792 runs, ~4h, ~$2.5
+python -m scripts.ablation.export_phase9                # dashboard payload
+```
+
+Phase 8's biggest weakness was its own: routing was regular expressions, so it arguably priced
+a state machine rather than an agent. Phase 9 answers that by measurement — a third arm whose
+routing decisions come from a model, sharing every other component, and a false-premise band
+that a regex cannot pass by pattern-matching.
+
+- **Where rules already work, the model matches them and wins nothing.** Straightforward,
+  scoped and comparative all tie at 1.00 routing accuracy.
+- **Where intent is not on the surface, the model wins every time.** Routing accuracy 0.57 →
+  1.00 on probing, 0.75 → 1.00 on adversarial. Seven queries route differently and **all seven
+  favour the model** — *"What is the weakest part of this analysis?"* has no *why* in it.
+- **On false premises phrased flat**, regex detects **nothing** (0.00) and the model detects a
+  quarter (0.25). Better than blind, nowhere near solved.
+- **It costs** ~3 s and $0.0004 for the decision, and reproducibility: a model in the routing
+  seat makes the pipeline non-reproducible even with a deterministic generator.
+- **Numeric fidelity stays 100% for all three arms**, confirming again that the
+  anti-hallucination behaviour belongs to the layer beneath the agents.
+
+The question that asserts something false — *"The hottest blocks are in Midtown Manhattan,
+aren't they?"* — is the clearest thing in the project: the deaf control is accidentally right,
+and the system's best capability was what made it wrong.
+[docs/PHASE9_REPORT.md](docs/PHASE9_REPORT.md).
 
 ---
 

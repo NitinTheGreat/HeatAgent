@@ -20,7 +20,7 @@
         "borough": null,
         "limit": 3
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 26,
       "error": null,
@@ -55,7 +55,7 @@
         "borough": "bronx",
         "limit": 2
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 21,
       "error": null,
@@ -84,7 +84,7 @@
       "params": {
         "cell_id": "H0000"
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 19,
       "error": null,
@@ -107,7 +107,7 @@
       "params": {
         "cell_id": null
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 35,
       "error": null,
@@ -144,7 +144,7 @@
       "params": {
         "cell_id": "H0000"
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 12,
       "error": null,
@@ -169,7 +169,7 @@
         "strategy": "optimized",
         "borough": null
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 22,
       "error": null,
@@ -195,7 +195,7 @@
         "budget_usd": 7000000,
         "strategy": "optimized"
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 6,
       "error": null,
@@ -215,7 +215,7 @@
         "strategy": "optimized",
         "borough": null
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 16,
       "error": null,
@@ -240,7 +240,7 @@
       "params": {
         "budget_usd": 10000000
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 31,
       "error": null,
@@ -268,7 +268,7 @@
       "params": {
         "intervention_id": "cool_roof"
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 20,
       "error": null,
@@ -287,7 +287,7 @@
       "params": {
         "borough": "all"
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 20,
       "error": null,
@@ -318,7 +318,7 @@
         "strategy": "optimized",
         "borough": null
       },
-      "started": "2026-08-16T13:04:20",
+      "started": "2026-08-16T22:03:31",
       "duration_ms": 0.0,
       "n_values": 16,
       "error": null,
