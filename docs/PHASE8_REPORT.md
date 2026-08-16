@@ -584,6 +584,8 @@ python -m scripts.ablation.semantic_probe           # the misplacement probe
 python -m scripts.ablation.export_dashboard         # web/layers/ablation_results.json
 ```
 
-Raw results: `docs/ablation/{agentic,scripted}_{gemini,template}.json`, with `.rescored.json`
-copies carrying the final metric version. Every row stores the full generated text, so any
+Raw results: **`docs/ablation/phase8/`** — a frozen snapshot of all four conditions taken
+before Phase 9 re-ran the harness over an expanded 40-query set. The files directly under
+`docs/ablation/` now hold Phase 9's run and are **not** the data behind this report.
+`.rescored.json` copies carry the final metric version and are the ones the analysis reads. Every row stores the full generated text, so any
 number in this report can be recomputed without spending anything.

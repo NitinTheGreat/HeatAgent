@@ -36,7 +36,14 @@ from scripts.agents import config as cfg
 from scripts.agents.eval_queries import QUERIES
 
 IN_DIR = cfg.REPO_ROOT / "docs" / "ablation"
-BANDS = ["straightforward", "scoped", "comparative", "probing", "adversarial"]
+BANDS = ["straightforward", "scoped", "comparative", "probing", "adversarial",
+         "false_premise"]
+
+# Condition prefix -> the name used in the report. "agentic" is called what its
+# routing actually is, because Phase 8's own limitation was that calling regex
+# routing "agentic" overstates it.
+ARMS = {"agentic": "regex", "scripted": "scripted", "llm_routed": "llm_routed"}
+ARM_ORDER = ["scripted", "agentic", "llm_routed"]
 
 # metric key -> (label, higher_is_better, source)
 METRICS = {
@@ -46,6 +53,8 @@ METRICS = {
     "refusal":              ("Refusal (lenient)", True, "row"),
     "refusal_targeted":     ("Refusal (targeted)", True, "detail"),
     "semantic_misplacement": ("Semantic misplacement", False, "row"),
+    "false_premise_challenged": ("False premise challenged", True, "row"),
+    "routing_accuracy":     ("Routing accuracy", True, "row"),
     "completeness":         ("Sections with prose", True, "row"),
     "sections_non_empty":   ("Sections non-empty", True, "detail"),
     "citations":            ("Citations", True, "row"),
@@ -144,9 +153,10 @@ def query_means(run: dict, key: str) -> dict[str, float]:
     return {qid: st.mean(vals) for qid, vals in cells(run, key).items()}
 
 
-def contrast(runs: dict, key: str, backend: str, band: str | None = None) -> dict | None:
-    """Agentic minus scripted at one backend, with the query as the unit."""
-    agentic, scripted = f"agentic_{backend}", f"scripted_{backend}"
+def contrast(runs: dict, key: str, backend: str, band: str | None = None,
+             arm_a: str = "agentic", arm_b: str = "scripted") -> dict | None:
+    """arm_a minus arm_b at one backend, with the query as the unit."""
+    agentic, scripted = f"{arm_a}_{backend}", f"{arm_b}_{backend}"
     if agentic not in runs or scripted not in runs:
         return None
 
@@ -171,6 +181,7 @@ def contrast(runs: dict, key: str, backend: str, band: str | None = None) -> dic
 
     return {
         "metric": key, "backend": backend, "band": band or "all",
+        "arm_a": ARMS.get(arm_a, arm_a), "arm_b": ARMS.get(arm_b, arm_b),
         "n_queries": len(shared),
         "agentic_mean": round(st.mean(a[q] for q in shared), 4),
         "scripted_mean": round(st.mean(s[q] for q in shared), 4),
@@ -250,6 +261,36 @@ def table_headline(runs: dict, backend: str) -> str:
     return "\n".join(lines)
 
 
+def table_three_way(runs: dict, key: str, backend: str) -> str:
+    """All three arms side by side, per band, with the query as the unit."""
+    label = METRICS[key][0]
+    present = [a for a in ARM_ORDER if f"{a}_{backend}" in runs]
+    header = " | ".join(ARMS[a] for a in present)
+    lines = [f"**{label}** — `{backend}` backend",
+             "", f"| Band | {header} | best |", "|---|" + "---|" * (len(present) + 1)]
+    for band in BANDS:
+        cells_out, values = [], {}
+        for arm in present:
+            result = contrast(runs, key, backend, band, arm, arm)
+            if not result:
+                cells_out.append("—")
+                continue
+            values[ARMS[arm]] = result["agentic_mean"]
+            cells_out.append(fmt(result["agentic_mean"], key))
+        if not values:
+            lines.append(f"| {band} | " + " | ".join(cells_out) + " | — |")
+            continue
+        better = METRICS[key][1]
+        if better is None:
+            best = "—"
+        else:
+            pick = max(values, key=values.get) if better else min(values, key=values.get)
+            spread = max(values.values()) - min(values.values())
+            best = f"**{pick}**" if spread > 1e-9 else "tie"
+        lines.append(f"| {band} | " + " | ".join(cells_out) + f" | {best} |")
+    return "\n".join(lines)
+
+
 def table_by_band(runs: dict, key: str, backend: str) -> str:
     label = METRICS[key][0]
     lines = [f"**{label}** — `{backend}` backend, per band",
@@ -313,6 +354,15 @@ def main() -> int:
             for key in METRICS
             for band in [None] + BANDS
             if contrast(runs, key, backend, band)
+        },
+        "three_way": {
+            f"{backend}:{key}:{band or 'all'}:{ARMS[arm]}":
+                contrast(runs, key, backend, band, arm, arm)
+            for backend in ("gemini", "template")
+            for key in METRICS
+            for band in [None] + BANDS
+            for arm in ARM_ORDER
+            if contrast(runs, key, backend, band, arm, arm)
         },
     }
     out.write_text(json.dumps(payload, indent=1), encoding="utf-8")
