@@ -44,6 +44,19 @@ routing is. Phase 8's own Limitation 3 was that calling it agentic overstates it
 parser itself — so it is biased toward the regex arm where the two routers disagree about what
 a question means. `routing_accuracy` is the unbiased metric. Phase 9 §5.
 
+### §V — the pass-rate saturation argument
+
+These come from an **earlier condition in this project (Phase 8, Claude Haiku arm), not from
+the three arms in Table I.** The paper says "a backend" rather than naming it; if the rewrite
+names it, it must say it is a different backend from the ablation.
+
+| Number | Value | Source |
+|---|---|---|
+| Numbers stated per briefing | 77.5 | Phase 8, `agentic_gemini`-era claude arm |
+| Per-number fidelity | 97.16% | `docs/PHASE8_REPORT.md` §10 |
+| Untraced numbers / total judged | 44 / 1,551 | as above |
+| Per-number reliability for a 50% chance of 20 consecutive passes | 99.955% | 0.5^(1/1551), Phase 8 §10 |
+
 ---
 
 ## §VII — The Midtown case (Fig 5)
