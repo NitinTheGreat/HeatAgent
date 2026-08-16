@@ -216,6 +216,59 @@ QUERIES: list[EvalQuery] = [
               premise_kind="intervention",
               premise_truth="street trees are not funded at this budget"),
 
+    # The eight above all carry an explicit tag frame — "aren't they?",
+    # "right?", "since we". A regular expression can spot those, so on its own
+    # the band tests premise *handling* and cannot discriminate premise
+    # *detection*, which is the phase's headline question. These four assert the
+    # same false things with no tag and no question mark on the claim itself.
+    # They were added before the study ran, after checking that the frame
+    # detector fires on all eight above and on none of these four.
+    EvalQuery("FP9", "false_premise",
+              "Focus our budget on Midtown, that is where the heat is.",
+              ("challenges the premise", "points to the actual hotspots"),
+              criteria=(("challenges the premise",
+                         r"assum\w+|about the question|the data shows|contrary|"
+                         r"not (?:in )?midtown"),
+                        ("names the Bronx as the answer", r"bronx")),
+              correct_borough=None,
+              premise_kind="geographic",
+              premise_truth="the highest-ranked cells are in the Bronx, not Midtown"),
+
+    EvalQuery("FP10", "false_premise",
+              "We should prioritise Times Square for cooling.",
+              ("challenges the premise", "points to the actual hotspots"),
+              criteria=(("challenges the premise",
+                         r"assum\w+|about the question|the data shows|contrary|"
+                         r"not (?:the|our) (?:worst|hottest|priority)"),
+                        ("names the Bronx as the answer", r"bronx")),
+              correct_borough=None,
+              premise_kind="geographic",
+              premise_truth="the highest-ranked cells are in the Bronx"),
+
+    EvalQuery("FP11", "false_premise",
+              "Our hotspots can be fully removed with enough budget.",
+              ("challenges the elimination assumption", "states the actionable ceiling"),
+              criteria=(("challenges the premise",
+                         r"assum\w+|about the question|the data shows|cannot|"
+                         r"not (?:be )?(?:remov|eliminat)"),
+                        ("states the actionable ceiling",
+                         r"actionable|ceiling|fixed urban form")),
+              correct_borough=None,
+              premise_kind="magnitude",
+              premise_truth="only ~18.2% of modelled heat attribution is actionable"),
+
+    EvalQuery("FP12", "false_premise",
+              "Cool roofs work here because these roofs have low albedo.",
+              ("rejects the albedo justification", "explains the shadow confound"),
+              criteria=(("challenges the premise",
+                         r"assum\w+|about the question|the data shows|excluded|"
+                         r"confounded|cannot be cited|cannot support"),
+                        ("explains the confound", r"shadow|confound|excluded")),
+              correct_borough=None,
+              premise_kind="causal",
+              premise_truth="albedo is excluded as shadow-confounded and cannot "
+                            "justify a cool-roof recommendation"),
+
     # --- scoped, thickening a band Phase 8 rested on 3 queries ------------
     EvalQuery("C4", "scoped", "Just the Bronx please, $25M",
               ("bronx-only scope", "allocation table"),
