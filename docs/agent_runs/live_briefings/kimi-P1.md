@@ -6,11 +6,13 @@
 
 ## Summary
 
-
+The system scored 5,537 cells and identified 554 priority locations at the 90.0 percentile threshold. Deploying the $10,000,000.0 budget under the optimized strategy treats 459 cells, with 96.3 percent of funds allocated at the actionable ceiling. Model estimates indicate a potential surface cooling benefit ranging from 42.96 to 129.13 degrees Celsius across treated areas; however, these are unvalidated estimates of surface temperature change, not measured air temperature outcomes, and likely overstate actual air cooling.
 
 ## Where the heat is
 
+The system identifies 554 hotspots citywide, all of which are in scope. By borough, 517 are in the Bronx and 37 are in Manhattan.
 
+Hotspots were selected from 5537 scored cells using the 90.0 percentile cut of the predicted Urban Heat Island (UHI) Index. Rankings reflect percentile standing within the distribution (not an absolute threshold). The highest-ranked cells reach the 100.0 and 99.9 percentiles. Predicted UHI Index values across hotspots range from 1.01093 to 1.03135.
 
 ## What can and cannot be changed
 
@@ -40,9 +42,7 @@
 
 ## Limitations
 
-**Limitations**
-
-No input data has been provided, so specific system limitations cannot be quantified. Without structured parameters, this briefing cannot state spatial resolution constraints, temporal coverage gaps, thermal accuracy ranges, or cooling potential estimates. Provide the structured dataset to enumerate concrete operational boundaries.
+The supplied data file contains no figures. Quantitative limitations—such as sensor accuracy, spatial resolution, or confidence intervals—cannot be stated.
 
 ## Grounding
 
@@ -57,18 +57,30 @@ Explanations above are grounded in this project's own documentation:
 
 ## Provenance appendix
 
-Every figure in this briefing traces to one of 7 tool calls. Numeric fidelity: **100.0%** (18 of 18 numbers traced).
+Every figure in this briefing traces to one of 7 tool calls. Numeric fidelity: **100.0%** (35 of 35 numbers traced).
 
 | Value | Produced by |
 |---|---|
 | 10,000,000 | estimate_impact, run_sensitivity |
+| 5,537 | get_hotspots |
+| 554 | get_hotspots |
+| 90.0 | get_hotspots |
+| 10,000,000.0 | estimate_impact, run_sensitivity |
+| 459 | estimate_impact |
+| 96.3 | estimate_impact |
 | 42.96 | estimate_impact |
-| 87.34 | estimate_impact |
 | 129.13 | estimate_impact |
+| 517 | get_area_summary, get_hotspots |
+| 37 | get_area_summary, get_hotspots |
+| 5537 | get_hotspots |
+| 100.0 | explain_hotspot, get_hotspots |
+| 99.9 | explain_hotspot, get_hotspots |
+| 1.01093 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 1.03135 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 87.34 | estimate_impact |
 | 0.6189 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
 | 1.3105 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
 | 1.3437 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
-| 96.3 | estimate_impact |
 | 66.65 | estimate_impact |
 | 0.175 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
 | 158.55 | run_sensitivity |

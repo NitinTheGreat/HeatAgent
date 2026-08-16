@@ -10,7 +10,13 @@
 
 ## Where the heat is
 
+The system flagged 554 hotspots—517 in the Bronx and 37 in Manhattan—drawn from 5,537 cells scored citywide.
 
+**Ranking method**  
+Hotspots were selected using a 90.0 percentile cut based on the predicted UHI Index (not an absolute threshold). Cells were ordered by their percentile rank, with the highest hitting the 100.0 percentile.
+
+**Heat-stress magnitude**  
+Predicted UHI Index values across the flagged cells range from 1.01093 to 1.03135. The top-ranked cells reach 1.0313 and 1.0312 at the 100.0 percentile, while those at the 99.9 percentile register 1.0297 and 1.0293.
 
 ## What can and cannot be changed
 
@@ -18,7 +24,17 @@
 
 ## Recommended allocation
 
+The system generated an optimized strategy covering all areas with a budget of $25,000,000.0. The recommendation selects 1,522 interventions across 552 cells, costing $24,997,887.73.
 
+**Selected interventions**
+
+- **Reflective pavement coating**: 531 selections in 531 cells, treating 659.02 thousand square metres of pavement at $4,942,786.99.
+- **Cool roof coating**: 513 selections in 513 cells, treating 427.11 thousand square metres of roof at $11,489,675.98.
+- **Street tree planting**: 478 selections in 478 cells, installing 2,595.57 trees at $8,565,424.76.
+
+**Not selected**
+
+Green roof and pocket park interventions were not included in the optimized plan.
 
 | Intervention | Blocks | Selections | Spend |
 |---|---|---|---|
@@ -50,9 +66,7 @@
 
 ## Limitations
 
-**Data Limitation Notice**
-
-The supplied dataset contains no heat metrics. No surface temperatures, geographic references, or prioritization indices are present. Without these inputs, the system cannot identify heat intensity levels, rank locations, or state cooling ranges. Analysis requires the missing thermal and spatial data.
+The dataset provided contains no thermal metrics, geographic coordinates, or land-cover classifications. Without these inputs, the system cannot identify heat hotspots, estimate cooling potentials, or rank intervention sites. No prioritization map or temperature-reduction range can be generated.
 
 ## Grounding
 
@@ -71,16 +85,39 @@ Explanations above are grounded in this project's own documentation:
 
 ## Provenance appendix
 
-Every figure in this briefing traces to one of 11 tool calls. Numeric fidelity: **100.0%** (27 of 27 numbers traced).
+Every figure in this briefing traces to one of 11 tool calls. Numeric fidelity: **100.0%** (57 of 57 numbers traced).
 
 | Value | Produced by |
 |---|---|
 | 25,000,000 | allocate_budget, estimate_impact |
+| 554 | check_applicability, get_hotspots |
+| 517 | get_area_summary, get_hotspots |
+| 37 | get_area_summary, get_hotspots |
+| 5,537 | get_hotspots |
+| 90.0 | check_applicability, get_hotspots |
+| 100.0 | check_applicability, estimate_impact, explain_hotspot, get_hotspots |
+| 1.01093 | check_applicability, estimate_impact, explain_hotspot, get_area_summary, get_coefficient_provenance, get_hotspots |
+| 1.03135 | check_applicability, estimate_impact, explain_hotspot, get_area_summary, get_coefficient_provenance, get_hotspots |
+| 1.0313 | check_applicability, estimate_impact, explain_hotspot, get_area_summary, get_coefficient_provenance, get_hotspots |
+| 1.0312 | check_applicability, estimate_impact, explain_hotspot, get_area_summary, get_coefficient_provenance, get_hotspots |
+| 99.9 | check_applicability, estimate_impact, explain_hotspot, get_hotspots |
+| 1.0297 | check_applicability, estimate_impact, explain_hotspot, get_area_summary, get_coefficient_provenance, get_hotspots |
+| 1.0293 | check_applicability, estimate_impact, explain_hotspot, get_area_summary, get_coefficient_provenance, get_hotspots |
+| 25,000,000.0 | allocate_budget, estimate_impact |
+| 1,522 | allocate_budget |
+| 552 | allocate_budget, estimate_impact |
+| 24,997,887.73 | allocate_budget |
 | 531 | allocate_budget, check_applicability |
-| 4,942,787 | allocate_budget |
+| 659.02 | allocate_budget |
+| 4,942,786.99 | allocate_budget |
 | 513 | allocate_budget |
-| 11,489,676 | allocate_budget |
+| 427.11 | allocate_budget |
+| 11,489,675.98 | allocate_budget |
 | 478 | allocate_budget |
+| 2,595.57 | allocate_budget |
+| 8,565,424.76 | allocate_budget |
+| 4,942,787 | allocate_budget |
+| 11,489,676 | allocate_budget |
 | 8,565,425 | allocate_budget |
 | 43.41 | check_applicability, estimate_impact, get_coefficient_provenance |
 | 100.11 | check_applicability, estimate_impact, explain_hotspot, get_hotspots |

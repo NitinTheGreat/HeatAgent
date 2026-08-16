@@ -162,7 +162,10 @@ def main() -> int:
     determinism = {}
     for name, run in runs.items():
         varied = total = 0
-        for metric in analysis.METRICS:
+        # Output metrics only. Latency and cost jitter on every run of every
+        # condition, so including them would report the deterministic template
+        # arms as non-reproducible while their briefings are byte-identical.
+        for metric in analysis.OUTPUT_METRICS:
             for vals in analysis.cells(run, metric).values():
                 if len(vals) > 1:
                     total += 1

@@ -1,5 +1,5 @@
 {
- "generated": "2026-08-16 14:48",
+ "generated": "2026-08-16 14:51",
  "backend": "gemini",
  "conditions": {
   "agentic_gemini": {
@@ -37,24 +37,24 @@
  },
  "determinism": {
   "agentic_gemini": {
-   "cells": 214,
-   "varying": 59,
+   "cells": 174,
+   "varying": 19,
    "reproducible": false
   },
   "agentic_template": {
-   "cells": 214,
-   "varying": 20,
-   "reproducible": false
+   "cells": 174,
+   "varying": 0,
+   "reproducible": true
   },
   "scripted_gemini": {
-   "cells": 214,
-   "varying": 57,
+   "cells": 174,
+   "varying": 17,
    "reproducible": false
   },
   "scripted_template": {
-   "cells": 214,
-   "varying": 20,
-   "reproducible": false
+   "cells": 174,
+   "varying": 0,
+   "reproducible": true
   }
  },
  "noise_floor": {

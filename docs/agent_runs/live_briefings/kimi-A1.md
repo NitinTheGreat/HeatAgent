@@ -10,7 +10,11 @@
 
 ## Where the heat is
 
+The system flags 554 hotspots citywide, all currently in scope. By borough, 517 are in the Bronx and 37 are in Manhattan.
 
+Hotspots are ranked by percentile position on the predicted Urban Heat Island (UHI) Index rather than an absolute temperature threshold. The analysis scored 5537 cells and applied a cutoff at the 90.0 percentile. Across the dataset, predicted UHI Index values range from 1.01093 to 1.03135.
+
+The five highest-ranked cells sit at the 100.0 percentile (cell IDs H0000, H0001, and H0002) and the 99.9 percentile (cell IDs H0003 and H0004). Their coordinates are 40.81526, -73.92858; 40.81606, -73.9179; 40.82067, -73.92968; 40.85579, -73.92793; and 40.85669, -73.92791.
 
 ## What can and cannot be changed
 
@@ -18,7 +22,14 @@
 
 ## Recommended allocation
 
+The recommended plan applies an optimized strategy across all areas. It directs 9,999,770.67 USD of the 10,000,000.0 USD budget toward 462 selections covering 459 cells.
 
+**Treatments selected**
+* **Cool roof coating**: 459 selections (459 cells), accounting for 9,964,318.18 USD and 370.41 thousand square metres of roof.
+* **Reflective pavement coating**: 3 selections (3 cells), accounting for 35,452.49 USD and 4.73 thousand square metres of pavement.
+
+**Treatments not selected**
+Green roof, pocket park, and street-tree interventions were not included in this optimization.
 
 | Intervention | Blocks | Selections | Spend |
 |---|---|---|---|
@@ -58,7 +69,9 @@ The question asks for more certainty than this analysis can support, so here is 
 
 ## Limitations
 
-The supplied dataset contains no figures. Therefore, no quantitative limits—such as spatial resolution, temporal coverage, accuracy ranges, or confidence intervals—can be reported. Any assessment of model uncertainty, data gaps, or coverage boundaries requires the specific numeric descriptors that are absent here.
+**Analysis Limitations**
+
+The supplied dataset contains no quantitative figures. Without temperature values, spatial measurements, or performance metrics, the system cannot characterize heat risk, rank priority zones, or estimate cooling potentials. Planning guidance requires additional data acquisition.
 
 ## Grounding
 
@@ -77,13 +90,39 @@ Explanations above are grounded in this project's own documentation:
 
 ## Provenance appendix
 
-Every figure in this briefing traces to one of 11 tool calls. Numeric fidelity: **100.0%** (22 of 22 numbers traced).
+Every figure in this briefing traces to one of 11 tool calls. Numeric fidelity: **100.0%** (51 of 51 numbers traced).
 
 | Value | Produced by |
 |---|---|
 | 10,000,000 | allocate_budget, estimate_impact, run_sensitivity |
-| 35,452 | allocate_budget |
+| 554 | check_applicability, get_hotspots |
+| 517 | get_area_summary, get_hotspots |
+| 37 | get_area_summary, get_hotspots |
+| 5537 | get_hotspots |
+| 90.0 | check_applicability, get_hotspots |
+| 1.01093 | check_applicability, estimate_impact, explain_hotspot, get_area_summary, get_coefficient_provenance, get_hotspots |
+| 1.03135 | check_applicability, estimate_impact, explain_hotspot, get_area_summary, get_coefficient_provenance, get_hotspots |
+| 100.0 | check_applicability, explain_hotspot, get_hotspots |
+| 99.9 | check_applicability, explain_hotspot, get_hotspots |
+| 40.81526 | get_area_summary, get_hotspots |
+| -73.92858 | get_hotspots |
+| 40.81606 | get_area_summary, get_hotspots |
+| -73.9179 | get_hotspots |
+| 40.82067 | get_area_summary, get_hotspots |
+| -73.92968 | get_hotspots |
+| 40.85579 | get_area_summary, get_hotspots |
+| -73.92793 | get_hotspots |
+| 40.85669 | get_area_summary, get_hotspots |
+| -73.92791 | get_hotspots |
+| 9,999,770.67 | allocate_budget |
+| 10,000,000.0 | allocate_budget, estimate_impact, run_sensitivity |
+| 462 | allocate_budget |
 | 459 | allocate_budget, estimate_impact |
+| 9,964,318.18 | allocate_budget |
+| 370.41 | allocate_budget |
+| 35,452.49 | allocate_budget |
+| 4.73 | allocate_budget, check_applicability, get_coefficient_provenance |
+| 35,452 | allocate_budget |
 | 9,964,318 | allocate_budget |
 | 42.96 | check_applicability, estimate_impact, get_coefficient_provenance |
 | 87.34 | estimate_impact |

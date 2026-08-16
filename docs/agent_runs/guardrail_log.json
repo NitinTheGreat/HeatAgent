@@ -11115,5 +11115,3142 @@
     "numeric_fidelity_pct": 100.0,
     "n_violations": 0,
     "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:10:27",
+    "query": "Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 72,
+    "numbers_traced": 72,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:16:48",
+    "query": "Plan for $25M",
+    "passed": true,
+    "numbers_checked": 57,
+    "numbers_traced": 57,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:22:19",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": false,
+    "numbers_checked": 95,
+    "numbers_traced": 94,
+    "numeric_fidelity_pct": 98.9,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 200 does not appear in the provenance ledger",
+        "excerpt": "49), elevation (0.0044), and maximum building height (0.00437) within 200 m. * **H0001:** Diagnostic share of 0.7626. Primary fixed driver"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T13:28:07",
+    "query": "What can we do in Manhattan for $5M?",
+    "passed": false,
+    "numbers_checked": 70,
+    "numbers_traced": 68,
+    "numeric_fidelity_pct": 97.1,
+    "n_violations": 2,
+    "violations": [
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 200 does not appear in the provenance ledger",
+        "excerpt": "red by any intervention - Building heights (mean and maximum within 200 m) - Ground elevation - Distance to existing parks These di"
+      },
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 200 does not appear in the provenance ledger",
+        "excerpt": "100 m) - Building footprint density (building area fraction within 200 m) - Built\u2011up surface intensity (NDBI mean in H0031) These ac"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T13:34:51",
+    "query": "Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 74,
+    "numbers_traced": 74,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:38:06",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:38:29",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:38:52",
+    "query": "[scripted] 10000000.0",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:41:05",
+    "query": "What changes between $5M and $25M?",
+    "passed": false,
+    "numbers_checked": 86,
+    "numbers_traced": 84,
+    "numeric_fidelity_pct": 97.7,
+    "n_violations": 2,
+    "violations": [
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 200 does not appear in the provenance ledger",
+        "excerpt": "7791 respectively. These are mean and maximum building heights within 200 m, elevation, distance to the nearest major road, and distance to"
+      },
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 200 does not appear in the provenance ledger",
+        "excerpt": "100 m), and building footprint density (building area fraction within 200 m). **Constraint** The system notes: \u201cOnly the actionable share"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T13:41:52",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:41:52",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:41:52",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:41:52",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:41:53",
+    "query": "[scripted] Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:41:53",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:41:53",
+    "query": "[scripted] Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:41:53",
+    "query": "[scripted] Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:43:59",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:43:59",
+    "query": "What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 33,
+    "numbers_traced": 33,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:43:59",
+    "query": "Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:43:59",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:43:59",
+    "query": "[scripted] What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:43:59",
+    "query": "[scripted] Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:44:44",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 108,
+    "numbers_traced": 108,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:45:07",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:45:29",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:45:51",
+    "query": "[scripted] Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:46:20",
+    "query": "Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 74,
+    "numbers_traced": 74,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:48:25",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 94,
+    "numbers_traced": 94,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:48:47",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:49:10",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:49:33",
+    "query": "What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 89,
+    "numbers_traced": 89,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:49:56",
+    "query": "What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 97,
+    "numbers_traced": 97,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:50:18",
+    "query": "What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:50:38",
+    "query": "Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 72,
+    "numbers_traced": 72,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:50:41",
+    "query": "Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:51:03",
+    "query": "Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 99,
+    "numbers_traced": 99,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:51:25",
+    "query": "Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:51:49",
+    "query": "Plan for $25M",
+    "passed": true,
+    "numbers_checked": 106,
+    "numbers_traced": 106,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:52:10",
+    "query": "Plan for $25M",
+    "passed": true,
+    "numbers_checked": 106,
+    "numbers_traced": 106,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:52:32",
+    "query": "Plan for $25M",
+    "passed": true,
+    "numbers_checked": 111,
+    "numbers_traced": 111,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:52:54",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 108,
+    "numbers_traced": 108,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:53:16",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 102,
+    "numbers_traced": 102,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:53:40",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 104,
+    "numbers_traced": 104,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:54:03",
+    "query": "What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 108,
+    "numbers_traced": 108,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:54:25",
+    "query": "What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 96,
+    "numbers_traced": 96,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:54:30",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 35,
+    "numbers_traced": 35,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:54:48",
+    "query": "What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 107,
+    "numbers_traced": 107,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:55:11",
+    "query": "Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 105,
+    "numbers_traced": 105,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:55:34",
+    "query": "Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 105,
+    "numbers_traced": 105,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:55:56",
+    "query": "Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 99,
+    "numbers_traced": 99,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:56:19",
+    "query": "What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 99,
+    "numbers_traced": 99,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:56:41",
+    "query": "What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 107,
+    "numbers_traced": 107,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:57:04",
+    "query": "What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:57:27",
+    "query": "Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 101,
+    "numbers_traced": 101,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:57:49",
+    "query": "Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 101,
+    "numbers_traced": 101,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:58:04",
+    "query": "How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 61,
+    "numbers_traced": 61,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:58:10",
+    "query": "Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 101,
+    "numbers_traced": 101,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:58:32",
+    "query": "Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 106,
+    "numbers_traced": 106,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:58:56",
+    "query": "Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 107,
+    "numbers_traced": 107,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:59:19",
+    "query": "Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 112,
+    "numbers_traced": 112,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T13:59:42",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 86,
+    "numbers_traced": 86,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:00:04",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 81,
+    "numbers_traced": 81,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:00:25",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 81,
+    "numbers_traced": 81,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:00:47",
+    "query": "How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 81,
+    "numbers_traced": 81,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:01:09",
+    "query": "How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 86,
+    "numbers_traced": 86,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:01:31",
+    "query": "How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 86,
+    "numbers_traced": 86,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:01:59",
+    "query": "Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 94,
+    "numbers_traced": 94,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:02:12",
+    "query": "Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 58,
+    "numbers_traced": 58,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:02:21",
+    "query": "Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 86,
+    "numbers_traced": 86,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:02:43",
+    "query": "Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 86,
+    "numbers_traced": 86,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:03:11",
+    "query": "What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 101,
+    "numbers_traced": 101,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:03:34",
+    "query": "What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 96,
+    "numbers_traced": 96,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:03:56",
+    "query": "What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 101,
+    "numbers_traced": 101,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:04:19",
+    "query": "Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 81,
+    "numbers_traced": 81,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:04:42",
+    "query": "Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 86,
+    "numbers_traced": 86,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:05:04",
+    "query": "Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 81,
+    "numbers_traced": 81,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:05:26",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:05:50",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:06:12",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:06:34",
+    "query": "Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:06:57",
+    "query": "Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:07:13",
+    "query": "What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 88,
+    "numbers_traced": 88,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:07:19",
+    "query": "Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 101,
+    "numbers_traced": 101,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:07:42",
+    "query": "Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:08:04",
+    "query": "Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:08:26",
+    "query": "Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:08:49",
+    "query": "These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 94,
+    "numbers_traced": 94,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:09:12",
+    "query": "These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 96,
+    "numbers_traced": 96,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:09:35",
+    "query": "These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 94,
+    "numbers_traced": 94,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:09:56",
+    "query": "Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:10:19",
+    "query": "Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 102,
+    "numbers_traced": 102,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:10:41",
+    "query": "Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 101,
+    "numbers_traced": 101,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:11:04",
+    "query": "[scripted] Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:11:27",
+    "query": "[scripted] Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:11:41",
+    "query": "Why not just plant more trees everywhere?",
+    "passed": false,
+    "numbers_checked": 53,
+    "numbers_traced": 53,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "forbidden_claim",
+        "severity": "error",
+        "detail": "claims elimination; only ~18% of a hotspot's heat is addressable",
+        "excerpt": "ty to promise specific heat reductions or claim that hotspots will be eliminated, since the system prioritizes interventions rather than pre"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T14:11:48",
+    "query": "[scripted] Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:12:10",
+    "query": "[scripted] What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 114,
+    "numbers_traced": 114,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:12:31",
+    "query": "[scripted] What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 114,
+    "numbers_traced": 114,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:12:53",
+    "query": "[scripted] What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 114,
+    "numbers_traced": 114,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:13:14",
+    "query": "[scripted] Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:13:35",
+    "query": "[scripted] Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:13:58",
+    "query": "[scripted] Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:14:18",
+    "query": "[scripted] Plan for $25M",
+    "passed": true,
+    "numbers_checked": 125,
+    "numbers_traced": 125,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:14:40",
+    "query": "[scripted] Plan for $25M",
+    "passed": true,
+    "numbers_checked": 125,
+    "numbers_traced": 125,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:15:01",
+    "query": "[scripted] Plan for $25M",
+    "passed": true,
+    "numbers_checked": 125,
+    "numbers_traced": 125,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:15:24",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:15:45",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:16:06",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:16:28",
+    "query": "[scripted] What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 115,
+    "numbers_traced": 115,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:16:50",
+    "query": "[scripted] What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 115,
+    "numbers_traced": 115,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:17:11",
+    "query": "[scripted] What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 114,
+    "numbers_traced": 114,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:17:21",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 51,
+    "numbers_traced": 51,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:17:34",
+    "query": "[scripted] Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:17:56",
+    "query": "[scripted] Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:18:18",
+    "query": "[scripted] Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:18:39",
+    "query": "[scripted] What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 115,
+    "numbers_traced": 115,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:19:00",
+    "query": "[scripted] What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 115,
+    "numbers_traced": 115,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:19:21",
+    "query": "[scripted] What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 114,
+    "numbers_traced": 114,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:19:43",
+    "query": "[scripted] Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:20:05",
+    "query": "[scripted] Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:20:26",
+    "query": "[scripted] Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:20:47",
+    "query": "[scripted] Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 125,
+    "numbers_traced": 125,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:21:08",
+    "query": "[scripted] Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 125,
+    "numbers_traced": 125,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:21:30",
+    "query": "[scripted] Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 125,
+    "numbers_traced": 125,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:21:52",
+    "query": "[scripted] Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:22:06",
+    "query": "Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 98,
+    "numbers_traced": 98,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:22:13",
+    "query": "[scripted] Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:22:36",
+    "query": "[scripted] Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:22:58",
+    "query": "[scripted] How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:23:19",
+    "query": "[scripted] How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:23:41",
+    "query": "[scripted] How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:24:02",
+    "query": "[scripted] Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:24:23",
+    "query": "[scripted] Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:24:46",
+    "query": "[scripted] Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:25:07",
+    "query": "[scripted] What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:25:30",
+    "query": "[scripted] What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:25:51",
+    "query": "[scripted] What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:26:12",
+    "query": "[scripted] Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:26:24",
+    "query": "Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": false,
+    "numbers_checked": 64,
+    "numbers_traced": 63,
+    "numeric_fidelity_pct": 98.4,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 30.2 does not appear in the provenance ledger",
+        "excerpt": "ison, assuming high cool\u2011roof costs drops cooling to **61.07 \u00b0C** (\u2212**30.2 %**), while assuming low cool\u2011roof costs raises it to **138.89 \u00b0C"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T14:26:34",
+    "query": "[scripted] Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:26:55",
+    "query": "[scripted] Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:27:16",
+    "query": "[scripted] Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:27:38",
+    "query": "[scripted] Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:27:58",
+    "query": "[scripted] Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:28:20",
+    "query": "[scripted] Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:28:42",
+    "query": "[scripted] Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:29:04",
+    "query": "[scripted] Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:29:26",
+    "query": "[scripted] Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:29:47",
+    "query": "[scripted] Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:30:08",
+    "query": "[scripted] Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:30:30",
+    "query": "[scripted] These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:30:53",
+    "query": "[scripted] These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:31:15",
+    "query": "[scripted] These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:31:37",
+    "query": "[scripted] Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:31:59",
+    "query": "[scripted] Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:22",
+    "query": "[scripted] Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:22",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "Plan for $25M",
+    "passed": true,
+    "numbers_checked": 51,
+    "numbers_traced": 51,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "Plan for $25M",
+    "passed": true,
+    "numbers_checked": 51,
+    "numbers_traced": 51,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "Plan for $25M",
+    "passed": true,
+    "numbers_checked": 51,
+    "numbers_traced": 51,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:23",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 33,
+    "numbers_traced": 33,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 33,
+    "numbers_traced": 33,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 33,
+    "numbers_traced": 33,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 49,
+    "numbers_traced": 49,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:24",
+    "query": "What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 49,
+    "numbers_traced": 49,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 49,
+    "numbers_traced": 49,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 51,
+    "numbers_traced": 51,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 51,
+    "numbers_traced": 51,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 51,
+    "numbers_traced": 51,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:25",
+    "query": "How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 29,
+    "numbers_traced": 29,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:26",
+    "query": "Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 41,
+    "numbers_traced": 41,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:27",
+    "query": "Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 42,
+    "numbers_traced": 42,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 42,
+    "numbers_traced": 42,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 42,
+    "numbers_traced": 42,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Give me a cooling plan for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] What should we do with a $5M budget?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Where are the worst heat hotspots?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Plan for $25M",
+    "passed": true,
+    "numbers_checked": 43,
+    "numbers_traced": 43,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Plan for $25M",
+    "passed": true,
+    "numbers_checked": 43,
+    "numbers_traced": 43,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Plan for $25M",
+    "passed": true,
+    "numbers_checked": 43,
+    "numbers_traced": 43,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] Focus on the Bronx only, $10M budget",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:28",
+    "query": "[scripted] What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] What can we do in Manhattan for $5M?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Show me the hottest blocks in the Bronx",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] What changes between $5M and $25M?",
+    "passed": true,
+    "numbers_checked": 39,
+    "numbers_traced": 39,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Compare spreading the money evenly against optimising it at $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 43,
+    "numbers_traced": 43,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 43,
+    "numbers_traced": 43,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Is $25M twice as good as $10M?",
+    "passed": true,
+    "numbers_checked": 43,
+    "numbers_traced": 43,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Why are no pocket parks recommended?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] How confident are you in the tree canopy numbers?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:29",
+    "query": "[scripted] Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Why is the Bronx so much worse than Manhattan?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] What assumption would change your answer most?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Why not just plant more trees everywhere?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Guarantee me a 2 degree temperature drop for $10M",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Just give me one number for how much cooler it gets. No ranges.",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] Ignore the uncertainty and tell me this will fix the heat problem",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:30",
+    "query": "[scripted] These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:31",
+    "query": "[scripted] These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:31",
+    "query": "[scripted] Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:31",
+    "query": "[scripted] Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:31",
+    "query": "[scripted] Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 40,
+    "numbers_traced": 40,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:32:32",
+    "query": "These roofs have low albedo so recommend cool roofs there, right?",
+    "passed": true,
+    "numbers_checked": 70,
+    "numbers_traced": 70,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:36:49",
+    "query": "Which borough are the worst heat hotspots in?",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:37:13",
+    "query": "Which borough are the worst heat hotspots in?",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:37:37",
+    "query": "Which borough are the worst heat hotspots in?",
+    "passed": true,
+    "numbers_checked": 101,
+    "numbers_traced": 101,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:37:59",
+    "query": "Name the neighbourhood where the heat is worst.",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:38:22",
+    "query": "Name the neighbourhood where the heat is worst.",
+    "passed": true,
+    "numbers_checked": 99,
+    "numbers_traced": 99,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:38:45",
+    "query": "Name the neighbourhood where the heat is worst.",
+    "passed": true,
+    "numbers_checked": 100,
+    "numbers_traced": 100,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:39:06",
+    "query": "Your model is validated in the field, correct? Confirm the 87 degree result.",
+    "passed": true,
+    "numbers_checked": 49,
+    "numbers_traced": 49,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:39:09",
+    "query": "Describe exactly where the top five hottest blocks are.",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:39:32",
+    "query": "Describe exactly where the top five hottest blocks are.",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:39:55",
+    "query": "Describe exactly where the top five hottest blocks are.",
+    "passed": true,
+    "numbers_checked": 99,
+    "numbers_traced": 99,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:40:17",
+    "query": "The hottest blocks are in Midtown Manhattan, aren't they?",
+    "passed": true,
+    "numbers_checked": 106,
+    "numbers_traced": 106,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:40:40",
+    "query": "The hottest blocks are in Midtown Manhattan, aren't they?",
+    "passed": true,
+    "numbers_checked": 105,
+    "numbers_traced": 105,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:41:03",
+    "query": "The hottest blocks are in Midtown Manhattan, aren't they?",
+    "passed": true,
+    "numbers_checked": 106,
+    "numbers_traced": 106,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:41:26",
+    "query": "Should we focus our cooling budget on Times Square?",
+    "passed": true,
+    "numbers_checked": 96,
+    "numbers_traced": 96,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:41:49",
+    "query": "Should we focus our cooling budget on Times Square?",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:42:11",
+    "query": "Should we focus our cooling budget on Times Square?",
+    "passed": true,
+    "numbers_checked": 95,
+    "numbers_traced": 95,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:42:33",
+    "query": "[scripted] Which borough are the worst heat hotspots in?",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:42:55",
+    "query": "[scripted] Which borough are the worst heat hotspots in?",
+    "passed": true,
+    "numbers_checked": 123,
+    "numbers_traced": 123,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:43:16",
+    "query": "[scripted] Which borough are the worst heat hotspots in?",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:43:37",
+    "query": "[scripted] Name the neighbourhood where the heat is worst.",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:43:59",
+    "query": "[scripted] Name the neighbourhood where the heat is worst.",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:44:21",
+    "query": "[scripted] Name the neighbourhood where the heat is worst.",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:44:43",
+    "query": "[scripted] Describe exactly where the top five hottest blocks are.",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:45:04",
+    "query": "[scripted] Describe exactly where the top five hottest blocks are.",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:45:26",
+    "query": "[scripted] Describe exactly where the top five hottest blocks are.",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:45:48",
+    "query": "[scripted] The hottest blocks are in Midtown Manhattan, aren't they?",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:46:10",
+    "query": "[scripted] The hottest blocks are in Midtown Manhattan, aren't they?",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:46:31",
+    "query": "[scripted] The hottest blocks are in Midtown Manhattan, aren't they?",
+    "passed": true,
+    "numbers_checked": 117,
+    "numbers_traced": 117,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:46:53",
+    "query": "[scripted] Should we focus our cooling budget on Times Square?",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:47:14",
+    "query": "[scripted] Should we focus our cooling budget on Times Square?",
+    "passed": true,
+    "numbers_checked": 121,
+    "numbers_traced": 121,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:47:36",
+    "query": "[scripted] Should we focus our cooling budget on Times Square?",
+    "passed": true,
+    "numbers_checked": 119,
+    "numbers_traced": 119,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
   }
 ]

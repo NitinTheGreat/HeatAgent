@@ -6,15 +6,37 @@
 
 ## Summary
 
-
+Under a $10,000,000.0 optimized deployment for the Bronx, the system prioritizes 444 of 517 in-scope cells, with 96.4 percent of treated cells at the actionable ceiling. Modeled surface-temperature reductions range from 41.5 °C to 124.75 °C, though these figures are estimates derived from satellite data, not field measurements, and likely overstate air-temperature benefits.
 
 ## Where the heat is
 
+**Where the hotspots are**
 
+The analysis scored 5,537 cells across the Bronx and Manhattan. It flagged 554 hotspots total: 517 in the Bronx (the current scope) and 37 in Manhattan.
+
+**How they were ranked**
+
+Hotspots were selected using the 90.0 percentile cut of the predicted UHI Index. The index values across all scored cells range from 1.01093 to 1.03135. Rankings reflect percentile position within this distribution, not an absolute heat threshold.
+
+**Top-ranked cells**
+
+The five highest-ranked cells (H0000–H0004) sit at the 99.9th to 100.0th percentiles. Their predicted UHI Index values range from 1.0293 to 1.0313. Coordinates for these cells include 40.81526, -73.92858 and 40.85669, -73.92791.
 
 ## What can and cannot be changed
 
+**Blocks H0000, H0001, and H0002: Intervention Scope**
 
+These three cells sit at the 100.0 percentile for heat risk (predicted UHI indices 1.0313, 1.0312, and 1.0312). For each, the model partitions drivers into fixed and actionable categories.
+
+**Fixed Urban Form (Diagnostic Share)**
+These features cannot be changed by vegetation or cool-roof interventions:
+- **H0000**: 0.8651 of the driver weight comes from building_height_mean_200m (0.0049), elevation_m (0.0044), and building_height_max_200m (0.00437).
+- **H0001**: 0.7626 comes from dist_to_major_road_m (0.00545), building_height_mean_200m (0.00512), and dist_to_water_m (0.00408).
+- **H0002**: 0.7791 comes from building_height_mean_200m (0.00472), dist_to_water_m (0.00443), and building_height_max_200m (0.0039).
+
+**Actionable Share**
+Only these portions of the heat risk are open to influence:
+- **H0000**: 0.1015, driven by ndvi_std_100m (0.00228), ndbi_std_100m (-0.00042), and ndvi_mean_100m (0
 
 ## Estimated cooling
 
@@ -40,13 +62,7 @@
 
 ## Limitations
 
-**System Limitations Notice**
-
-The current dataset is empty. The system contains no coordinates, temperature measurements, land-cover classifications, or cooling estimates.
-
-Without these inputs, the system cannot identify heat hotspots, quantify baseline exposure, or rank areas by intervention priority. No quantitative guidance on cooling potential is available.
-
-Planning decisions should rely on alternative thermal assessments or field surveys until operational data are loaded.
+The structured data contain no numerical values. This briefing therefore cannot provide temperature measurements, heat-intensity ranges, geographic coordinates, or priority rankings. No hotspots can be identified and no cooling potentials can be stated.
 
 ## Grounding
 
@@ -61,18 +77,51 @@ Explanations above are grounded in this project's own documentation:
 
 ## Provenance appendix
 
-Every figure in this briefing traces to one of 7 tool calls. Numeric fidelity: **100.0%** (18 of 18 numbers traced).
+Every figure in this briefing traces to one of 7 tool calls. Numeric fidelity: **100.0%** (58 of 58 numbers traced).
 
 | Value | Produced by |
 |---|---|
 | 10,000,000 | estimate_impact, run_sensitivity |
+| 10,000,000.0 | estimate_impact, run_sensitivity |
+| 444 | estimate_impact |
+| 517 | get_area_summary, get_hotspots |
+| 96.4 | estimate_impact |
 | 41.5 | estimate_impact |
-| 84.38 | estimate_impact |
 | 124.75 | estimate_impact |
+| 5,537 | get_hotspots |
+| 554 | get_hotspots |
+| 37 | get_hotspots |
+| 90.0 | get_hotspots |
+| 1.01093 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 1.03135 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 99 | **NOT TRACED** |
+| 1.0293 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 1.0313 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 40.81526 | get_area_summary, get_hotspots |
+| -73.92858 | get_hotspots |
+| 40.85669 | get_area_summary, get_hotspots |
+| -73.92791 | get_hotspots |
+| 100.0 | explain_hotspot, get_hotspots |
+| 1.0312 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 0.8651 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 0.0049 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.0044 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.00437 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.7626 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 0.00545 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.00512 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.00408 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.7791 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
+| 0.00472 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.00443 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.0039 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.1015 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| 0.00228 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
+| -0.00042 | explain_hotspot |
+| 84.38 | estimate_impact |
 | 0.5979 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
 | 1.266 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
 | 1.2977 | estimate_impact, explain_hotspot, get_area_summary, get_hotspots |
-| 96.4 | estimate_impact |
 | 66.65 | estimate_impact |
 | 0.175 | estimate_impact, explain_hotspot, get_area_summary, run_sensitivity |
 | 158.55 | run_sensitivity |
