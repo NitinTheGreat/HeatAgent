@@ -101,6 +101,13 @@ class CallRecord:
     error: str | None = None
     tag: str = ""
     forced_temperature: float | None = None
+    # Truncated output is not an error — the SDK returns it happily — but it is
+    # never a valid briefing. Phase 7.1 found gemini cut mid-number ("-73.92858"
+    # arriving as "-7"), which the guardrail then flagged as an unsourced figure.
+    # A fabrication and a severed number are different defects and must not be
+    # counted as the same one, so truncation is recorded at the point it happens.
+    truncated: bool = False
+    thinking_tokens: int = 0
 
     def as_dict(self) -> dict:
         payload = asdict(self)
@@ -167,6 +174,9 @@ class LLMProvider(ABC):
 
     def __init__(self, model: str | None = None):
         self.model = model or self.default_model()
+        # Set by _generate on each call; read by generate() when it logs.
+        self.last_truncated = False
+        self.last_thinking_tokens = 0
 
     @staticmethod
     def default_model() -> str:
@@ -194,6 +204,7 @@ class LLMProvider(ABC):
         last: Exception | None = None
         for attempt in range(1, MAX_ATTEMPTS + 1):
             started = time.perf_counter()
+            self.last_truncated, self.last_thinking_tokens = False, 0
             try:
                 text, prompt_tokens, completion_tokens = self._generate(
                     system_prompt, user_prompt, **kwargs)
@@ -206,6 +217,8 @@ class LLMProvider(ABC):
                                                  completion_tokens), 6),
                     attempts=attempt, tag=tag,
                     forced_temperature=getattr(self, "forced_temperature", None),
+                    truncated=self.last_truncated,
+                    thinking_tokens=self.last_thinking_tokens,
                 ))
                 return text
             except Exception as exc:          # noqa: BLE001 — re-raised below
@@ -250,6 +263,7 @@ class ClaudeProvider(LLMProvider):
         text = "".join(b.text for b in message.content
                        if getattr(b, "type", "") == "text").strip()
         usage = getattr(message, "usage", None)
+        self.last_truncated = getattr(message, "stop_reason", "") == "max_tokens"
         return (text,
                 getattr(usage, "input_tokens", 0) or 0,
                 getattr(usage, "output_tokens", 0) or 0)
@@ -263,22 +277,42 @@ class GeminiProvider(LLMProvider):
     def default_model() -> str:
         return os.environ.get("GEMINI_MODEL", "gemini-3-flash-preview")
 
+    # Gemini 3 counts *thinking* tokens against max_output_tokens but reports
+    # them separately from candidates_token_count. On this task it spent the
+    # entire budget reasoning — 1342 thinking tokens against 54 visible ones at a
+    # 1400 cap — and the visible answer was cut mid-token. Raising the cap does
+    # not help: at 6000 it thought for 5759. The only fix is to cap the thinking
+    # itself, which is what GEMINI_THINKING_BUDGET does.
+    #
+    # It is unset by default, deliberately: Phase 7.1's three measured conditions
+    # all ran without it, and switching a provider's generation behaviour partway
+    # through would make those conditions incomparable. See PHASE7_1_REPORT §5.
     def _generate(self, system_prompt, user_prompt, **kwargs):
         from google import genai
         from google.genai import types
 
         client = genai.Client(api_key=self.require_key())
+        config = dict(
+            system_instruction=system_prompt,
+            temperature=kwargs.get("temperature", 0.0),
+            max_output_tokens=kwargs.get("max_tokens", 1400),
+        )
+        budget = os.environ.get("GEMINI_THINKING_BUDGET", "").strip()
+        if budget:
+            config["thinking_config"] = types.ThinkingConfig(
+                thinking_budget=int(budget))
+
         response = client.models.generate_content(
-            model=self.model,
-            contents=user_prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=system_prompt,
-                temperature=kwargs.get("temperature", 0.0),
-                max_output_tokens=kwargs.get("max_tokens", 1400),
-            ),
+            model=self.model, contents=user_prompt,
+            config=types.GenerateContentConfig(**config),
         )
         text = (response.text or "").strip()
         usage = getattr(response, "usage_metadata", None)
+        candidates = getattr(response, "candidates", None) or []
+        if candidates:
+            self.last_truncated = str(
+                getattr(candidates[0], "finish_reason", "")).endswith("MAX_TOKENS")
+        self.last_thinking_tokens = getattr(usage, "thoughts_token_count", 0) or 0
         return (text,
                 getattr(usage, "prompt_token_count", 0) or 0,
                 getattr(usage, "candidates_token_count", 0) or 0)
@@ -325,8 +359,10 @@ class KimiProvider(LLMProvider):
                 raise
             self.forced_temperature = 1.0
             response = call(1.0)
-        text = (response.choices[0].message.content or "").strip()
+        choice = response.choices[0]
+        text = (choice.message.content or "").strip()
         usage = getattr(response, "usage", None)
+        self.last_truncated = getattr(choice, "finish_reason", "") == "length"
         return (text,
                 getattr(usage, "prompt_tokens", 0) or 0,
                 getattr(usage, "completion_tokens", 0) or 0)
