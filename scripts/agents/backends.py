@@ -155,45 +155,40 @@ class TemplateBackend(Backend):
         return d.get("text", "")
 
 
-class AnthropicBackend(Backend):
-    """LLM prose over structured data. Never sees a path to inventing numbers."""
+class LiveBackend(Backend):
+    """Prose from a live model, over structured data only.
 
-    def __init__(self, model: str = cfg.ANTHROPIC_MODEL):
-        super().__init__(name="anthropic")
-        self.model = model
-        self._client = None
+    Provider-agnostic: it holds an `LLMProvider` and never learns which one.
+    The model receives the section's structured data and an instruction, under a
+    system prompt forbidding invented figures — and its output is audited by the
+    same guardrails as the template backend's, against the same ledger.
+    """
 
-    def client(self):
-        if self._client is None:
-            import anthropic
-            self._client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-        return self._client
+    def __init__(self, provider):
+        super().__init__(name=provider.name)
+        self.provider = provider
+        self.model = provider.model
 
     def compose(self, section: str, data: dict, instruction: str) -> str:
-        message = self.client().messages.create(
-            model=self.model,
+        return self.provider.generate(
+            SYSTEM_PROMPT,
+            f"{instruction}\n\nStructured data (the ONLY permitted source of "
+            f"numbers):\n```json\n{json.dumps(data, indent=2, default=str)}\n```",
+            tag=f"compose:{section}",
             max_tokens=cfg.LLM_MAX_TOKENS,
             temperature=cfg.LLM_TEMPERATURE,
-            system=SYSTEM_PROMPT,
-            messages=[{
-                "role": "user",
-                "content": (
-                    f"{instruction}\n\nStructured data (the ONLY permitted source of "
-                    f"numbers):\n```json\n{json.dumps(data, indent=2, default=str)}\n```"
-                ),
-            }],
         )
-        return "".join(block.text for block in message.content
-                       if getattr(block, "type", "") == "text").strip()
 
 
-def get_backend(name: str | None = None) -> Backend:
-    chosen = name or cfg.resolve_backend()
-    if chosen == "anthropic":
-        try:
-            return AnthropicBackend()
-        except Exception:
-            # No key, no network, no anthropic package: fall back rather than
-            # fail, and let the caller report which backend actually ran.
-            return TemplateBackend()
-    return TemplateBackend()
+def get_backend(name: str | None = None, verbose: bool = False) -> Backend:
+    """Resolve the configured provider into a prose backend.
+
+    A missing key raises rather than silently degrading to template — see
+    llm_provider. The only way to get the template backend is to ask for it.
+    """
+    from .llm_provider import get_provider
+
+    provider = get_provider(override=name, verbose=verbose)
+    if provider.name == "template":
+        return TemplateBackend()
+    return LiveBackend(provider)

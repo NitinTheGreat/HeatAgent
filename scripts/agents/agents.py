@@ -316,6 +316,7 @@ def run_query(query: str, backend_name: str | None = None) -> dict:
         "query": query,
         "scope": scope,
         "backend": runner.backend.name,
+        "model": getattr(runner.backend, "model", "deterministic-template"),
         "state": state,
         "ledger": runner.ledger,
         "trace": state.get("trace", []),

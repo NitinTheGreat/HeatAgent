@@ -23,6 +23,7 @@ from .provenance import Ledger
 class Briefing:
     query: str
     backend: str
+    model: str
     markdown: str
     payload: dict
     guardrail: guardrails.GuardrailReport
@@ -222,6 +223,7 @@ def build(query: str, backend_name: str | None = None) -> Briefing:
     payload = {
         "query": query,
         "backend": result["backend"],
+        "model": result.get("model", ""),
         "scope": scope,
         "sections": sections,
         "allocation": allocation,
@@ -236,7 +238,8 @@ def build(query: str, backend_name: str | None = None) -> Briefing:
         "ledger": ledger.as_dict(),
     }
 
-    return Briefing(query=query, backend=result["backend"], markdown=markdown,
+    return Briefing(query=query, backend=result["backend"],
+                    model=result.get("model", ""), markdown=markdown,
                     payload=payload, guardrail=report, ledger=ledger)
 
 
