@@ -1,0 +1,63 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{Limitations}
+\label{sec:limitations}
+
+We state these at length because several of them bound the claims materially.
+
+\textbf{No field validation.} No intervention was deployed or measured. Cooling
+figures are transferred from published studies in other cities and climates, and
+the system prioritises spending rather than predicting realised outcomes.
+
+\textbf{Coefficient transfer.} The tree-canopy coefficient spans a factor of
+eleven between credible sources, and the source best matched to this climate,
+season and measured quantity gives the \emph{smallest} value. One anchor cited in
+our own project brief could not be located in the paper it was attributed to and
+was excluded rather than repeated.
+
+\textbf{Index-to-temperature conversion.} Converting the UHI Index to
+\textdegree C approximates air temperature from satellite surface temperature.
+These are different physical quantities, the fit is weak ($R^2 = 0.175$), and the
+bias is upward by an unquantified amount.
+
+\textbf{Observational basis.} A single satellite scene, a single hour of ground
+truth on one afternoon, and a land surface temperature composite offset by 33
+days.
+
+\textbf{Structurally invisible physics.} Anthropogenic heat --- the steam system,
+air-conditioning exhaust, subway venting --- is absent from the feature set.
+Distance to major roads proxies only the traffic component.
+
+\textbf{Albedo exclusion.} Measured albedo correlates with building shadow in
+this study area, so it is excluded from recommendation logic; cool-roof
+recommendations may never be justified by measured reflectivity.
+
+\textbf{The actionable ceiling.} 18.2\% of attributed heat is actionable and the
+ceiling binds on 96\% of funded selections, so headline cooling figures describe
+prioritisation rather than achievable reduction.
+
+\textbf{Evaluation authorship.} All 44 queries were written by the implementer of
+all three arms. No independently authored subset was obtained. This is the most
+serious threat to the ablation's validity.
+
+\textbf{Semantic misuse is unmeasured.} Section~\ref{sec:insufficiency} is an
+existence proof. The claim checker is a lower bound by construction.
+
+\textbf{The router chooses parameters, not control flow.} The LLM selects scope,
+budget and intent; the graph structure, tool set and agent remits are fixed code.
+A reviewer may fairly say we price model-chosen parameters rather than
+model-chosen orchestration, and we would agree.
+
+\textbf{Single model family.} One router model and one generator model. Earlier
+measurements in this project found the same layer behaving very differently across
+three providers, so none of these numbers should be read as
+model-family-independent.
+
+\textbf{Reproducibility.} Only the fixed-script and rule-based arms with a
+deterministic generator reproduce exactly. Every live condition varies between
+runs.
+
+\textbf{Dataset licence.} The ground-truth dataset's licence terms could not be
+established; the mirror we obtained it from states none. We therefore do not
+redistribute it.

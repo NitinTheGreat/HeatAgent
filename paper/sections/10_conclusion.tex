@@ -1,0 +1,28 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built an urban heat decision-support system in which every number in every
+briefing is traceable to a verified computation, and measured it. Numeric fidelity
+was 100\% across 792 runs and three orchestration strategies. A briefing that
+passed every check still placed the city's hottest blocks in the wrong borough,
+7--11\,km from where they are, and the guardrail caught it only because the model
+happened to invent checkable coordinates alongside the false claim.
+
+Number-level provenance grounding is necessary --- without it the same system
+produced arithmetic, unit conversions and rescalings presented as findings --- and
+it is not sufficient. The open problem for LLM decision support in the built
+environment is claim-level verification: establishing that the sentence around a
+correctly traced number is true. We offer a partial mitigation with a measured
+detection rate and stated blind spots, not a solution.
+
+On the agentic question our answer is deflationary. Orchestration earns its place
+mainly by existing: without routing, the system confidently answers about the
+wrong geography whenever a user narrows scope. Replacing rules with a language
+model in the routing seat buys correct handling of questions whose intent is not
+in their keywords, for a quarter more latency and the loss of reproducibility.
+The anti-fabrication behaviour that motivates such systems belongs to the tool and
+ledger architecture beneath the agents, and is obtained in full with no agents at
+all.

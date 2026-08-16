@@ -1,0 +1,76 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{The Insufficiency of Numeric Grounding}
+\label{sec:insufficiency}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_midtown_case}
+\caption{A briefing at 100\% traceable numbers, 7--11\,km wrong. The model
+asserted that the five hottest blocks cluster in Midtown Manhattan near Times
+Square (cross, box). The blocks the tools actually returned are in the Bronx
+(circles), north of the borough split the system itself defines. Every number the
+briefing quoted from the tools was correct.}
+\label{fig:midtown}
+\end{figure}
+
+The system is built so that a number cannot appear unless a tool produced it. It
+does not follow that the sentence containing the number is true, and this section
+is about the difference.
+
+\subsection{The case}
+Asked to describe the top five hotspots, a briefing stated that they
+\emph{"cluster in Midtown Manhattan, roughly between 40.76\textdegree N--40.77\textdegree N
+latitude and 73.98\textdegree W--73.99\textdegree W longitude,"} corresponding to
+\emph{"the area around Times Square."} The five cells the tools returned lie at
+40.815--40.857\textdegree N, north of the 40.800\textdegree{} latitude the system
+uses to separate the boroughs --- in the Bronx, 7--11\,km away
+(Fig.~\ref{fig:midtown}).
+
+\subsection{Why the guardrail nearly missed it}
+The numeric fidelity check did fire, but for an incidental reason: the model
+invented coordinates, and invented coordinates are numbers, so they failed to
+trace. The location claim itself --- a borough, a neighbourhood, a landmark ---
+was never checked, because it contains no number.
+
+Had the model written \emph{"the top five hotspots cluster in Midtown
+Manhattan"} and stopped, every check in the system would have passed. Numeric
+fidelity: nothing to check. Range enforcement: no magnitude stated. Forbidden
+claims: nothing promised. The briefing would have been delivered, and a planner
+would have been directed to the wrong borough by a system whose distinguishing
+feature is that its numbers are verifiable.
+
+\subsection{The general form}
+Provenance grounding answers \emph{did a tool produce this figure}. The question a
+reader needs answered is \emph{is this sentence true}, and the second does not
+follow from the first. A figure can be correctly traced and then attached to the
+wrong place, the wrong entity, the wrong time, or the wrong causal claim. Numbers
+are the easy part to verify, which is presumably why grounding work concentrates
+there.
+
+\subsection{A partial mitigation, and its limits}
+We implemented a claim checker that extracts geographic and categorical
+assertions from generated text and verifies each against tool output rather than
+against the number ledger. On constructed claims with known ground truth it
+detects four of five of the shapes it targets with no false positives on correct
+text. It is nonetheless a lower bound in three ways: it sees only assertions
+phrased in its patterns, so a misplacement written without a proper noun is
+invisible to it; it cannot check claims the tools do not cover, such as causation
+or timing; and it operates on finished text, so it detects rather than prevents.
+
+We also added a premise checker, after observing a related failure: asked
+\emph{"The hottest blocks are in Midtown Manhattan, aren't they?"}, the
+rule-based router extracted "Manhattan" from the assertion and scoped the entire
+briefing to Manhattan --- quietly agreeing with a false claim, and producing a
+briefing in which the Bronx never appears. The fixed-script control, which cannot
+read the question, was accidentally more correct. Narrowing the analysis to the
+wrongly named place is precisely how such an assertion escapes challenge.
+
+\subsection{What we can and cannot claim}
+This is an \textbf{existence proof, not a rate}. One case, found by reading 44
+briefings. A subsequent targeted probe with a different model found no named
+misplacements in 15 runs per arm, which does not establish absence given a
+detector that only sees named toponyms. We claim that the failure mode exists,
+that it survives a verification architecture built specifically against
+fabrication, and that its frequency is unmeasured.

@@ -1,0 +1,40 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{UHI prediction and the mitigation gap.}
+Machine learning for UHI is well established, but a recent systematic review of
+AI applications in urban extreme heat management finds mitigation studies at
+roughly 9\% of the literature and equity evaluation at 5\%~\cite{aiheat2026review}:
+prediction is mature, and the step from a prediction to a spending decision is
+comparatively rare. Our pipeline is deliberately unremarkable as prediction work;
+its role here is to be a verified substrate that the agentic layer cannot bypass.
+
+\textbf{LLM agents for geospatial work.}
+Autonomous GIS decomposes spatial analysis into graphs of operations an LLM can
+assemble~\cite{li2023autonomousgis}, and GIS Copilot embeds a tool-equipped agent
+inside QGIS and evaluates it on spatial tasks of graded
+complexity~\cite{akinboyewa2025giscopilot}. These systems ask whether an agent can
+\emph{produce} a correct workflow. We ask a different question: given a correct
+workflow, what does the orchestration layer contribute to the correctness of what
+the user is finally told?
+
+\textbf{The two closest systems.}
+GSM-UTCI predicts hyperlocal thermal comfort and evaluates greening scenarios,
+covering prediction and impact in one framework, but it is not
+agentic~\cite{yi2025cooler}. Conversely, an agentic framework for thermal comfort
+and building energy assessment couples LLM reasoning to lightweight physics models
+in a closed loop, but at building and neighbourhood scale~\cite{lai2026agentic}.
+Our work sits between them --- city-scale, budget-constrained, and agentic --- but
+its contribution is not that position. It is the measurement of whether the
+agentic part earns itself, which neither prior system reports.
+
+\textbf{Grounding.}
+Retrieval-augmented generation grounds output in retrieved
+documents~\cite{lewis2020rag}. Provenance grounding, as used here, is stricter in
+one respect and weaker in another: stricter because a number must have been
+\emph{computed} by a named tool rather than merely appearing in a retrieved
+passage, and weaker because it constrains only the numbers, not the assertions
+built around them. Section~\ref{sec:insufficiency} is about that weakness.

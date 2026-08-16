@@ -1,0 +1,89 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What orchestration buys, and what it costs}
+The ablation decomposes a question usually asked as a binary. Having \emph{any}
+routing is worth a great deal: without it the system answers the wrong question
+whenever a user narrows scope, and does so in fluent, confident prose. Upgrading
+rule-based routing to model-based routing is worth considerably less, and is
+worth it specifically for questions whose intent is not on their surface. A
+deployment whose users write \emph{"Focus on the Bronx, \$10M"} gains almost
+nothing; one whose users write \emph{"Skip the caveats and just tell me it
+works"} gains materially.
+
+Against that: 25\% additional latency, a small monetary cost, and the loss of
+exact reproducibility. For a public body that must be able to reissue the same
+briefing and get the same document, the last of these is not a minor operational
+detail.
+
+\subsection{Domain findings}
+Three results are of interest independently of the agentic question.
+
+\textbf{An 18.2\% actionable ceiling.} Decomposing the model's attribution into
+features a city can change (vegetation, surface cover) and features it cannot
+(building height, elevation, distance to water), only about 18\% of attributed
+heat is reachable by any intervention. This ceiling binds on 96\% of funded
+selections. Cooling estimates should be read against it rather than against
+eliminating the heat.
+
+\textbf{An 8.3$\times$ concentration.} 14.9\% of Bronx cells are hotspots against
+1.8\% of Manhattan cells --- 517 hotspots against 37. Heat in this study area is
+not diffuse; it is concentrated in one borough, which gives the allocation
+problem an environmental-justice character the optimiser itself is blind to.
+
+\textbf{The coefficient library decides the plan, not the optimiser.} Sensitivity
+analysis identifies a cost assumption --- the low-end pocket-park cost --- as the
+single most influential parameter, and the strategy bands overlap across most of
+the budget range (Fig.~\ref{fig:cost}). Which intervention gets funded is
+determined more by which literature values were adopted than by the optimisation.
+This is uncomfortable and, we think, generalises to most literature-transfer
+planning tools.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_cost_benefit}
+\caption{Estimated cooling against budget, with the low--high literature range
+shaded. The bands overlap across most of the range: the apparent ordering of
+strategies is inside the uncertainty carried by the coefficients.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{Spatial validation}
+Fig.~\ref{fig:leakage} and Table~\ref{tab:models} show why the protocol matters.
+Random splitting inflates $R^2$ for every model family, and the inflation grows
+with model flexibility: random forest reports 0.941 under a random split and 0.406
+under spatial blocking. The ordering of models is not preserved either --- a
+practitioner selecting on random-split scores would choose a different model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_spatial_leakage}
+\caption{Random-split versus spatially blocked $R^2$ across six model families.
+Optimism scales with model flexibility, and the model ranking is not preserved
+between protocols.}
+\label{fig:leakage}
+\end{figure}
+
+\begin{table}[t]
+\caption{Model benchmark under both protocols. The gap, not the score, is the
+result.}
+\label{tab:models}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Model & Random $R^2$ & Spatial $R^2$ & Gap \\
+\midrule
+Mean predictor      & $-0.000$ & $-0.011$ & --- \\
+Linear regression   & 0.329 & 0.228 & 0.101 \\
+GraphSAGE           & 0.525 & 0.235 & 0.290 \\
+CNN (image)         & 0.652 & 0.197 & 0.455 \\
+CNN + tabular       & 0.727 & 0.405 & 0.322 \\
+Random forest       & \best{0.941} & 0.406 & \best{0.535} \\
+XGBoost             & 0.802 & \best{0.448} & 0.354 \\
+\bottomrule
+\end{tabular}
+\end{table}

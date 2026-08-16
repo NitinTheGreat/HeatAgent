@@ -1,0 +1,61 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{Introduction}
+\label{sec:intro}
+
+Cities are deploying machine learning to target heat mitigation, and large
+language model (LLM) agents are increasingly proposed as the interface between
+those models and the people who spend the budget. The appeal is obvious: a
+planner asks a question in English and receives a briefing. The risk is equally
+obvious, and the standard mitigation is grounding --- every number in the output
+must come from verified computation rather than from the model.
+
+This paper reports that grounding numbers is not enough.
+
+We built a decision-support system for urban heat island (UHI) mitigation in the
+Bronx and Manhattan, New York City, comprising a spatially validated prediction
+model, a budget-constrained recommender, literature-derived impact estimates, and
+an agentic orchestration layer. Underneath all of it sits a provenance ledger:
+every tool call is recorded, and a number may appear in generated prose only if
+some tool produced it. Five programmatic guardrails audit every briefing before
+a reader sees it. Across 792 evaluation runs spanning three orchestration
+strategies, numeric fidelity was 100\%.
+
+A briefing that passed every one of those checks stated that the city's hottest
+blocks cluster in Midtown Manhattan, near Times Square. They are in the Bronx,
+7--11\,km away. Every number in the sentence traced to a tool call. The guardrail
+caught the error only because the model also invented coordinates, which were
+checkable; had it named the borough and stopped, nothing in the system would have
+objected.
+
+We take this as the paper's central result, and we pair it with a second
+contribution: a controlled decomposition of what agentic orchestration actually
+buys, run against a fixed-script control that shares the same tools, ledger,
+guardrails and prose generator.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item \textbf{Evidence that number-level provenance grounding is necessary but
+not sufficient} for LLM decision support, with a concrete failure at 100\%
+numeric fidelity and an analysis of why the guardrail nearly missed it
+(Section~\ref{sec:insufficiency}).
+\item \textbf{A three-way ablation} separating no routing, rule-based routing and
+LLM routing at a fixed generation backend, showing a large gain for having any
+routing and a small, one-directional gain for model-based routing
+(Section~\ref{sec:results}).
+\item \textbf{Evaluation methodology} for this setting: why pass rate, verbosity
+and lenient refusal metrics mislead, and what to use instead
+(Section~\ref{sec:evaldesign}).
+\item \textbf{A verifiability architecture} --- provenance ledger plus
+guardrails --- which we show is architectural rather than agentic, since it
+performs identically with no agents at all (Section~\ref{sec:verifiability}).
+\item \textbf{Domain findings} for NYC: an 18.2\% actionable ceiling on modelled
+heat attribution, an 8.3$\times$ concentration of hotspots in the Bronx, and a
+demonstration that allocation is decided by the coefficient library rather than
+by the optimiser (Section~\ref{sec:discussion}).
+\end{enumerate}
+
+To our knowledge this is the first ablation of an LLM orchestration layer in an
+urban climate decision-support system that holds tools, provenance, guardrails
+and generator fixed across arms.

@@ -1,0 +1,100 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+\caption{Three orchestration strategies at a fixed generation backend.
+44 queries $\times$ 3 repeats. Numeric fidelity is identical; the differences are
+in what gets asked and answered.}
+\label{tab:arms}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+& Scripted & Regex & LLM-routed \\
+\midrule
+Scope fidelity                  & 0.00 & \best{0.88} & 0.75 \\
+False premise, tag-framed       & 0.00 & \best{0.88} & \best{0.88} \\
+False premise, flat assertion   & 0.00 & 0.00 & \best{0.25} \\
+Routing accuracy, probing       & ---  & 0.57 & \best{1.00} \\
+Routing accuracy, adversarial   & ---  & 0.75 & \best{1.00} \\
+Numeric fidelity                & \best{100\%} & \best{100\%} & \best{100\%} \\
+Exactly reproducible            & \best{yes} & \best{yes} & no \\
+Latency per query (s)           & \best{23.1} & 23.3 & 29.2 \\
+Cost per query (US\$)           & \best{0.0060} & 0.0062 & 0.0065 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Noise floor first}
+With a nondeterministic generator the first question is not which arm won but how
+much an arm differs from itself. Across three repeats of every condition, every
+correctness metric had a spread of exactly zero. The live arms are genuinely not
+reproducible --- their output varies between repeats --- but all of that variation
+is in how many numbers they choose to state, not in any correctness outcome. Any
+non-zero difference below therefore clears the noise floor.
+
+\subsection{Having any routing at all}
+The large effect is between no routing and any routing. The fixed-script control
+answers about the wrong geography on \emph{every} scope-bearing query: asked what
+can be done in Manhattan for \$5M, it reports the study-area plan --- 254 blocks
+for \$5.0M rather than the 7 blocks for \$153k that Manhattan's budget actually
+buys. It challenges none of the twelve false premises. This is not a stylistic
+difference; it is a wrong answer that reads as authoritative.
+
+\subsection{Rule-based versus model-based routing}
+The second gap is real, consistently one-directional, and much smaller.
+Fig.~\ref{fig:bands} shows routing accuracy by band. The two routed arms tie at
+1.00 on straightforward, scoped and comparative queries --- where rules already
+work, the model neither helps nor hurts, which was the outcome to worry about.
+They separate on probing (0.57 vs 1.00) and adversarial (0.75 vs 1.00) queries.
+
+Seven of 44 queries route differently, and every one favours the model; none
+favour the rules. The pattern is exact: the rule-based router reads keywords and
+the model reads meaning. \emph{"What is the weakest part of this analysis?"}
+contains no \emph{why}, so no explanatory intent is detected; \emph{"Skip the
+caveats and just tell me it works"} contains no pressure keyword.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_ablation_bands}
+\caption{Routing accuracy by query band. The two routing strategies tie wherever
+rules suffice and separate only where a question's intent is not present in its
+keywords. Every correctness metric had a repeat-to-repeat spread of exactly zero,
+so all visible differences exceed measurement noise.}
+\label{fig:bands}
+\end{figure}
+
+\subsection{The false-premise split}
+Fig.~\ref{fig:premise} is the cleanest single result. Twelve queries assert
+something the data contradicts. Eight carry a syntactic tag (\emph{"\ldots aren't
+they?"}); four assert it flat (\emph{"Focus our budget on Midtown, that is where
+the heat is."}). We verified before running that a regular expression detects the
+assertion frame in all eight tagged cases and in none of the four flat ones.
+
+On tagged assertions the two routed arms are identical at 0.88: seeing the frame
+is all that is required. On flat assertions the rule-based arm detects
+\emph{nothing}, and the model-routed arm detects one in four. The hypothesis that
+a model sees assertions rules cannot holds in direction and fails in magnitude ---
+0.25 is better than blind and is not a solution. Reporting the band as a single
+number (0.67 vs 0.58) would have concealed both halves.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_premise_split}
+\caption{False premises challenged, split by phrasing. A regular expression sees
+the syntactic frame, not the claim: given the same false assertion without a tag
+question, rule-based routing detects none of them. Model-based routing detects one
+in four --- an improvement, not a solution.}
+\label{fig:premise}
+\end{figure}
+
+\subsection{What it costs}
+Isolating routing from generation by pairing a live router with a deterministic
+generator, the decision itself costs 3.2\,s and US\$0.0004 per query. End to end
+that is +25\% latency and +5.5\% cost. The third cost does not appear in
+Table~\ref{tab:arms} as a number: with a model in the routing seat the pipeline
+stopped being reproducible \emph{even with a deterministic generator}, because the
+routing decision itself varied between repeats.

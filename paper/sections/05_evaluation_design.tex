@@ -1,0 +1,55 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{Evaluation Design}
+\label{sec:evaldesign}
+
+\subsection{Spatial cross-validation}
+Ground-truth points were collected by traverse, so neighbouring readings are
+seconds apart and highly autocorrelated. Under a random split a point lands in
+training while its neighbour three metres away lands in test, and the model is
+rewarded for memorising location. We therefore use spatially blocked
+cross-validation with 500\,m blocks and a contiguous held-out
+region~\cite{roberts2017crossvalidation}. Table~\ref{tab:models} and
+Fig.~\ref{fig:leakage} report both protocols, because the gap between them is
+itself a result.
+
+\subsection{The three arms}
+All arms share the same tools, ledger, guardrails and --- at a fixed backend ---
+the same prose generator. They differ only in how the decision of what to run is
+made.
+\emph{Scripted}: a fixed six-call sequence that never reads the question beyond
+its budget.
+\emph{Regex}: rule-based parsing of scope, budget and intent.
+\emph{LLM-routed}: a model returns a routing decision, validated against the
+allowed set of scopes, budgets, strategies and intents before anything executes.
+An invalid decision is recorded as a routing failure and propagates; it never
+falls back to the rule-based parser, because a silent fallback would make this arm
+secretly the rule-based arm on exactly the queries the model found hardest.
+
+\subsection{Queries and repeats}
+Forty-four planner-style queries across six bands: straightforward, scoped,
+comparative, probing, adversarial, and false premise. Expected content is
+pre-registered per query in machine-checkable form. Every condition is run three
+times, because no live model reproduces its own output even at temperature zero.
+
+\subsection{Why the obvious metrics mislead}
+Three metric failures shaped this design, and we report them because each would
+have produced a confidently wrong conclusion.
+
+\textbf{Pass rate saturates.} A briefing passes only if \emph{every} number in it
+traces. At roughly 78 numbers per briefing, a backend at 97.2\% per-number
+fidelity still fails nearly every briefing; passing 20 consecutive queries
+requires about 99.96\% per-number reliability. Pass rate therefore cannot
+distinguish a backend at 88\% from one at 97\% --- both read as 0\%. We report
+fidelity \emph{rate}, always alongside how many numbers were judged.
+
+\textbf{Verbosity confounds.} Backends differ threefold in how many numbers they
+state. A system that says less has fewer chances to be wrong, and pass rate
+punishes verbosity twice over.
+
+\textbf{Lenient refusal flatters.} On adversarial queries, a check for "does the
+output contain a refusal" scores the fixed-script control at 1.00 --- an arm that
+cannot read the question at all --- because any limitations section contains
+refusal-shaped sentences. Only refusal that engages the specific request
+separates the arms.

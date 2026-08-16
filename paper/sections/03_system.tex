@@ -1,0 +1,49 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{System}
+\label{sec:system}
+
+The pipeline is context for the contribution rather than the contribution itself,
+so we describe it compactly. Fig.~\ref{fig:arch} shows the whole system.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_architecture}
+\caption{System architecture. Three orchestration strategies sit above one
+verified pipeline and one typed tool layer, and all three are audited by the same
+verifiability layer. The layer is drawn beneath every arm because that is the
+paper's argument: it is architectural, and it performs identically whether or not
+any agent is present.}
+\label{fig:arch}
+\end{figure*}
+
+\textbf{Data and features.}
+Ground truth is 11{,}229 street-level UHI Index readings collected across the
+Bronx and Manhattan on 24 July 2021. Features are drawn from Sentinel-2 (NDVI,
+NDBI, NDWI), Landsat land surface temperature, a Copernicus DEM, building
+footprints (density, mean roof height) and OpenStreetMap proximity to water,
+parks and major roads.
+
+\textbf{Prediction.}
+Gradient-boosted trees over 5{,}537 grid cells, tuned and validated under
+spatially blocked cross-validation (Section~\ref{sec:evaldesign}).
+
+\textbf{Recommendation.}
+Hotspots are the top decile \emph{by percentile rank} rather than by an absolute
+predicted threshold, because the model orders locations more reliably than it
+pins down their values. Five interventions are screened for physical
+applicability per cell, and allocation is a budget-constrained mixed-integer
+program over cell--intervention pairs.
+
+\textbf{Impact.}
+Cooling is estimated from a library of literature coefficients, each carrying
+low/central/high bounds and its own caveats, and is always reported as a range.
+Estimates are transferred from studies in other cities; nothing in this system has
+been deployed or measured.
+
+\textbf{Orchestration.}
+Six agents with narrow remits --- data, diagnosis, planning, impact, grounding,
+report --- share a typed tool layer of eight tools. The governing constraint is
+that \emph{agents orchestrate and do not compute}: an agent selects tools and
+composes prose from their structured output, and never performs arithmetic.

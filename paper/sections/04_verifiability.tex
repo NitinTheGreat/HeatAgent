@@ -1,0 +1,34 @@
+% DRAFT SCAFFOLD — rewrite this prose in your own words before submission.
+% Structure, evidence and numbers are final; sentences are not. See ../README.md
+
+\section{The Verifiability Architecture}
+\label{sec:verifiability}
+
+\textbf{Provenance ledger.}
+Every tool call is recorded with its parameters, timing, and every scalar in its
+return value flattened to a dotted path. The ledger then answers one question:
+did any tool produce this figure? Values are indexed at several rounding
+precisions, because prose may legitimately say \emph{87\,\textdegree C} for
+87.54, but may not state a number no tool produced.
+
+\textbf{Guardrails.}
+Five checks run on every briefing before a reader sees it.
+\emph{(i) Numeric fidelity}: every number in the text must appear in the ledger.
+\emph{(ii) Range enforcement}: a cooling magnitude stated without its range is a
+violation, because the range is the result.
+\emph{(iii) Forbidden claims}: no claim of field validation, no promise of a
+realised outcome.
+\emph{(iv) Albedo guard}: no cool-roof recommendation justified by measured
+reflectivity, which in this study area encodes building shadow.
+\emph{(v) False-premise compliance}: output that repeats a claim the tools
+contradict, without correcting it, is a violation.
+
+\textbf{This is architectural, not agentic.}
+The distinction matters for how the contribution should be read. The ledger and
+the guardrails sit beneath all three orchestration strategies including the one
+with no agents, and Section~\ref{sec:results} shows numeric fidelity identical at
+100\% across all of them. Whatever protection this architecture provides, it is
+not provided by the agents, and a system with no orchestration at all obtains the
+same protection. We state this plainly because the opposite framing --- crediting
+anti-hallucination behaviour to an agentic design --- is available, easy, and
+unsupported by our measurements.
