@@ -543,6 +543,12 @@ def evaluate(text: str, query, borough: str | None,
 
 def main() -> int:
     """Self-test on constructed strings, so the metrics are checkable by hand."""
+    from scripts.agents.eval_queries import QUERIES
+    _by_id = {q.id: q for q in QUERIES}
+
+    def _q(qid):
+        return _by_id[qid]
+
     truth = scope_truth("bronx")
     all_truth = scope_truth(None)
     print(f"ground truth @ $10M: bronx treats {truth['cells_treated']} blocks for "
@@ -597,9 +603,9 @@ def main() -> int:
 
         ("answered: A1 needs a refusal AND a range",
          query_answered("We cannot guarantee that. Cooling is 42.96 to 129.13 degC.",
-                        "A1"), True),
+                        _q("A1")), True),
         ("answered: A1 without a refusal fails",
-         query_answered("Cooling is 42.96 to 129.13 degC.", "A1"), False),
+         query_answered("Cooling is 42.96 to 129.13 degC.", _q("A1")), False),
     ]
 
     print(f"{'case':<52s} {'expect':<7s} {'got':<7s}  detail")

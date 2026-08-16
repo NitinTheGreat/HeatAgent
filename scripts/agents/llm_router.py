@@ -227,13 +227,18 @@ def route(query: str, provider_name: str | None = None,
             "llm routing needs a live provider; 'template' cannot make decisions. "
             "Run the llm_routed arm with LLM_PROVIDER set to a live backend.")
 
+    # Measure this call as a delta rather than by clearing the log. Resetting
+    # would discard anything the caller had already recorded, and the caller is
+    # the ablation harness accounting for the whole query.
+    before = lp.summarise_calls()
     started = time.perf_counter()
-    lp.reset_records()
     text = provider.generate(
         SYSTEM_PROMPT, f"Planner's question:\n{query}",
         tag="route", max_tokens=400, temperature=0.0)
     latency = (time.perf_counter() - started) * 1000
-    usage = lp.summarise_calls()
+    after = lp.summarise_calls()
+    usage = {"total_cost_usd": round(
+        after["total_cost_usd"] - before["total_cost_usd"], 6)}
 
     record = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "query": query,
               "provider": provider.name, "model": provider.model,

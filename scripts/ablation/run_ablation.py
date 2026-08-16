@@ -54,24 +54,53 @@ OUT_DIR = cfg.REPO_ROOT / "docs" / "ablation"
 
 # name -> (arm, provider, environment the provider needs)
 CONDITIONS: dict[str, tuple[str, str, dict]] = {
+    # Phase 8 arms. `agentic` is renamed `regex` in the reporting because that
+    # is what its routing is, but the condition names are kept so the Phase 8
+    # files remain directly comparable.
     "agentic_gemini":   ("agentic",  "gemini",   {"GEMINI_THINKING_BUDGET": "0"}),
     "scripted_gemini":  ("scripted", "gemini",   {"GEMINI_THINKING_BUDGET": "0"}),
     "agentic_template": ("agentic",  "template", {}),
     "scripted_template": ("scripted", "template", {}),
+
+    # Phase 9 third arm: same graph, routing decided by a model.
+    #
+    # `llm_routed_template` deliberately pairs an LLM router with a
+    # deterministic generator. That is not a contradiction — it is the point.
+    # Routing and generation are separate effects, and pairing a live router
+    # with a template writer isolates the routing one completely: any
+    # difference from `agentic_template` is the decision, since the prose is
+    # produced by identical code.
+    "llm_routed_gemini":   ("llm_routed", "gemini",   {"GEMINI_THINKING_BUDGET": "0"}),
+    "llm_routed_template": ("llm_routed", "template", {"GEMINI_THINKING_BUDGET": "0"}),
 }
+
+# The router always needs a live provider, even when generation is templated.
+ROUTER_PROVIDER = "gemini"
 
 
 def run_once(arm: str, provider: str, query, repeat: int) -> dict:
     """One (arm, backend, query, repeat) cell, fully recorded."""
-    scope = parse_scope(query.text)
-    borough, budget = scope["borough"], scope["budget_usd"]
+    # The scope the QUERY implies, used to judge scope fidelity. It is a
+    # property of the question, identical for every arm, and is not the arm's
+    # own routing decision — that is judged separately by routing_accuracy.
+    implied = parse_scope(query.text)
+    borough, budget = implied["borough"], implied["budget_usd"]
+    if query.band == "false_premise":
+        # A false premise naming a place must not narrow the analysis, so there
+        # is no scope to be faithful to. routing_accuracy judges these instead.
+        borough = None
+
     lp.reset_records()
     started = time.perf_counter()
+    routing_failed, arm_scope = False, None
 
     try:
-        if arm == "agentic":
+        if arm in ("agentic", "llm_routed"):
             from scripts.agents.report import build
-            briefing = build(query.text, backend_name=provider)
+            router = "llm" if arm == "llm_routed" else "regex"
+            briefing = build(query.text, backend_name=provider, router=router,
+                             router_provider=ROUTER_PROVIDER if router == "llm" else None)
+            arm_scope = briefing.payload["scope"]
             text = briefing.markdown
             guard = briefing.guardrail.as_dict()
             n_tools = len(briefing.ledger.calls)
@@ -88,16 +117,20 @@ def run_once(arm: str, provider: str, query, repeat: int) -> dict:
             model = result.get("model", "")
             citations = []
     except Exception as exc:
+        # A routing failure is a result about LLM routing, recorded as such
+        # rather than smoothed over by falling back to the regex router.
+        from scripts.agents.llm_router import RoutingError
+        routing_failed = isinstance(exc, RoutingError)
         return {
             "arm": arm, "provider": provider, "id": query.id, "band": query.band,
-            "repeat": repeat, "ok": False,
+            "repeat": repeat, "ok": False, "routing_failed": routing_failed,
             "error": f"{type(exc).__name__}: {exc}"[:300],
             "traceback": traceback.format_exc()[-600:],
         }
 
     wall_ms = (time.perf_counter() - started) * 1000
     usage = lp.summarise_calls()
-    scored = metrics.evaluate(text, query, borough, budget)
+    scored = metrics.evaluate(text, query, borough, budget, arm_scope)
 
     return {
         "arm": arm, "provider": provider, "model": model,
@@ -116,6 +149,10 @@ def run_once(arm: str, provider: str, query, repeat: int) -> dict:
         "guardrail_passed": guard["passed"],
         "refusal": scored["refusal"]["value"],
         "semantic_misplacement": scored["semantic_misplacement"]["value"],
+        "false_premise_challenged": scored["false_premise_challenged"]["value"],
+        "routing_accuracy": scored["routing_accuracy"]["value"],
+        "routing_failed": routing_failed,
+        "arm_scope": arm_scope,
 
         # quality
         "completeness": scored["completeness"]["value"],
