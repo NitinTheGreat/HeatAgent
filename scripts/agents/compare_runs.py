@@ -28,7 +28,11 @@ from collections import Counter
 
 from . import config as cfg
 
-CONDITIONS = ["baseline", "guardrail_fix", "post_hardening"]
+CONDITIONS = ["baseline", "guardrail_fix", "post_hardening",
+              # Single-provider conditions correcting the truncation defects of
+              # §5. They are conditions, not runs to average in: each re-measures
+              # one provider whose earlier numbers were taken on severed text.
+              "gemini_no_thinking", "kimi_untruncated"]
 PROVIDER_ORDER = ["template", "claude", "gemini", "kimi"]
 
 

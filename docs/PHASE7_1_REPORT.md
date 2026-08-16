@@ -410,7 +410,100 @@ below as well, but it primarily measures model nondeterminism.
 
 ---
 
-<!-- SECTIONS 10-11 (condition tables, prompt hardening) INSERTED ABOVE THIS LINE -->
+## 10. What prompt hardening did
+
+The hardening clauses were written **after** the baseline existed, each one targeting an
+observed failure class (arithmetic, unit conversion, rescaling, sign stripping, assembled
+ranges, inferred place names). They were applied **identically to every provider**, so the
+cross-provider comparison stays fair.
+
+Claude, comparing the two conditions that share the *same* guardrail so the prompt is the
+only thing that changed:
+
+| | Un-hardened | Hardened | Change |
+|---|---|---|---|
+| Mean numeric fidelity | 88.6% | **97.1%** | +8.5 pts |
+| Untraced numbers | 164 | **44** | −73% |
+| `sign_or_format` | 115 | **25** | −90 |
+| `fabricated` | 41 | **19** | −22 |
+| `unknown` | 8 | **0** | −8 |
+| **Pass rate** | **0%** | **0%** | **no change** |
+
+The hardening worked, and it worked on exactly the classes it was aimed at — the coordinate
+clause alone removed 90 of the 115 sign/format failures. The improvement (+8.5 points) is
+larger than the run-to-run noise floor measured in §8 (claude's fidelity varied by 5.7 points
+across identical repeats), so it is unlikely to be noise, though it is a single run.
+
+**And the pass rate did not move at all.** That is not a disappointment to explain away — it
+is the most useful number in this section, because it shows what the pass metric actually
+demands.
+
+Claude states ~78 numbers per hardened briefing, 1,551 across the 20 queries. A query passes
+only if **every** number in it traces. At 97.16% per-number fidelity, the expected number of
+violations per briefing is about 2.2 — so essentially every briefing fails, exactly as
+observed. To have even a 50% chance of passing all 20 queries, a backend needs
+
+> **99.955% per-number reliability** (0.5^(1/1551))
+
+Claude achieved 97.16%. **Gemini, once untruncated, achieved 100.00% — 1,944 numbers, zero
+untraced.** That is the gap: not "a bit less careful", but two orders of magnitude in
+per-number error rate.
+
+The practical lesson for Phase 8: **report fidelity rate as the primary metric and pass rate
+as secondary.** Pass rate is a near-binary function of a per-number error rate, and it
+saturates — it cannot distinguish a backend at 88% from one at 97%, both of which read as 0%.
+
+---
+
+## 11. All conditions, side by side
+
+Four conditions. The first three differ only as labelled; the fourth corrects the gemini
+misconfiguration diagnosed in §5.
+
+| Condition | Guardrail | Prompt | Gemini thinking |
+|---|---|---|---|
+| `baseline` | pre-fix | plain | on (default) |
+| `guardrail_fix` | fixed | plain | on (default) |
+| `post_hardening` | fixed | hardened | on (default) |
+| `gemini_no_thinking` | fixed | hardened | **disabled** |
+
+Two cautions before reading the numbers:
+
+1. **Run-to-run differences are not treatment effects.** Live output is not reproducible (§8),
+   so a provider's pass rate moves between conditions for reasons unrelated to what changed.
+   The guardrail change is measured properly in §9, on identical text.
+2. **`truncated` was not instrumented until after the first two runs.** A 0 in those rows
+   means *not measured*, not *none occurred* — gemini and kimi were both truncating
+   throughout.
+
+### The hardened condition, read against how much each backend actually said
+
+A perfect score is only as strong as the test behind it, and the backends did not sit the same
+test. Under the hardened prompt:
+
+| Backend | Pass | Fidelity | Numbers per briefing | **Numbers judged** | Untraced | Truncated calls |
+|---|---|---|---|---|---|---|
+| `template` | 100% | 100.0% | 39.5 | 791 | 0 | — |
+| `claude` | **0%** | 97.1% | 77.5 | 1,551 | **44** | 0 / 120 |
+| `gemini` | 60% | 98.9% | 34.5 | 691 | 8 | **95 / 120** |
+| `kimi` | 100% | 100.0% | **22.4** | **426** | 0 | **94 / 114** |
+| `gemini`, thinking off | **100%** | **100.0%** | **97.2** | **1,944** | **0** | 0 / 120 |
+
+This is the table to argue from, and it reorders the ranking a plain pass-rate column gives:
+
+- **Corrected gemini is the strongest result by a wide margin.** 1,944 numbers, none untraced.
+  That is 4.6× the exposure kimi's perfect score was earned on and 2.5× the template's.
+- **Kimi's 100% is real but lightly tested.** It passed 20/20 while writing 22.4 numbers per
+  briefing — the least of any backend — and 94 of its 114 calls were truncated at the token
+  cap. A backend that stops early has fewer opportunities to be wrong. §12 re-measures it with
+  the cap raised, because a perfect score obtained by saying less is not the same claim.
+- **Gemini's 60% and kimi's 100% in this row are both artefacts of truncation**, in opposite
+  directions: gemini's cuts landed mid-number and manufactured violations, kimi's cuts merely
+  shortened the briefing. Same defect, opposite effect on the metric — which is precisely why
+  it had to be instrumented rather than inferred.
+- **Claude was never truncated.** Its 44 untraced numbers are the model's own.
+
+---
 
 ## 12. Reassessing Phase 7's self-assessment
 
