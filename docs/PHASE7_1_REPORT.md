@@ -246,12 +246,22 @@ Two further configuration confounds, found by reading the run log rather than th
 - **Kimi hit the 1,400-token output cap on 146 of 180 generation calls (81%).** Its briefings
   are routinely truncated. One consequence is visible in `kimi-A2`: the **Summary section is
   empty**.
-- **Gemini's visible output is very short** (mean 63 completion tokens, max 123 against a
-  1,400 cap) and several sections stop mid-sentence — `gemini-A2`'s summary ends *"...and 3
-  cells for"*, and `gemini-S1` ends a section at *"**Fixed Urban Form"*. **The cause is not
-  established.** It is not the token cap in any simple sense: a probe re-issuing a short
-  prompt at a 4,000-token cap completed normally and used 91 tokens. Reported as an observed
-  defect, not a diagnosed one.
+- **Gemini was truncated on 79% of calls, and the cause was mine.** Its visible output is very
+  short (mean 63 completion tokens against a 1,400 cap) and sections stop mid-sentence —
+  `gemini-A2`'s summary ends *"...and 3 cells for"*. `gemini-3-flash-preview` counts
+  **thinking** tokens against `max_output_tokens` but reports them *outside*
+  `candidates_token_count`, so a call returns `finish_reason=MAX_TOKENS` while claiming 54
+  completion tokens. Measured directly: **1,344 tokens spent thinking, 52 answering.** Raising
+  the cap does not help — at 6,000 it thought for 5,759. Only capping the thinking works, and
+  only at zero: a budget of 128 was ignored, while `thinking_budget=0` produced 344 visible
+  tokens and a finished sentence.
+
+Truncation is now detected and recorded per call, because it had been invisible and was
+manufacturing fake violations. When gemini's text is cut mid-number, `-73.92858` arrives as
+`-7` and `9999770.67` as `99999`, and the guardrail correctly reports a number with no source.
+**Those are severed numbers, not fabricated ones, and counting them alike misdescribes what
+happened.** §10 measures gemini again with the defect corrected; the result changes the
+conclusion of this report.
 
 `LLM_MAX_TOKENS` was **not** changed in response to this. Raising it mid-study would have
 altered every condition and made the before/after comparison meaningless. It is recorded as a
@@ -357,7 +367,50 @@ as a single run.
 
 ---
 
-<!-- SECTIONS 9-11 (guardrail_fix and post_hardening conditions) INSERTED ABOVE THIS LINE -->
+## 9. What the guardrail fix actually changed
+
+The obvious way to measure this is to compare the `baseline` and `guardrail_fix` runs. **That
+method does not work here, and it is worth saying why**, because the wrong answer it gives is
+a plausible-looking one.
+
+A live model writes different prose every time (§8: pairwise similarity 0.82–0.97). A
+run-to-run delta therefore mixes *"the guardrail changed"* with *"the model said something
+different this time"* — and the second effect is much larger. Run against each other, the two
+runs say gemini went from **95% → 80%**, which reads like the fix caused a regression. It did
+not. Gemini simply produced different text, some of it truncated (§5).
+
+So the guardrail change is measured on **identical text instead**. `scripts/agents/recheck.py`
+takes the briefings the baseline already produced, rebuilds each query's provenance ledger,
+and re-runs the *current* checks over the *same* words. Same text, two guardrail versions,
+nothing else moving. Rebuilding the ledger is sound because tool selection is rule-based
+routing over the query, not a model decision — the same query calls the same tools whichever
+backend wrote the prose.
+
+Re-auditing all 80 baseline briefings:
+
+| Provider | Violations before | after | Δ | Passing before | after |
+|---|---|---|---|---|---|
+| `template` | 0 | 0 | 0 | 20 | 20 |
+| `claude` | 171 | **155** | −16 | 0 | 0 |
+| `gemini` | 1 | **0** | −1 | 19 | **20** |
+| `kimi` | 1 | **0** | −1 | 19 | **20** |
+
+Read plainly:
+
+- **Both false positives are gone**, and both queries flip to passing. Gemini and kimi were
+  each perfect all along; the guardrail was wrong, not the models.
+- **Nothing broke.** No query that passed now fails, and the template control is untouched at
+  0 violations.
+- **Claude still fails all 20.** 16 of its 171 violations were the guardrail's fault; the
+  other **155 were not**. Fixing the checks did not rescue the failing provider, which is the
+  outcome that makes the fix credible rather than convenient.
+
+This is the number to cite for the guardrail change. The `guardrail_fix` *run* is reported
+below as well, but it primarily measures model nondeterminism.
+
+---
+
+<!-- SECTIONS 10-11 (condition tables, prompt hardening) INSERTED ABOVE THIS LINE -->
 
 ## 12. Reassessing Phase 7's self-assessment
 
@@ -373,17 +426,34 @@ Manhattan location and an invented Times Square reference, with nothing objectin
 — strengthened.** The ledger caught everything numeric across three model families that had
 never been tested against it. The agents contributed nothing to that.
 
-**"The prose advantage is currently untested." — now tested, and it is not an advantage.**
-Phase 7 speculated that a live model would write better prose than the template. What the
-live models actually delivered: one backend that transformed numbers on all 20 queries, one
-whose briefings were truncated on 81% of calls including a section left entirely empty, and
-one whose visible answers were cut mid-sentence. The template produced complete, correct,
-reproducible briefings in 56 ms for $0. **On this evidence the template is not a fallback
-that the live backends improve on — it is the strongest backend tested.**
+**"The prose advantage is currently untested." — now tested, and the answer moved twice.**
 
-That is an uncomfortable result for an "agentic AI" project and it is the honest one. The
-value of the live backends is not yet demonstrated; Phase 8 is where it has to be earned
-against a control that just beat them.
+The first reading of the results was that the template beat every live backend outright: one
+transformed numbers on all 20 queries, one was truncated on 81% of calls with a section left
+entirely empty, one had its answers cut mid-sentence. I had that written down as the
+conclusion.
+
+It was wrong, and specifically it was **wrong in my favour as an explanation** — it blamed the
+models for defects that were mine. Two of the three were: the guardrail false positives (§9)
+and gemini's thinking-token misconfiguration (§5). Corrected, gemini scores **20/20 at 100%
+fidelity while stating 97 numbers per briefing — 2.5× the template's 39.5 — with zero
+untraced**, including all five adversarial queries, in 24 s for $0.12.
+
+So the defensible conclusions are narrower and less dramatic than either draft:
+
+- **A live model can match the template's fidelity, and say considerably more while doing it.**
+  Gemini did, once it was allowed to finish a sentence.
+- **It buys that with money, latency and reproducibility.** 24 s against 0.06 s, $0.12 against
+  $0, and no live provider reproduced its own output even once (§8).
+- **Configuration is load-bearing, and failures of it are indistinguishable from model failure
+  unless you instrument for them.** A truncated briefing and a hallucinating model look
+  identical in the guardrail log. That is a finding about *evaluating* these systems, not
+  about these models.
+- **Claude failed regardless**, on the un-hardened prompt (0/20) and the hardened one (0/20),
+  with no truncation involved at all.
+
+The template remains the right Phase 8 control — it is the only reproducible backend — but it
+is no longer accurate to call it the strongest backend tested.
 
 ---
 

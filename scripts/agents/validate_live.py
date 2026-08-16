@@ -129,6 +129,8 @@ def run_one(query, provider: str) -> dict:
         "retries": usage["retries"],
         # Truncated output is not an error but is never a valid briefing; a
         # severed number and a fabricated one must not be counted alike.
+        # Absent in runs made before this instrumentation existed (baseline,
+        # guardrail_fix), where a 0 means "not measured", not "none occurred".
         "truncated_calls": usage.get("truncated_calls", 0),
         "thinking_tokens": usage.get("thinking_tokens", 0),
         "guardrail_under_test": query.guardrail_under_test,

@@ -30,7 +30,11 @@ AGENT_RESPONSES_JSON = WEB_LAYERS_DIR / "agent_responses.json"
 # regardless of which backend produced the words.
 LLM_BACKEND = os.environ.get("HEATAGENT_LLM_BACKEND", "auto")   # auto|template|anthropic
 ANTHROPIC_MODEL = os.environ.get("HEATAGENT_MODEL", "claude-sonnet-4-5")
-LLM_MAX_TOKENS = 1400
+# 1400 is what every Phase 7.1 measured condition ran at; overridable so the
+# truncation confound can be tested without editing code. Kimi hit this cap on
+# 81% of its calls and had briefings cut mid-sentence, so its results are
+# measured on partly severed text. See PHASE7_1_REPORT §5.
+LLM_MAX_TOKENS = int(os.environ.get("HEATAGENT_MAX_TOKENS", "1400"))
 LLM_TEMPERATURE = 0.0    # determinism matters more than variety here
 
 
