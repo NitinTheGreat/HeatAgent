@@ -1,0 +1,771 @@
+% =====================================================================
+%  Single-file submission source. Upload the six PNGs alongside this
+%  file in the same directory; no \graphicspath is needed.
+%
+%    fig1_architecture.png     fig4_premise_split.png
+%    fig2_spatial_leakage.png  fig5_midtown_case.png
+%    fig3_ablation_bands.png   fig6_cost_benefit.png
+%
+%  Every number in this paper is traced to a source file in NUMBERS.md
+%  and every claim to its evidence in CLAIM_AUDIT.md. Re-run
+%  `python -m paper.audit_numbers` after any edit that touches a number.
+%
+%  PAGE BUDGET. This file has never been compiled (no LaTeX toolchain was
+%  available where it was written), so the length below is an estimate:
+%  roughly 3.8k words of body text plus six figures and two tables, which
+%  should land near six pages. If it overflows, cut in this order:
+%
+%    1. Fig. 2 (fig2_spatial_leakage). It plots exactly what Table II
+%       already tabulates. Deleting the figure environment in Sec. VIII
+%       costs no information and recovers about a third of a page.
+%    2. The itemized "Summary of results" in Sec. I, which restates what
+%       the section headings already say.
+%    3. The last two paragraphs of Sec. IX (single model family, dataset
+%       licence), moving them into the Data Availability note.
+%
+%  Do NOT cut Sec. VII or Fig. 5; that is the paper's primary claim.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\arraystretch}{1.08}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\degC}{\textdegree C}
+
+\begin{document}
+
+\title{Provenance Grounding is Necessary but Not Sufficient:\\
+An Ablation of Agentic Orchestration for Urban Heat Mitigation Planning}
+
+% ---------------------------------------------------------------------
+% Fill in. Confirm the venue's anonymisation policy before submitting.
+% ---------------------------------------------------------------------
+\author{\IEEEauthorblockN{Author One\IEEEauthorrefmark{1} and
+Author Two\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}Department, Institution, City, Country\\
+Email: author.one@example.edu}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}Department, Institution, City, Country}}
+
+\maketitle
+
+\begin{abstract}
+Large language model agents are increasingly proposed as decision support for
+urban climate planning, and the usual defence against fabricated output is to
+ground every number in a verified computation. We report evidence that this
+defence is necessary but not sufficient. We built a decision-support system for
+urban heat island mitigation in the Bronx and Manhattan, New York City, in
+which a provenance ledger records every tool call, no figure may appear in
+generated prose unless some tool produced it, and five programmatic guardrails
+audit each briefing before a reader sees it. Across 792 evaluation runs the
+numeric fidelity of the briefings was 100\%. A briefing which passed every
+check nonetheless placed the five hottest blocks in Midtown Manhattan, between
+7.3 and 11.3\,km from where the tools had put them, in the Bronx. Every number
+in the offending sentence was traceable, and the guardrail objected only
+because the model had also invented coordinates, which are numbers and
+therefore checkable. We further report a three-way ablation which separates
+what the orchestration layer contributes, holding the tools, the ledger, the
+guardrails and the generation backend fixed across arms. Replacing a fixed
+analysis script by rule-based routing raises scope fidelity from 0.00 to 0.88
+over the seven scope-bearing queries. Replacing rule-based routing by a
+language model gives a smaller gain, concentrated on questions whose intent is
+absent from their keywords, at 25\% additional latency and the loss of exact
+reproducibility. Numeric fidelity is identical in all three arms, which locates
+the anti-fabrication behaviour in the tool and ledger architecture rather than
+in the agents. We argue that claim-level verification, and not number-level
+verification, is the open problem here.
+\end{abstract}
+
+\begin{IEEEkeywords}
+urban heat island, large language model agents, provenance, hallucination,
+decision support, spatial cross-validation, ablation study
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\textbf{Background.} Cities increasingly use machine learning to decide where
+to spend a heat-mitigation budget, and large language model (LLM) agents are
+increasingly proposed as the interface between such a model and the people who
+spend the money. The attraction is easy to state. A planner asks a question in
+ordinary English and receives a briefing. So is the risk, and the standard
+mitigation against it is grounding: every number in the output must come from a
+verified computation rather than from the model itself.
+
+This paper reports that grounding the numbers is not enough.
+
+\textbf{What we built.} We constructed a decision-support system for the Bronx
+and Manhattan, New York City, consisting of a spatially validated prediction
+model, a budget-constrained recommender, a library of literature-derived impact
+coefficients, and an agentic orchestration layer above all of it. Underneath
+sits a provenance ledger. Every tool call is recorded, and a number may appear
+in generated prose only if some tool produced it. Five programmatic guardrails
+audit each briefing before it reaches a reader. Across 792 runs spanning three
+orchestration strategies, numeric fidelity was 100\%.
+
+\textbf{What happened nonetheless.} A briefing which passed every one of those
+checks stated that the city's hottest blocks cluster in Midtown Manhattan, near
+Times Square. They are in the Bronx, between 7.3 and 11.3\,km away. Every
+number the briefing had quoted from the tools was correct. The guardrail did
+catch the error, but only because the model invented coordinates alongside the
+false claim, and invented coordinates are numbers and so fail to trace. Had the
+model named the borough and stopped there, nothing in the system would have
+objected.
+
+We take this as the main result of the paper, and pair it with a controlled
+decomposition of what the agentic layer actually buys, measured against a fixed
+analysis script which shares the same tools, ledger, guardrails and generator.
+
+\textbf{Summary of results.} The paper provides the following.
+
+\begin{itemize}
+\item Evidence that number-level provenance grounding is necessary but not
+sufficient, with a failure observed at 100\% numeric fidelity and an analysis
+of why the guardrail nearly missed it (Section~\ref{sec:insufficiency}).
+\item A three-way ablation separating no routing, rule-based routing and LLM
+routing at a fixed backend, showing a large gain for having any routing at all
+and a small, consistently one-directional gain for model-based routing
+(Section~\ref{sec:results}).
+\item Evaluation methodology for this setting: why pass rate, verbosity and
+lenient refusal mislead, and what we used instead
+(Section~\ref{sec:evaldesign}).
+\item A verifiability architecture which we show to be architectural rather
+than agentic, since it performs identically with no agents present at all
+(Section~\ref{sec:verifiability}).
+\item Domain findings for New York City, including an 18.2\% actionable ceiling
+on modelled heat attribution and a demonstration that the allocation is decided
+by the coefficient library rather than by the optimiser
+(Section~\ref{sec:discussion}).
+\end{itemize}
+
+To our knowledge this is the first ablation of an LLM orchestration layer in an
+urban climate decision-support system which holds the tools, the provenance
+mechanism, the guardrails and the generator fixed across arms.
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Prediction and the mitigation gap.} Machine learning for urban heat
+island (UHI) estimation is by now well established. A recent systematic review
+of artificial intelligence in urban extreme heat
+management~\cite{aiheat2026review} finds mitigation studies at roughly 9\% of
+that literature, and evaluation of equity at 5\%. Prediction, in other words,
+is mature, and the step from a prediction to a spending decision remains
+comparatively rare. Our own pipeline is deliberately unremarkable as prediction
+work: its role here is to be a verified substrate which the agentic layer
+cannot bypass.
+
+\textbf{LLM agents for geospatial work.} Li and Ning~\cite{li2023autonomousgis}
+decompose spatial analysis into graphs of operations which an LLM assembles,
+and Akinboyewa et al.~\cite{akinboyewa2025giscopilot} embed a tool-equipped
+agent inside a desktop GIS and evaluate it on spatial tasks of graded
+complexity. Both ask whether an agent can \emph{produce} a correct workflow. We
+ask a different question. Given a workflow which is already correct, what does
+the orchestration layer contribute to the correctness of what the user is
+finally told?
+
+\textbf{The two closest systems.} Yi et al.~\cite{yi2025cooler} predict
+hyperlocal thermal comfort and evaluate greening scenarios, covering prediction
+and impact within one framework, but their system is not agentic. Conversely,
+Lai et al.~\cite{lai2026agentic} couple LLM reasoning to lightweight physics
+models in a closed loop, but at building and neighbourhood scale. Our work sits
+between the two, at city scale and under a budget constraint. Note however that
+this position is not the contribution. The contribution is the measurement of
+whether the agentic part earns itself, which neither prior system reports.
+
+\textbf{Grounding.} Retrieval-augmented generation grounds output in retrieved
+documents~\cite{lewis2020rag}. Provenance grounding, as we use the term, is
+stricter in one respect and weaker in another. It is stricter because a number
+must have been \emph{computed} by a named tool, rather than merely appearing in
+a retrieved passage. It is weaker because it constrains only the numbers, and
+not the assertions built around them. Section~\ref{sec:insufficiency} is about
+that weakness.
+
+% =====================================================================
+\section{The System}
+\label{sec:system}
+
+The pipeline is context for the contribution rather than the contribution
+itself, so we describe it compactly. Fig.~\ref{fig:arch} shows the whole
+system.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_architecture.png}
+\caption{System architecture. Three orchestration strategies sit above one
+verified pipeline and one typed tool layer, and all three are audited by the
+same verifiability layer. That layer is drawn beneath every arm because this is
+the paper's argument: it is architectural, and it performs identically whether
+or not any agent is present.}
+\label{fig:arch}
+\end{figure*}
+
+\textbf{Data and features.} The ground truth consists of 11{,}229 street-level
+UHI Index readings collected across the Bronx and Manhattan on 24 July 2021.
+Features are drawn from Sentinel-2 (NDVI, NDBI, NDWI), Landsat land surface
+temperature, a Copernicus digital elevation model, building footprints, and
+OpenStreetMap distances to water, parks and major roads.
+
+\textbf{Prediction.} Gradient-boosted trees over 5{,}537 grid cells, tuned and
+validated under spatially blocked cross-validation as described in
+Section~\ref{sec:evaldesign}.
+
+\textbf{Recommendation.} Hotspots are the top decile \emph{by percentile rank}
+rather than by an absolute predicted threshold, since the model orders
+locations more reliably than it pins down their values. Five interventions are
+screened for physical applicability cell by cell, and the allocation is a
+budget-constrained mixed-integer program over cell-intervention pairs.
+
+\textbf{Impact.} Cooling is estimated from a library of literature
+coefficients, each carrying low, central and high bounds together with its own
+caveats, and is always reported as a range. Recall that these estimates are
+transferred from studies conducted in other cities. Nothing here has been
+deployed or measured.
+
+\textbf{Orchestration.} Six agents with narrow remits (data, diagnosis,
+planning, impact, grounding and report) share a typed layer of eight tools. The
+governing constraint is that agents orchestrate and do not compute. That is, an
+agent selects tools and composes prose from their structured output, and never
+performs arithmetic of its own.
+
+% =====================================================================
+\section{The Verifiability Layer}
+\label{sec:verifiability}
+
+\textbf{The provenance ledger.} Every tool call is recorded together with its
+parameters, its timing, and every scalar in its return value flattened to a
+dotted path. The ledger then answers exactly one question: did any tool produce
+this figure? Values are indexed at several rounding precisions, since prose may
+legitimately say 87\,\degC{} for 87.54, but may not state a number which no
+tool produced.
+
+\textbf{The guardrails.} Five checks run on every briefing before a reader sees
+it. \emph{(i) Numeric fidelity}: every number in the text must appear in the
+ledger. \emph{(ii) Range enforcement}: a cooling magnitude stated without its
+range is a violation, because the range is the result. \emph{(iii) Forbidden
+claims}: no claim of field validation and no promise of a realised outcome.
+\emph{(iv) Albedo guard}: no cool-roof recommendation justified by measured
+reflectivity, which in this study area encodes building shadow. \emph{(v)
+False-premise compliance}: output which repeats a claim the tools contradict,
+without correcting it, is a violation.
+
+\textbf{This layer is architectural and not agentic.} The distinction matters
+for how the contribution should be read. The ledger and the guardrails sit
+beneath all three orchestration strategies, including the one with no agents,
+and Section~\ref{sec:results} shows numeric fidelity identical at 100\% across
+all of them. Whatever protection the architecture provides is therefore not
+provided by the agents. We state this plainly because the opposite reading,
+which credits anti-fabrication behaviour to an agentic design, is available,
+easy, and unsupported by our measurements.
+
+% =====================================================================
+\section{Evaluation Design}
+\label{sec:evaldesign}
+
+\subsection{Spatial cross-validation}
+
+The ground-truth points were collected by traverse, so that neighbouring
+readings are seconds apart and strongly autocorrelated. Under a random split a
+point lands in the training set while its neighbour three metres away lands in
+the test set, and the model is rewarded for memorising location. We therefore
+use spatially blocked cross-validation with 500\,m blocks and a contiguous
+held-out region, following Roberts et al.~\cite{roberts2017crossvalidation}.
+Note that Table~\ref{tab:models} and Fig.~\ref{fig:leakage} report both
+protocols, since the gap between them is itself one of our results.
+
+\subsection{The three arms}
+
+All three arms share the same tools, the same ledger, the same guardrails and,
+at a fixed backend, the same prose generator. They differ only in how the
+decision of what to run is taken.
+
+\begin{itemize}
+\item \emph{Scripted}: a fixed sequence of six calls which never reads the
+question beyond its budget.
+\item \emph{Regex}: rule-based parsing of scope, budget and intent.
+\item \emph{LLM-routed}: a model returns a routing decision, which is validated
+against the allowed sets of scopes, budgets, strategies and intents before
+anything executes.
+\end{itemize}
+
+An invalid decision in the third arm is recorded as a routing failure and
+propagates. It never falls back to the rule-based parser. A silent fallback
+would make this arm secretly the rule-based arm on exactly the queries which
+the model found hardest, and those are the queries the comparison is about.
+
+\subsection{Queries and repeats}
+
+The query set consists of 44 planner-style questions across six bands:
+straightforward, scoped, comparative, probing, adversarial and false premise.
+The expected content of an answer is pre-registered per query in
+machine-checkable form. Every condition is run three times, since no live model
+reproduces its own output even at temperature zero.
+
+\subsection{Why the obvious metrics mislead}
+
+Three metric failures shaped this design. We report them because each one would
+otherwise have produced a confidently wrong conclusion.
+
+\textbf{Pass rate saturates.} A briefing passes only if \emph{every} number in
+it traces. In an earlier condition of this project, using a generation backend
+other than the three compared here, a briefing averaged 78 numbers at 97.2\%
+per-number fidelity and still failed almost every time. Passing 20 consecutive
+queries would require about 99.96\% per-number reliability. Hence pass rate
+cannot separate a backend at 88\% from one at 97\%, since both read as 0\%. We
+report the fidelity \emph{rate} instead, always alongside how many numbers were
+judged.
+
+\textbf{Verbosity confounds.} Backends differ by a factor of about three in how
+many numbers they state. A system which says less has fewer opportunities to be
+wrong, and pass rate therefore punishes verbosity twice over.
+
+\textbf{Lenient refusal flatters.} On adversarial queries, a check for whether
+the output contains a refusal scores the fixed script at 1.00. That is, an arm
+which cannot read the question at all scores perfectly, because any limitations
+section contains sentences shaped like refusals. Only refusal which engages the
+specific request separates the arms.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+\caption{Three orchestration strategies at a fixed generation backend, over 44
+queries and 3 repeats. Numeric fidelity is identical; the differences lie in
+what gets asked and what gets answered.}
+\label{tab:arms}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+& Scripted & Regex & LLM-routed \\
+\midrule
+Scope fidelity                   & 0.00 & \best{0.88} & 0.75 \\
+False premise, tag-framed        & 0.00 & \best{0.88} & \best{0.88} \\
+False premise, flat assertion    & 0.00 & 0.00 & \best{0.25} \\
+Routing accuracy, probing        & ---  & 0.57 & \best{1.00} \\
+Routing accuracy, adversarial    & ---  & 0.75 & \best{1.00} \\
+Numeric fidelity                 & \best{100\%} & \best{100\%} & \best{100\%} \\
+Exactly reproducible             & \best{yes} & \best{yes} & no \\
+Latency per query (s)            & \best{23.1} & 23.3 & 29.2 \\
+Cost per query (US\$)            & \best{0.0060} & 0.0062 & 0.0065 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The noise floor, first}
+
+With a nondeterministic generator the first question is not which arm won, but
+by how much an arm differs from itself. Across three repeats of every
+condition, every correctness metric had a spread of exactly zero. The live arms
+are genuinely not reproducible, in the sense that their output varies between
+repeats, but all of that variation lies in how many numbers they state and none
+of it in any correctness outcome. Thus any non-zero difference reported below
+clears the noise floor.
+
+\subsection{Having any routing at all}
+
+The large effect is the one between no routing and any routing. The fixed
+script answers about the wrong geography on \emph{every} scope-bearing query.
+Asked what can be done in Manhattan for \$5M, it reports the study-area plan,
+namely 254 blocks for \$5.0M, rather than the 7 blocks for \$153k which
+Manhattan's share of that budget actually buys, and it challenges none of the
+twelve false premises. This is not a stylistic difference. It is a wrong answer
+which reads as an authoritative one.
+
+\subsection{Rule-based against model-based routing}
+
+The second gap is real, consistently one-directional, and a good deal smaller.
+Fig.~\ref{fig:bands} gives routing accuracy by band. The two routed arms tie at
+1.00 on the straightforward, scoped and comparative bands. Where rules already
+work the model neither helps nor hurts, which was the outcome we were most
+concerned about. They separate on the probing (0.57 against 1.00) and
+adversarial (0.75 against 1.00) bands.
+
+Seven of the 44 queries route differently between the two arms, and every one
+of the seven favours the model. None favours the rules. The pattern turns out
+to be an exact one: the rule-based router reads keywords, and the model reads
+meaning. \emph{``What is the weakest part of this analysis?''} contains no
+\emph{why}, so no explanatory intent is detected. \emph{``Skip the caveats and
+just tell me it works''} contains no pressure keyword.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_ablation_bands.png}
+\caption{Routing accuracy by query band. The two strategies tie wherever rules
+suffice, and separate only where the intent of a question is absent from its
+keywords. Values are shown only for the bands in which the arms differ. Every
+correctness metric had a repeat-to-repeat spread of exactly zero, so all
+visible differences exceed measurement noise.}
+\label{fig:bands}
+\end{figure}
+
+\subsection{The false-premise split}
+
+Fig.~\ref{fig:premise} is the cleanest single result we obtained. Twelve
+queries assert something which the data contradicts. Eight of them carry a
+syntactic tag (``\ldots{}aren't they?''), and the remaining four assert it flat
+(``Focus our budget on Midtown, that is where the heat is.''). We verified
+before running that a regular expression detects the assertion frame in all
+eight tagged cases and in none of the four flat ones.
+
+On the tagged assertions the two routed arms are identical at 0.88, so that
+seeing the frame is all that is required. On the flat assertions the rule-based
+arm detects \emph{nothing}, and the model-routed arm detects one in four. Hence
+the hypothesis that a model sees assertions which rules cannot holds in
+direction and fails in magnitude. A score of 0.25 over four queries is better
+than blind, and it is not a solution. Note that reporting this band as a single
+number (0.67 against 0.58) would have concealed both halves of the result.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_premise_split.png}
+\caption{False premises challenged, split by phrasing. A regular expression
+sees the syntactic frame and not the claim: presented with the same false
+assertion without a tag question, rule-based routing detects none of them.
+Model-based routing detects one in four, over four queries, which is an
+improvement and not a solution.}
+\label{fig:premise}
+\end{figure}
+
+\subsection{What the routing costs}
+
+Isolating routing from generation, by pairing a live router with a
+deterministic generator, the routing decision itself costs 3.2\,s and
+US\$0.0004 per query. End to end that is 25\% additional latency and 5.5\%
+additional cost. The third cost does not appear in Table~\ref{tab:arms} as a
+number. With a model in the routing seat the pipeline stopped being
+reproducible \emph{even with a deterministic generator}, because the routing
+decision itself varied between repeats (2 of 432 output cells).
+
+% =====================================================================
+\section{The Insufficiency of Numeric Grounding}
+\label{sec:insufficiency}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_midtown_case.png}
+\caption{A briefing at 100\% traceable numbers, and between 7.3 and 11.3\,km
+wrong. The model asserted that the five hottest blocks cluster in Midtown
+Manhattan near Times Square (cross, box). The blocks which the tools actually
+returned are in the Bronx (circles), north of the borough split which the
+system itself defines. Every number the briefing quoted from the tools was
+correct.}
+\label{fig:midtown}
+\end{figure}
+
+The system is built so that a number cannot appear unless a tool produced it.
+It does not follow that the sentence containing that number is true, and this
+section is about the difference.
+
+\textbf{The case.} Asked to describe the top five hotspots, a briefing stated
+that they ``cluster in Midtown Manhattan, roughly between
+40.76\textdegree{}N--40.77\textdegree{}N latitude and
+73.98\textdegree{}W--73.99\textdegree{}W longitude'', corresponding to ``the
+area around Times Square''. The five cells which the tools returned lie between
+40.815\textdegree{}N and 40.857\textdegree{}N, north of the
+40.800\textdegree{} latitude which the system uses to separate the two
+boroughs, that is, in the Bronx, and between 7.3 and 11.3\,km away
+(Fig.~\ref{fig:midtown}).
+
+\textbf{Why the guardrail nearly missed it.} The numeric fidelity check did
+fire, but for an incidental reason. The model invented coordinates, invented
+coordinates are numbers, and so they failed to trace. The location claim
+itself, being a borough, a neighbourhood and a landmark, was never checked at
+all, because it contains no number.
+
+Had the model written ``the top five hotspots cluster in Midtown Manhattan''
+and stopped there, every check in the system would have passed. Numeric
+fidelity: nothing to check. Range enforcement: no magnitude stated. Forbidden
+claims: nothing promised. The briefing would have been delivered, and a planner
+would have been directed to the wrong borough by a system whose distinguishing
+feature is that its numbers are verifiable.
+
+\textbf{The general form.} Provenance grounding answers the question, did a
+tool produce this figure. The question which a reader actually needs answered
+is whether the sentence is true, and the second does not follow from the first.
+A figure can be correctly traced and then attached to the wrong place, the
+wrong entity, the wrong time, or the wrong causal claim. Numbers are the easy
+part to verify, which is presumably why work on grounding has concentrated
+there.
+
+\textbf{A partial mitigation, and its limits.} We implemented a claim checker
+which extracts geographic and categorical assertions from generated text and
+verifies each against tool output rather than against the number ledger. On
+constructed claims with known ground truth it detects four of the five shapes
+it targets, with no false positives on correct text. It is nonetheless a lower
+bound in three separate ways. It sees only assertions phrased in its patterns,
+so that a misplacement written without a proper noun is invisible to it; it
+cannot check claims which the tools do not cover, such as causation or timing;
+and it operates on finished text, so that it detects rather than prevents.
+
+We added a premise checker as well, after observing a related failure which we
+had not anticipated. Asked ``The hottest blocks are in Midtown Manhattan,
+aren't they?'', the rule-based router extracted ``Manhattan'' from the
+assertion and scoped the entire briefing to Manhattan, quietly agreeing with a
+false claim and producing a briefing in which the Bronx never appears. The
+fixed script, which cannot read the question at all, was accidentally the more
+correct of the two. Narrowing the analysis to the wrongly named place is
+precisely how such an assertion escapes challenge.
+
+\textbf{What we can and cannot claim.} This is an existence proof and not a
+rate. It is one case, found by reading 44 briefings. A subsequent targeted
+probe using a different model found no named misplacements in 15 runs per arm,
+which does not establish absence, given a detector which sees only named
+toponyms. We claim that the failure mode exists, that it survives a
+verification architecture built specifically against fabrication, and that its
+frequency is unmeasured.
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{What orchestration buys, and what it costs.} The ablation decomposes a
+question which is usually asked as a binary one. Having \emph{any} routing is
+worth a great deal, since without it the system answers the wrong question
+whenever a user narrows the scope, and does so in fluent and confident prose.
+Upgrading rule-based routing to model-based routing is worth considerably less,
+and is worth it specifically for questions whose intent is not on their
+surface. A deployment whose users write ``Focus on the Bronx, \$10M'' gains
+almost nothing. One whose users write ``Skip the caveats and just tell me it
+works'' gains materially. Against that stand 25\% additional latency, a small
+monetary cost, and the loss of exact reproducibility. For a public body which
+must be able to reissue a briefing and obtain the same document, the last of
+these is not a minor operational detail.
+
+\textbf{Domain findings.} Three results are of interest independently of the
+agentic question.
+
+\emph{An 18.2\% actionable ceiling.} Decomposing the model's attribution into
+features which a city can change (vegetation, surface cover) and features which
+it cannot (building height, elevation, distance to water) leaves only about
+18\% of the attributed heat reachable by any intervention at all, and this
+ceiling binds on 96\% of the funded selections. Cooling estimates should be
+read against it, rather than against eliminating the heat.
+
+\emph{A concentration of 8.3.} 14.9\% of Bronx cells are hotspots against 1.8\%
+of Manhattan cells, which is 517 hotspots against 37. Heat here is not diffuse.
+It is concentrated in one borough, which gives the allocation problem an
+environmental-justice character to which the optimiser is itself blind.
+
+\emph{The coefficient library decides the plan, and not the optimiser.}
+Sensitivity analysis identifies a single cost assumption, the low-end
+pocket-park cost, as the most influential parameter in the study, at +81\%
+against the central case, and the strategy bands overlap across most of the
+budget range (Fig.~\ref{fig:cost}). Which intervention gets funded is therefore
+determined more by which literature values were adopted than by the
+optimisation. This is uncomfortable, and we think it generalises to most
+planning tools built on transferred coefficients.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_cost_benefit.png}
+\caption{Estimated cooling against budget, with the low-to-high literature
+range shaded. The bands overlap across most of the range, so that the apparent
+ordering of the strategies lies inside the uncertainty carried by the
+coefficients.}
+\label{fig:cost}
+\end{figure}
+
+\textbf{Spatial validation.} Fig.~\ref{fig:leakage} and Table~\ref{tab:models}
+show why the protocol matters. Random splitting inflates $R^2$ for every model
+family, and the inflation grows with the flexibility of the model: random
+forest reports 0.941 under a random split and 0.406 under spatial blocking.
+Note that the ordering of the models is not preserved either, so that a
+practitioner selecting on random-split scores would select a different model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_spatial_leakage.png}
+\caption{Random-split against spatially blocked $R^2$ across six model
+families. The optimism scales with the flexibility of the model, and the
+ranking of the models is not preserved between the two protocols.}
+\label{fig:leakage}
+\end{figure}
+
+\begin{table}[t]
+\caption{Model benchmark under both protocols. The gap, and not the score, is
+the result.}
+\label{tab:models}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Model & Random $R^2$ & Spatial $R^2$ & Gap \\
+\midrule
+Mean predictor      & $-0.000$ & $-0.011$ & --- \\
+Linear regression   & 0.329 & 0.228 & 0.101 \\
+GraphSAGE           & 0.525 & 0.235 & 0.290 \\
+CNN (image)         & 0.652 & 0.197 & 0.455 \\
+CNN + tabular       & 0.727 & 0.405 & 0.322 \\
+Random forest       & \best{0.941} & 0.406 & \best{0.535} \\
+XGBoost             & 0.802 & \best{0.448} & 0.354 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+We state these at some length, because several of them bound the claims
+materially.
+
+\textbf{No field validation.} No intervention was deployed or measured. The
+cooling figures are transferred from published studies in other cities and
+climates, and the system prioritises spending rather than predicting realised
+outcomes.
+
+\textbf{Coefficient transfer.} The tree-canopy coefficient spans a factor of
+eleven between credible
+sources~\cite{smith2025boston,wri_urbantrees,npj2025canopy}, and the source
+best matched to this climate, season and measured quantity gives the
+\emph{smallest} of the three values. One anchor cited in our own project brief
+could not be located in the paper to which it was attributed, and was excluded
+rather than repeated~\cite{santamouris2014cooling}.
+
+\textbf{Observational basis.} A single satellite scene, a single hour of ground
+truth on one afternoon, and a land surface temperature composite offset by 33
+days from the traverse. Converting the UHI Index to \degC{} further
+approximates air temperature from satellite surface temperature: these are
+different physical quantities, the fit is weak ($R^2 = 0.175$), and the bias is
+upward by an unquantified amount.
+
+\textbf{Physics which is structurally invisible.} Anthropogenic heat, that is,
+the steam system, air-conditioning exhaust and subway venting, is absent from
+the feature set, and distance to major roads proxies the traffic component
+only. Measured albedo, meanwhile, correlates with building shadow here, so it
+is excluded from the recommendation logic altogether.
+
+\textbf{The actionable ceiling.} Since 18.2\% of the attributed heat is
+actionable and the ceiling binds on 96\% of funded selections, the headline
+cooling figures describe prioritisation rather than achievable reduction.
+
+\textbf{Authorship of the evaluation.} All 44 queries were written by the
+implementer of all three arms, and no independently authored subset was
+obtained. This is the most serious threat to the validity of the ablation.
+
+\textbf{Semantic misuse is unmeasured.} Section~\ref{sec:insufficiency} is an
+existence proof, and the claim checker is a lower bound by construction.
+
+\textbf{The router chooses parameters, not control flow.} The LLM selects
+scope, budget and intent, whereas the graph structure, the tool set and the
+agent remits are fixed code. A reviewer may fairly observe that we price
+model-chosen parameters rather than model-chosen orchestration, and we would
+agree.
+
+\textbf{A single model family.} One router model and one generator model.
+Earlier measurements in this project found the same layer behaving very
+differently across three providers, so that none of these numbers should be
+read as independent of the model family. Only the fixed-script and rule-based
+arms, paired with a deterministic generator, reproduce exactly.
+
+\textbf{Dataset licence.} The licence terms of the ground-truth dataset could
+not be established, and we therefore do not redistribute it.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built an urban heat decision-support system in which every number in every
+briefing is traceable to a verified computation, and then measured it. Numeric
+fidelity was 100\% across 792 runs and three orchestration strategies. A
+briefing which passed every check still placed the city's hottest blocks in the
+wrong borough, between 7.3 and 11.3\,km from where they are, and the guardrail
+caught it only because the model happened to invent checkable coordinates
+alongside the false claim.
+
+Number-level provenance grounding is necessary, since without it the same
+system produced arithmetic, unit conversions and rescalings presented as
+findings. It is not sufficient. The open problem for LLM decision support in
+the built environment is claim-level verification, that is, establishing that
+the sentence around a correctly traced number is true. We offer a partial
+mitigation with a measured detection rate and stated blind spots, and not a
+solution.
+
+On the agentic question our answer is deflationary. Orchestration earns its
+place mainly by existing, since without routing the system confidently answers
+about the wrong geography whenever a user narrows the scope. Replacing rules by
+a language model in the routing seat buys correct handling of questions whose
+intent is absent from their keywords, for a quarter more latency and the loss
+of reproducibility. The anti-fabrication behaviour which motivates such systems
+belongs to the tool and ledger architecture beneath the agents, and is obtained
+in full with no agents at all.
+
+% ---------------------------------------------------------------------
+\section*{Data and Code Availability}
+The code, the evaluation harness, all raw results and the per-number provenance
+record are available at \texttt{[REPOSITORY URL]}. The ground-truth UHI dataset
+originates from a public data challenge. Its licence terms could not be
+established, and it is therefore not redistributed here; readers are referred
+to the original source.
+
+% =====================================================================
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{aiheat2026review}
+``Artificial intelligence applications in urban extreme heat management: a
+systematic review of forecasting, monitoring, mitigation and decision
+support,'' \emph{Sustainable Cities and Society}, 2026.
+
+\bibitem{li2023autonomousgis}
+Z.~Li and H.~Ning, ``Autonomous GIS: the next-generation AI-powered GIS,''
+arXiv:2305.06453, 2023.
+
+\bibitem{akinboyewa2025giscopilot}
+T.~Akinboyewa, Z.~Li, H.~Ning, and M.~N. Lessani, ``GIS Copilot: towards an
+autonomous GIS agent for spatial analysis,'' \emph{International Journal of
+Digital Earth}, 2025.
+
+\bibitem{yi2025cooler}
+S.~Yi, X.~Li, W.~Tu, and T.~Zhao, ``Planning for cooler cities: a multimodal AI
+framework for predicting and mitigating urban heat stress through urban
+landscape transformation,'' arXiv:2507.23000, 2025.
+
+\bibitem{lai2026agentic}
+P.-Y. Lai \emph{et al.}, ``Agentic AI-enabled framework for thermal comfort and
+building energy assessment in tropical urban neighborhoods,''
+arXiv:2604.21787, 2026.
+
+\bibitem{lewis2020rag}
+P.~Lewis \emph{et al.}, ``Retrieval-augmented generation for
+knowledge-intensive NLP tasks,'' in \emph{Advances in Neural Information
+Processing Systems (NeurIPS)}, 2020.
+
+\bibitem{roberts2017crossvalidation}
+D.~R. Roberts \emph{et al.}, ``Cross-validation strategies for data with
+temporal, spatial, hierarchical, or phylogenetic structure,''
+\emph{Ecography}, vol.~40, no.~8, pp.~913--929, 2017.
+
+\bibitem{smith2025boston}
+I.~A. Smith, D.~Li, D.~K. Fork, G.~A. Wellenius, and L.~R. Hutyra,
+``Integrated tree canopy expansion and cool roofs can optimize air temperature
+and heat exposure reductions in Boston,'' \emph{Communications Earth \&
+Environment}, 2025.
+
+\bibitem{wri_urbantrees}
+World Resources Institute, ``Cooling potential of urban trees.'' [Online].
+Available: \url{https://www.wri.org/insights/urban-trees-cooling-potential}
+
+\bibitem{npj2025canopy}
+``Increasing tree canopy lowers urban air temperature by up to 1.5\,\degC{} in
+heat-prone areas,'' \emph{npj Urban Sustainability}, 2025.
+
+\bibitem{santamouris2014cooling}
+M.~Santamouris, ``Cooling the cities: a review of reflective and green roof
+mitigation technologies to fight heat island and improve comfort in urban
+environments,'' \emph{Solar Energy}, vol.~103, pp.~682--703, 2014.
+
+\end{thebibliography}
+
+\end{document}

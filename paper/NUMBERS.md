@@ -120,6 +120,7 @@ Largest optimism gap: random forest, **0.941 → 0.406 (−0.535)**.
 | Index→°C conversion | 66.65 °C per index unit, R² = 0.175 | `docs/impact_results.json: conversion` |
 | Tree coefficient spread | ×11 (0.07 / 0.3 / 0.8) | `docs/coefficients_table.md` |
 | Most influential assumption | `cost_pocket_park_low` | `docs/sensitivity.png`, Phase 6 |
+| — its effect on total cooling | +81% vs the central case | `docs/PHASE6_REPORT.md` sensitivity table; `docs/sensitivity_results.json: most_influential` |
 
 **On the "8×" concentration.** It is the ratio of *per-cell hotspot rates* — 14.9% of Bronx
 cells against 1.8% of Manhattan cells, **8.3×**. The ratio of raw counts is different (517/37 =

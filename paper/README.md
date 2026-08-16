@@ -71,3 +71,30 @@ pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 **The dataset licence is unresolved** and has been since Phase 1. The mirror states no licence;
 a second-hand Apache 2.0 mention was never verified. This is a submission blocker, not a
 formality — see `CHECKLIST.md`.
+
+
+---
+
+## The submission source
+
+`heatagent_isc2.tex` is the single self-contained file to submit. It embeds the
+bibliography and refers to the six figures by flat filename, so the whole
+submission is that file plus the six PNGs sitting beside it in `paper/`. Upload
+all seven to Overleaf and it compiles as-is.
+
+The prose was rewritten to match the register of the group's own published
+work: run-in bold paragraph headers, no em-dashes, no contractions, plain
+first-person plural, and every result stated together with the condition or
+sample size it holds under. `sections/*.tex` is the earlier split draft and is
+superseded.
+
+Two properties are enforced mechanically rather than by eye:
+
+```bash
+python -m paper.audit_numbers   # every numeric literal traces to NUMBERS.md
+python -m paper.figures.build_figures   # figures regenerate from docs/
+```
+
+The paper has still never been compiled here, so the page count is an estimate.
+The header of the .tex carries an ordered list of what to cut first if it
+overflows six pages.

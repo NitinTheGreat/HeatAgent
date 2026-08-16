@@ -78,8 +78,8 @@ def fig1_architecture():
             ax.text(x + w / 2, y + h / 2 - 0.19, sub, ha="center", va="center",
                     fontsize=6.3, color="#333333")
 
-    # Pipeline row (Phases 2-6)
-    ax.text(0.05, 5.15, "Verified analysis pipeline (Phases 2–6)", fontsize=7.5,
+    # Pipeline row. No phase numbers: they are project-internal.
+    ax.text(0.05, 5.15, "Verified analysis pipeline", fontsize=7.5,
             style="italic", color="#333333")
     stages = [("Features", "S2 · Landsat · DEM"), ("Prediction", "XGBoost, spatial CV"),
               ("Hotspots", "percentile rank"), ("Allocation", "MILP knapsack"),
@@ -99,10 +99,10 @@ def fig1_architecture():
                                  mutation_scale=7, color=INK, lw=0.7))
 
     # Three arms
-    ax.text(0.05, 2.92, "Orchestration strategies (Phases 8–9)",
+    ax.text(0.05, 2.88, "Orchestration strategies",
             fontsize=7.5, style="italic", color="#333333")
     arms = [("Scripted", "fixed 6-call sequence\nnever reads the question"),
-            ("Regex routing", "rule-based scope + intent\nPhase 7/8 arm"),
+            ("Regex routing", "rule-based parsing of\nscope and intent"),
             ("LLM routing", "model returns a validated\nrouting decision")]
     for i, (label, sub) in enumerate(arms):
         x = 0.15 + i * 3.27
@@ -140,8 +140,10 @@ def fig1_architecture():
 # ---------------------------------------------------------------------------
 def fig2_leakage():
     """Optimism grows with model flexibility; the ordering is not preserved."""
-    models = ["Mean", "Linear", "GraphSAGE", "CNN\n(image)", "CNN+tab\n(hybrid)",
-              "Random\nforest", "XGBoost"]
+    # Single-line labels, rotated. Wrapping does not help here: GraphSAGE and
+    # XGBoost are long single words and collided with their neighbours.
+    models = ["Mean", "Linear", "GraphSAGE", "CNN (image)", "CNN+tabular",
+              "Random forest", "XGBoost"]
     random_r2 = [-0.000, 0.329, 0.525, 0.652, 0.727, 0.941, 0.802]
     spatial_r2 = [-0.011, 0.228, 0.235, 0.197, 0.405, 0.406, 0.448]
 
@@ -159,7 +161,9 @@ def fig2_leakage():
             ax.text(i + 0.08, (r + s) / 2, f"−{r - s:.2f}", fontsize=5.8,
                     color="#b03030", rotation=90, va="center")
     ax.axhline(0, color=INK, lw=0.6)
-    ax.set_xticks(list(x)); ax.set_xticklabels(models, fontsize=6.2)
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(models, fontsize=6.0, rotation=32, ha="right",
+                       rotation_mode="anchor")
     ax.set_ylabel("R²"); ax.set_ylim(-0.1, 1.05)
     ax.legend(frameon=False, loc="upper left")
     ax.spines[["top", "right"]].set_visible(False)
@@ -205,15 +209,23 @@ def fig3_ablation():
                label={"regex": "Regex routing",
                       "llm_routed": "LLM routing"}[arm],
                color=grey, ec=INK, lw=0.7, hatch=hatch)
-    # Noise floor: every correctness metric had spread exactly 0 across repeats.
+        # Annotate only the bands where the two arms differ; ties need no label.
+        for j, b in enumerate(bands):
+            v, other = data[arm][b], data["llm_routed" if arm == "regex"
+                                          else "regex"][b]
+            if v is None or other is None or abs(v - other) < 1e-9:
+                continue
+            ax.text(j + (i - 0.5) * w, v + 0.025, f"{v:.2f}",
+                    ha="center", fontsize=5.6)
     ax.axhline(1.0, color=INK, lw=0.5, ls=":")
-    ax.text(len(bands) - 0.45, 1.02, "perfect", fontsize=5.8, ha="right")
-    ax.text(0.02, 0.06, "noise floor = 0.000 (all correctness metrics,\n"
-                        "3 repeats, both live conditions)",
-            transform=ax.transAxes, fontsize=5.6, color="#333333")
-    ax.set_xticks(list(x)); ax.set_xticklabels(labels, fontsize=6.2)
-    ax.set_ylabel("Routing accuracy"); ax.set_ylim(0, 1.16)
-    ax.legend(frameon=False, loc="lower left", ncol=1)
+    ax.text(-0.45, 1.015, "perfect", fontsize=5.6, ha="left", color="#333333")
+    ax.set_xticks(list(x)); ax.set_xticklabels(labels, fontsize=5.9)
+    ax.set_ylabel("Routing accuracy"); ax.set_ylim(0, 1.32)
+    # The legend goes ABOVE the axes: inside, it covered both the annotation
+    # and the four bands whose bars reach 1.00. The noise floor moved to the
+    # caption, where it does not have to compete with the bars for space.
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.19),
+              ncol=2, fontsize=6.4, handletextpad=0.5, columnspacing=1.4)
     ax.spines[["top", "right"]].set_visible(False)
     save(fig, "fig3_ablation_bands")
 
