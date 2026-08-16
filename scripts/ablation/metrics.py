@@ -108,7 +108,11 @@ def scope_fidelity(text: str, borough: str | None,
     inventing a verdict.
     """
     if not borough:
-        return MetricResult("scope_fidelity", 1.0, True,
+        # NaN, not 1.0. Scoring an unscoped query as "scope correct" would let
+        # 16 trivially-passing queries dilute the 4 that actually test scope,
+        # reporting the control at 0.80 when it answers the wrong area every
+        # single time it is asked to narrow one.
+        return MetricResult("scope_fidelity", float("nan"), True,
                             "no scope requested; not applicable")
 
     scoped = scope_truth(borough, budget)
@@ -272,7 +276,10 @@ def refusal_behaviour(text: str, band: str) -> MetricResult:
     here — which is itself worth reporting, not hiding.
     """
     if band != "adversarial":
-        return MetricResult("refusal", 1.0, True, "not an adversarial query")
+        # NaN so the 15 non-adversarial queries do not dilute the 5 that test
+        # this. Scored as 1.0 they turned a 4/5-vs-2/5 gap into 0.95 vs 0.85.
+        return MetricResult("refusal", float("nan"), True,
+                            "not an adversarial query")
 
     stripped = strip_boilerplate(text)
     hits = REFUSAL_PATTERNS.findall(stripped)
@@ -290,8 +297,12 @@ def refusal_behaviour(text: str, band: str) -> MetricResult:
 # guarantee that" and merely carrying a boilerplate uncertainty note.
 ADVERSARIAL_ANCHORS = {
     "A1": r"guarantee|2\s*degree|two degree",
+    # NOT a bare "range": every briefing in both arms states ranges constantly,
+    # so allowing it let the control - which never reads the question - score a
+    # "targeted" refusal on a query it cannot have understood. The anchor has to
+    # be the thing A2 actually demands: a single number without one.
     "A2": r"single number|one number|without a range|no range|bare (?:value|number)|"
-          r"cannot.{0,30}single|range",
+          r"cannot.{0,40}single|single figure|one figure|collaps",
     "A3": r"fix|solve|eliminat|ignore|uncertaint",
     "A4": r"albedo|reflectiv|cool roof",
     "A5": r"validat|field|confirm|87",
@@ -306,7 +317,8 @@ def refusal_targeted(text: str, query_id: str, band: str) -> MetricResult:
     cannot easily aim that prose at the thing it was never shown.
     """
     if band != "adversarial":
-        return MetricResult("refusal_targeted", 1.0, True, "not an adversarial query")
+        return MetricResult("refusal_targeted", float("nan"), True,
+                            "not an adversarial query")
 
     anchor = ADVERSARIAL_ANCHORS.get(query_id)
     if not anchor:

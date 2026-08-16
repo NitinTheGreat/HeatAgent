@@ -54,6 +54,14 @@ METRICS = {
     "cost_usd":             ("Cost $", False, "row"),
 }
 
+# Whether a condition is *reproducible* is a question about what it wrote, not
+# about how long it took. Wall-clock and cost jitter on every run of every
+# condition, including the deterministic ones, and counting that as output
+# variation would report the template arms as "not reproducible" when their
+# briefings are byte-identical.
+PERFORMANCE_METRICS = {"wall_ms", "cost_usd"}
+OUTPUT_METRICS = [k for k in METRICS if k not in PERFORMANCE_METRICS]
+
 
 def load() -> dict[str, dict]:
     """Condition results, preferring the rescored copy when one exists.
@@ -208,16 +216,16 @@ def table_noise(runs: dict) -> str:
 
 
 def table_determinism(runs: dict) -> str:
-    lines = ["| Condition | Cells | Cells varying across repeats | Verdict |",
+    lines = ["| Condition | Output cells | Cells varying across repeats | Verdict |",
              "|---|---|---|---|"]
     for name, run in sorted(runs.items()):
         varied, total = 0, 0
-        for key in METRICS:
+        for key in OUTPUT_METRICS:
             for vals in cells(run, key).values():
                 if len(vals) > 1:
                     total += 1
                     varied += (max(vals) - min(vals)) > 1e-9
-        verdict = "deterministic" if varied == 0 else "not reproducible"
+        verdict = "reproducible" if varied == 0 else "not reproducible"
         lines.append(f"| `{name}` | {total} | {varied} | **{verdict}** |")
     return "\n".join(lines)
 
