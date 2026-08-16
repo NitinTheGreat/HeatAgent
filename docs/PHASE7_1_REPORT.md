@@ -560,25 +560,33 @@ latency are unmeasured") is **closed**. The rest stand, and this phase adds seve
    every check. This is the largest remaining hole and no guardrail here addresses it.
 2. **One observed instance is not a rate.** The Manhattan hallucination was found by reading
    44 briefings, not by a systematic probe. The frequency of semantic error is unmeasured.
-3. **Output truncation is a live confound, and half-diagnosed.** Kimi hit the 1,400-token cap
-   on 81% of calls — that one is established from the call log. Gemini's sections also stop
-   mid-sentence, but a raised-cap probe did not reproduce it, so its cause is unknown.
-   `LLM_MAX_TOKENS` was deliberately not changed mid-study. Pass rates for both providers are
-   measured on partly truncated text, which makes their high fidelity easier to achieve than
-   it looks.
-4. **Pass rate is verbosity-confounded** (§5). Fidelity rate is the comparable metric.
-5. **Guardrails remain pattern-based.** Two false-positive classes were found *in this phase
+3. **Output truncation confounded two of the three live providers**, and it was invisible
+   until instrumented. Both causes are now diagnosed (§5) and gemini is re-measured corrected
+   (§11), but the three headline conditions were all run truncated, so gemini's rows there
+   understate it and kimi's overstate it.
+4. **Kimi's 20/20 is the least-tested perfect score.** It was earned on 426 numbers across 20
+   briefings, with 94 of 114 calls truncated — against corrected gemini's 1,944. A backend
+   that stops early has fewer chances to be wrong. A raised-cap re-measurement is running; it
+   is not included here.
+5. **Configuration defects and model defects are indistinguishable in the guardrail log.** A
+   severed number and an invented one both surface as "does not appear in the provenance
+   ledger". This phase produced a wrong conclusion from exactly that confusion and only caught
+   it by reading excerpts. Any future evaluation must record `finish_reason` before it records
+   a fidelity rate.
+6. **Pass rate is verbosity-confounded** (§5, §10). Fidelity rate is the comparable metric,
+   and even it should be read alongside how many numbers were judged.
+7. **Guardrails remain pattern-based.** Two false-positive classes were found *in this phase
    alone*, both by reading results. That two survived Phase 7's development is evidence that
    more remain — and every false positive found so far has made the system look worse than it
    is, so the true rates are bounded below by what is reported, not above.
-6. **Three models, one run each, on one prompt.** Model versions are previews in two cases and
+8. **Three models, one run each, on one prompt.** Model versions are previews in two cases and
    will change. Nothing here should be read as a durable ranking of vendors.
-7. **Kimi never ran at `temperature=0`** because the provider forbids it, so its determinism
+9. **Kimi never ran at `temperature=0`** because the provider forbids it, so its determinism
    figures are not comparable to the others' on equal terms.
-8. **Cost figures use published list prices** from a hand-maintained table, not billing data.
-   They are order-of-magnitude.
-9. **Everything inherited from Phases 2–7 still applies** — one hour of one afternoon, ~18.2%
-   actionable ceiling, literature-transferred coefficients, no field validation.
+10. **Cost figures use published list prices** from a hand-maintained table, not billing data.
+    They are order-of-magnitude.
+11. **Everything inherited from Phases 2–7 still applies** — one hour of one afternoon, ~18.2%
+    actionable ceiling, literature-transferred coefficients, no field validation.
 
 ---
 
@@ -586,8 +594,13 @@ latency are unmeasured") is **closed**. The rest stand, and this phase adds seve
 
 Phase 7.1 makes the agentic layer provider-switchable and measures it against live models for
 the first time. **It is not the ablation.** Whether the agentic layer earns its complexity
-against the scripted control — now with the knowledge that the control is also the most
-reliable prose backend — is Phase 8, and this report deliberately does not pre-empt it.
+against the scripted control is Phase 8, and this report deliberately does not pre-empt it.
+
+What Phase 8 inherits from here: use fidelity rate rather than pass rate as the headline; run
+every live condition as a distribution over repeats, because none of them is reproducible;
+record `finish_reason` alongside every result; and treat the template not as a fallback but as
+a control that at least one live provider can now match on fidelity while saying considerably
+more.
 
 ---
 
