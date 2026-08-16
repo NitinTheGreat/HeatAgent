@@ -9,13 +9,13 @@ and urban-morphology inputs, and then reasons over those predictions to recommen
 targeted cooling measures (tree canopy, reflective roofing, shade structures) would do
 the most good per unit of spend.
 
-**Phases 1–9 are complete**: the dataset, the engineered features, a spatially validated
+**Phases 1–10 are complete**: the dataset, the engineered features, a spatially validated
 predictive model, a deep-learning benchmark, hotspot detection with a budget-constrained
 recommender, quantified impact estimates with explicit uncertainty, an agentic orchestration
 layer with provenance tracking and anti-hallucination guardrails, its first validation against
 live models, the ablation measuring whether the agents earn their complexity, and a three-way
-comparison of orchestration strategies. **The agents earn their keep on two of five query
-bands and nothing measurable on the other three**; replacing their regex routing with a real
+comparison of orchestration strategies, and a conference-paper scaffold. **The agents earn
+their keep on two of five query bands and nothing measurable on the other three**; replacing their regex routing with a real
 model decision-maker wins on every query where it differs, and differs on seven of
 forty-four — see [Phase 8](#82-does-the-agentic-layer-earn-its-complexity-phase-8) and
 [Phase 9](#83-three-orchestration-strategies-phase-9).
@@ -111,6 +111,7 @@ heatagent/
     ├── PHASE7_1_REPORT.md        Phase 7.1 deliverable (live-model validation)
     ├── PHASE8_REPORT.md          Phase 8 deliverable (ablation study)
     ├── PHASE9_REPORT.md          Phase 9 deliverable (orchestration strategies)
+    ├── PHASE10_REPORT.md         Phase 10 deliverable (the paper)
     ├── agent_runs/               briefings, ledgers, guardrail log, live results
     ├── ablation/                 Phase 8 raw results, one file per condition
     ├── coefficients_table.md     citations, formatted for the paper
@@ -604,3 +605,28 @@ Microsoft Planetary Computer; building footprints © NYC Open Data; water and pa
 geometry © OpenStreetMap contributors (ODbL). Licence terms are recorded
 as-found in [`data/raw/DATA_SOURCES.md`](data/raw/DATA_SOURCES.md) — read that file before
 redistributing the data.
+
+---
+
+## The paper (Phase 10)
+
+`paper/` holds a conference-paper scaffold for IEEE ISC2 2026: `main.tex`, ten sections, six
+figures generated from measured results, two tables, verified citations, and a per-number
+provenance record.
+
+**It is a scaffold, not a manuscript.** The venue does not permit LLM-generated prose, so the
+sentences in `paper/sections/*.tex` are a draft the human authors must rewrite. The evidence,
+structure, figures and numbers are the deliverable.
+
+The paper does **not** lead with "first agentic framework for UHI mitigation". Phases 8 and 9
+measured that claim and it did not survive. It leads with what the evidence supports:
+**number-level provenance grounding is necessary but not sufficient** — a briefing at 100%
+numeric fidelity placed the city's hottest blocks 7–11 km from where they are.
+
+```bash
+python -m paper.figures.build_figures   # regenerate all six figures
+python -m paper.audit_numbers           # every number traced, or it gets cut
+```
+
+Blockers before submission are in [paper/CHECKLIST.md](paper/CHECKLIST.md); the dataset
+licence is the first one and has been open since Phase 1.
