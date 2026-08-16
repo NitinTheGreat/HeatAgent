@@ -297,6 +297,12 @@ def main() -> int:
         ("citation digits are not findings",
          "The plan cools 2462 blocks by 1038 degC.",
          False),
+        # "99.9th" was read as the number 99 — the ledger holds 99.9, not 99, so
+        # a correctly sourced claim was failed while naming a number the text
+        # never contained.
+        ("ordinal percentile",
+         "The hottest blocks sit at the 99.9th percentile.",
+         True),
     ]
 
     print(f"{'case':<26s} {'expect':<7s} {'got':<7s} {'fidelity':>9s}  violations")

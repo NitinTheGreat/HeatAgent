@@ -37,6 +37,13 @@ NUMBER_PATTERN = re.compile(
 
 _TOKEN = re.compile(r"\S+")
 
+# An ordinal suffix belongs to the number, not to the text after it. Without
+# this, "the 99.9th percentile" was read as the number 99 — because the pattern
+# refuses "99.9" when a word character follows, then settles for "99" before the
+# decimal point. The ledger held 99.9 and not 99, so a correctly sourced claim
+# was reported as unsourced, naming a number the briefing never contained.
+_ORDINAL_SUFFIX = re.compile(r"(?<=\d)(st|nd|rd|th)\b", re.IGNORECASE)
+
 
 def _is_identifier(token: str) -> bool:
     """A DOI, URL or path — an address, not a quantity.
@@ -57,6 +64,9 @@ def iter_numbers(text: str):
         chunk = token.group(0)
         if _is_identifier(chunk):
             continue
+        # Blank the suffix rather than delete it, so offsets stay exact and the
+        # excerpt a violation quotes still points at the right place.
+        chunk = _ORDINAL_SUFFIX.sub(lambda m: " " * len(m.group(0)), chunk)
         for match in NUMBER_PATTERN.finditer(chunk):
             yield match.group(1), token.start() + match.start()
 
