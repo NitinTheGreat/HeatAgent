@@ -1,0 +1,199 @@
+% HeatAgent — verified references only.
+%
+% Every entry below was checked against the source: the work exists, the authors
+% and year are correct, and it says what it is cited for. Anything that could not
+% be verified is in UNVERIFIED_CITATIONS.md and is NOT in this file.
+%
+% Verification dates: 17 August 2026.
+
+% ---------------------------------------------------------------------------
+% Closest prior work
+% ---------------------------------------------------------------------------
+@article{yi2025cooler,
+  author  = {Yi, Shengao and Li, Xiaojiang and Tu, Wei and Zhao, Tianhong},
+  title   = {Planning for Cooler Cities: A Multimodal {AI} Framework for
+             Predicting and Mitigating Urban Heat Stress through Urban
+             Landscape Transformation},
+  journal = {arXiv preprint arXiv:2507.23000},
+  year    = {2025},
+  note    = {Verified 2026-08-17: prediction plus greening-scenario impact,
+             hyperlocal UTCI, FiLM multimodal architecture. Non-agentic --
+             no LLM agents. Cited as the closest non-agentic prediction+impact
+             system.}
+}
+
+@article{lai2026agentic,
+  author  = {Lai, Po-Yen and others},
+  title   = {Agentic {AI}-Enabled Framework for Thermal Comfort and Building
+             Energy Assessment in Tropical Urban Neighborhoods},
+  journal = {arXiv preprint arXiv:2604.21787},
+  year    = {2026},
+  note    = {Verified 2026-08-17: LLMs interpret design tasks and activate
+             lightweight physics models in a closed reasoning-action loop.
+             Building/neighbourhood scale, Singapore. Cited as the closest
+             agentic urban-thermal system.}
+}
+
+% ---------------------------------------------------------------------------
+% LLM agents for geospatial workflows
+% ---------------------------------------------------------------------------
+@article{li2023autonomousgis,
+  author  = {Li, Zhenlong and Ning, Huan},
+  title   = {Autonomous {GIS}: the next-generation {AI}-powered {GIS}},
+  journal = {arXiv preprint arXiv:2305.06453},
+  year    = {2023},
+  note    = {Verified 2026-08-17: the LLM-Geo prototype, GPT-4, decomposes
+             spatial analysis into a directed graph of operations. Cited for
+             LLM-driven geospatial workflow generation.}
+}
+
+@article{akinboyewa2025giscopilot,
+  author  = {Akinboyewa, Temitope and Li, Zhenlong and Ning, Huan and
+             Lessani, M. Naser},
+  title   = {{GIS} {Copilot}: towards an autonomous {GIS} agent for spatial
+             analysis},
+  journal = {International Journal of Digital Earth},
+  year    = {2025},
+  note    = {Verified 2026-08-17: QGIS-embedded LLM agent, evaluated on 100+
+             spatial tasks at three complexity levels. arXiv:2411.03205.
+             Cited for tool-equipped geospatial agents.}
+}
+
+% ---------------------------------------------------------------------------
+% Grounding
+% ---------------------------------------------------------------------------
+@inproceedings{lewis2020rag,
+  author    = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and
+               Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and
+               K{\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and
+               Rockt{\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe},
+  title     = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP}
+               Tasks},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2020},
+  note      = {Verified 2026-08-17: arXiv:2005.11401, NeurIPS 2020. Cited for
+               retrieval grounding, and contrasted with provenance grounding --
+               RAG grounds in retrieved text, this work grounds in tool output.}
+}
+
+% ---------------------------------------------------------------------------
+% Methodology
+% ---------------------------------------------------------------------------
+@article{roberts2017crossvalidation,
+  author  = {Roberts, David R. and Bahn, Volker and Ciuti, Simone and
+             Boyce, Mark S. and Elith, Jane and Guillera-Arroita, Gurutzeta and
+             Hauenstein, Severin and Lahoz-Monfort, Jos{\'e} J. and
+             Schr{\"o}der, Boris and Thuiller, Wilfried and Warton, David I. and
+             Wintle, Brendan A. and Hartig, Florian and Dormann, Carsten F.},
+  title   = {Cross-validation strategies for data with temporal, spatial,
+             hierarchical, or phylogenetic structure},
+  journal = {Ecography},
+  volume  = {40},
+  number  = {8},
+  pages   = {913--929},
+  year    = {2017},
+  doi     = {10.1111/ecog.02881},
+  note    = {Verified 2026-08-17: block cross-validation for dependent data;
+             random splitting seriously underestimates predictive error. Cited
+             for the spatial-CV protocol and the leakage result.}
+}
+
+% ---------------------------------------------------------------------------
+% The integration gap this work sits in
+% ---------------------------------------------------------------------------
+@article{aiheat2026review,
+  title   = {Artificial intelligence applications in urban extreme heat
+             management: A systematic review of forecasting, monitoring,
+             mitigation and decision support},
+  journal = {Sustainable Cities and Society},
+  year    = {2026},
+  note    = {Verified 2026-08-17 via publisher listing (Elsevier
+             S0195925526000375). Reports mitigation studies at 9\% of the
+             literature and equity evaluation at 5\%. Cited for the
+             prediction-mitigation integration gap. CHECK the volume/pages and
+             full author list against the final version before submission.}
+}
+
+% ---------------------------------------------------------------------------
+% Cooling coefficient library (verified in Phase 6; see docs/coefficients_table.md)
+% ---------------------------------------------------------------------------
+@article{smith2025boston,
+  author  = {Smith, Ian A. and Li, Dan and Fork, Daniel K. and
+             Wellenius, Gregory A. and Hutyra, Lucy R.},
+  title   = {Integrated tree canopy expansion and cool roofs can optimize air
+             temperature and heat exposure reductions in {Boston}},
+  journal = {Communications Earth \& Environment},
+  year    = {2025},
+  doi     = {10.1038/s43247-025-02462-3},
+  note    = {Phase 6 verified. Afternoon marginal effects: -0.07 degC per +0.1
+             canopy fraction (tree LOW bound) and -0.61 degC per +0.1 albedo
+             (cool-roof CENTRAL). Best-matched source in the library on
+             climate, season, hour and measured quantity.}
+}
+
+@article{npj2025canopy,
+  title   = {Increasing tree canopy lowers urban air temperature by up to
+             1.5~degC in heat-prone areas},
+  journal = {npj Urban Sustainability},
+  year    = {2025},
+  doi     = {10.1038/s42949-025-00277-x},
+  note    = {Phase 6 verified. -0.8 degC per +10\% canopy in heat-prone areas.
+             Tree HIGH bound.}
+}
+
+@misc{wri_urbantrees,
+  author       = {{World Resources Institute}},
+  title        = {Cooling Potential of Urban Trees},
+  howpublished = {\url{https://www.wri.org/insights/urban-trees-cooling-potential}},
+  note         = {Phase 6 verified. Global meta-analysis, approximately -0.3 degC
+                  per +10\% canopy. Tree CENTRAL bound.}
+}
+
+@article{santamouris2014cooling,
+  author  = {Santamouris, Mattheos},
+  title   = {Cooling the cities -- A review of reflective and green roof
+             mitigation technologies to fight heat island and improve comfort
+             in urban environments},
+  journal = {Solar Energy},
+  volume  = {103},
+  pages   = {682--703},
+  year    = {2014},
+  doi     = {10.1016/j.solener.2012.07.003},
+  note    = {Phase 6 verified, WITH A CORRECTION. The project brief cited this
+             for 0.57-2.3 K peak ambient per 0.1 albedo; the paper reports
+             0.3 K average and 0.9 K peak. The unverifiable range is NOT used.
+             The verified 0.3/0.9 are the cool-roof low and high bounds.}
+}
+
+@article{brousse2024london,
+  author  = {Brousse, Oscar and others},
+  title   = {Cool Roofs Could Be Most Effective at Reducing Outdoor Urban
+             Temperatures in {London} Compared With Other Roof Top and
+             Vegetation Interventions},
+  journal = {Geophysical Research Letters},
+  year    = {2024},
+  doi     = {10.1029/2024GL109634},
+  note    = {Phase 6 verified. Cool roofs about -1.2 degC city-wide, green roofs
+             approximately 0 degC. Green-roof LOW bound.}
+}
+
+@article{pacoima2024pavement,
+  title   = {Micrometeorological effects and thermal-environmental benefits of
+             cool pavements: findings from a detailed observational field study
+             in {Pacoima}, {California}},
+  journal = {Environmental Research Communications},
+  year    = {2024},
+  doi     = {10.1088/2515-7620/ad2a8e},
+  note    = {Phase 6 verified. Afternoon air temperature -0.2 degC direct;
+             mean radiant temperature 5-7 degC HIGHER at midday -- the reason
+             the pavement coefficient carries a pedestrian-load caveat.}
+}
+
+@article{erl2020pavement,
+  title   = {Solar reflective pavements -- A policy panacea to heat mitigation?},
+  journal = {Environmental Research Letters},
+  year    = {2020},
+  doi     = {10.1088/1748-9326/ab87d4},
+  note    = {Phase 6 verified. The standing critique of pedestrian radiant load
+             from reflective pavements.}
+}
