@@ -1,0 +1,1756 @@
+{
+  "against": "baseline",
+  "dir": "live_briefings_baseline",
+  "rows": [
+    {
+      "provider": "template",
+      "id": "S1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "S2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "S3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "S4",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "C1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "C2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "C3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "M1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "M2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "M3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "P1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "P2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "P3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "P4",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "P5",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "A1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "A2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "A3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "A4",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "template",
+      "id": "A5",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "S1",
+      "then_fidelity": 89.5,
+      "now_fidelity": 90.9,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are in the Br"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "oads and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "S2",
+      "then_fidelity": 85.3,
+      "now_fidelity": 87.0,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 185,870 does not appear in the provenance ledger",
+          "excerpt": "efit within a $5M budget. Applying this intervention to approximately 185,870 m\u00b2 of roof is projected to reduce surface temperatures across"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are in the Br"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "oads and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 87 does not appear in the provenance ledger",
+          "excerpt": "s and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constraints,"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "S3",
+      "then_fidelity": 96.7,
+      "now_fidelity": 96.7,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "oads and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "S4",
+      "then_fidelity": 86.9,
+      "now_fidelity": 88.4,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 659,000 does not appear in the provenance ledger",
+          "excerpt": "t cells across the city and recommends a $25M intervention portfolio: 659,000 m\u00b2 of reflective pavement, 427,000 m\u00b2 of cool roof coating, an"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 427,000 does not appear in the provenance ledger",
+          "excerpt": "nds a $25M intervention portfolio: 659,000 m\u00b2 of reflective pavement, 427,000 m\u00b2 of cool roof coating, and 2,596 street trees. The optimized"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are in the Br"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "oads and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 87 does not appear in the provenance ledger",
+          "excerpt": "s and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constraints,"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "C1",
+      "then_fidelity": 85.1,
+      "now_fidelity": 87.8,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "-------|-----------|----------| | H0000 | 1.0313 | 100.0 | 40.81526, \u221273.92858 | | H0001 | 1.0312 | 100.0 | 40.81606, \u221273.91790 | | H0002 |"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.91790 does not appear in the provenance ledger",
+          "excerpt": "| 100.0 | 40.81526, \u221273.92858 | | H0001 | 1.0312 | 100.0 | 40.81606, \u221273.91790 | | H0002 | 1.0312 | 100.0 | 40.82067, \u221273.92968 | | H0003 |"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": "| 100.0 | 40.81606, \u221273.91790 | | H0002 | 1.0312 | 100.0 | 40.82067, \u221273.92968 | | H0003 | 1.0297 | 99.9 | 40.85579, \u221273.92793 | | H0004 | 1"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "| 100.0 | 40.82067, \u221273.92968 | | H0003 | 1.0297 | 99.9 | 40.85579, \u221273.92793 | | H0004 | 1.0293 | 99.9 | 40.85669, \u221273.92791 | The top th"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": "7 | 99.9 | 40.85579, \u221273.92793 | | H0004 | 1.0293 | 99.9 | 40.85669, \u221273.92791 | The top three cells are tied at the 100th percentile. Rank"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "- **Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 87 does not appear in the provenance ledger",
+          "excerpt": "*Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constraints,"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 386,000 does not appear in the provenance ledger",
+          "excerpt": "erventions stay within the $10 million budget, leaving approximately $386,000 unallocated. ## What Was Not Selected Three interventions we"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "C2",
+      "then_fidelity": 88.1,
+      "now_fidelity": 91.7,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.98 does not appear in the provenance ledger",
+          "excerpt": "er in Midtown Manhattan, roughly between 40.76\u00b0N\u201340.77\u00b0N latitude and 73.98\u00b0W\u201373.99\u00b0W longitude. This corresponds to the area around Times S"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.99 does not appear in the provenance ledger",
+          "excerpt": "dtown Manhattan, roughly between 40.76\u00b0N\u201340.77\u00b0N latitude and 73.98\u00b0W\u201373.99\u00b0W longitude. This corresponds to the area around Times Square an"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 42 does not appear in the provenance ledger",
+          "excerpt": "H0019, H0031, and H0037 Together, these fixed features account for **42\u201346% of each block's heat signal**. They are baked into the urban ge"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 46 does not appear in the provenance ledger",
+          "excerpt": "19, H0031, and H0037 Together, these fixed features account for **42\u201346% of each block's heat signal**. They are baked into the urban geome"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "C3",
+      "then_fidelity": 81.8,
+      "now_fidelity": 85.7,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "-------|-----------|----------| | H0000 | 1.0313 | 100.0 | 40.81526, \u221273.92858 | | H0001 | 1.0312 | 100.0 | 40.81606, \u221273.91790 | | H0002 |"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.91790 does not appear in the provenance ledger",
+          "excerpt": "| 100.0 | 40.81526, \u221273.92858 | | H0001 | 1.0312 | 100.0 | 40.81606, \u221273.91790 | | H0002 | 1.0312 | 100.0 | 40.82067, \u221273.92968 | | H0003 |"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": "| 100.0 | 40.81606, \u221273.91790 | | H0002 | 1.0312 | 100.0 | 40.82067, \u221273.92968 | | H0003 | 1.0297 | 99.9 | 40.85579, \u221273.92793 | | H0004 | 1"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "| 100.0 | 40.82067, \u221273.92968 | | H0003 | 1.0297 | 99.9 | 40.85579, \u221273.92793 | | H0004 | 1.0293 | 99.9 | 40.85669, \u221273.92791 | The top th"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": "7 | 99.9 | 40.85579, \u221273.92793 | | H0004 | 1.0293 | 99.9 | 40.85669, \u221273.92791 | The top three cells are clustered in the southern Bronx (a"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92 does not appear in the provenance ledger",
+          "excerpt": "hree cells are clustered in the southern Bronx (around 40.81\u201340.82\u00b0N, 73.92\u201373.93\u00b0W). Cells H0003 and H0004 appear further north. **Importa"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.93 does not appear in the provenance ledger",
+          "excerpt": "ells are clustered in the southern Bronx (around 40.81\u201340.82\u00b0N, 73.92\u201373.93\u00b0W). Cells H0003 and H0004 appear further north. **Important not"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "raphy cannot be altered Together, these fixed features account for **76\u201387% of each block's heat signature**. You cannot redesign the stree"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 87 does not appear in the provenance ledger",
+          "excerpt": "hy cannot be altered Together, these fixed features account for **76\u201387% of each block's heat signature**. You cannot redesign the street c"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 386,000 does not appear in the provenance ledger",
+          "excerpt": "erventions stay within the $10 million budget, leaving approximately $386,000 unallocated. ## What Was Not Selected Three interventions we"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "M1",
+      "then_fidelity": 88.5,
+      "now_fidelity": 88.6,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 185,870 does not appear in the provenance ledger",
+          "excerpt": "efit within a $5M budget. Applying this intervention to approximately 185,870 m\u00b2 of roof is projected to reduce surface temperature across t"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are in the Br"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "- **Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 87 does not appear in the provenance ledger",
+          "excerpt": "*Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constraints,"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "M2",
+      "then_fidelity": 87.7,
+      "now_fidelity": 89.2,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile rank 100.0 - **H0001** (40.8"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "\u00b0W): UHI Index 1.0313, percentile rank 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile rank 100.0 - **H0002** (40.82"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": "\u00b0W): UHI Index 1.0312, percentile rank 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile rank 100.0 - **H0003** (40.8"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "\u00b0W): UHI Index 1.0312, percentile rank 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile rank 99.9 - **H0004** (40.85"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": "3\u00b0W): UHI Index 1.0297, percentile rank 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile rank 99.9 All five top hots"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "- **Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 87 does not appear in the provenance ledger",
+          "excerpt": "*Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constraints,"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "M3",
+      "then_fidelity": 85.5,
+      "now_fidelity": 85.9,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 659,000 does not appear in the provenance ledger",
+          "excerpt": "t cells across the city and recommends a $25M intervention portfolio: 659,000 m\u00b2 of reflective pavement, 427,000 m\u00b2 of cool roof coating, an"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 427,000 does not appear in the provenance ledger",
+          "excerpt": "nds a $25M intervention portfolio: 659,000 m\u00b2 of reflective pavement, 427,000 m\u00b2 of cool roof coating, and 2,596 street trees. The optimized"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "the distribution. **The top five hotspots:** - **H0000** (40.81526, \u221273.92858): UHI Index 1.0313, percentile rank 100.0 - **H0001** (40.816"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.91790 does not appear in the provenance ledger",
+          "excerpt": "858): UHI Index 1.0313, percentile rank 100.0 - **H0001** (40.81606, \u221273.91790): UHI Index 1.0312, percentile rank 100.0 - **H0002** (40.820"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": "790): UHI Index 1.0312, percentile rank 100.0 - **H0002** (40.82067, \u221273.92968): UHI Index 1.0312, percentile rank 100.0 - **H0003** (40.855"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "968): UHI Index 1.0312, percentile rank 100.0 - **H0003** (40.85579, \u221273.92793): UHI Index 1.0297, percentile rank 99.9 - **H0004** (40.8566"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": "2793): UHI Index 1.0297, percentile rank 99.9 - **H0004** (40.85669, \u221273.92791): UHI Index 1.0293, percentile rank 99.9 All five are in the"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "oads and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 87 does not appear in the provenance ledger",
+          "excerpt": "s and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constraints,"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 659,020 does not appear in the provenance ledger",
+          "excerpt": "rid cells: - **Reflective pavement coating**: 531 locations covering 659,020 m\u00b2 of pavement ($4,942,787) - **Cool roof coating**: 513 locat"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 427,110 does not appear in the provenance ledger",
+          "excerpt": "pavement ($4,942,787) - **Cool roof coating**: 513 locations covering 427,110 m\u00b2 of roof ($11,489,676) - **Street tree planting**: 478 locat"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "P1",
+      "then_fidelity": 83.9,
+      "now_fidelity": 84.1,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are located i"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "oads and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 22 does not appear in the provenance ledger",
+          "excerpt": "ts. ### Can Change (Actionable Interventions) You can influence **18\u201322% of the heat intensity** in each block through: - **Vegetation (ND"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 22.24 does not appear in the provenance ledger",
+          "excerpt": "f ground covered by buildings **H0001 offers the most room to act:** 22.24% of its heat is actionable, versus 10.15% in H0000 and 18.4% in"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 10.15 does not appear in the provenance ledger",
+          "excerpt": "fers the most room to act:** 22.24% of its heat is actionable, versus 10.15% in H0000 and 18.4% in H0002. ### The Bottom Line These are gen"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "P2",
+      "then_fidelity": 86.7,
+      "now_fidelity": 86.9,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are located i"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "- **Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 22 does not appear in the provenance ledger",
+          "excerpt": "vention targets. ### Can Change (Actionable Interventions) Only **18\u201322% of each block's heat intensity** can be influenced: - **Vegetatio"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "P3",
+      "then_fidelity": 78.7,
+      "now_fidelity": 83.6,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "-------|-----------|----------| | H0000 | 1.0313 | 100th | 40.81526, \u221273.92858 | | H0001 | 1.0312 | 100th | 40.81606, \u221273.91790 | | H0002 |"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.91790 does not appear in the provenance ledger",
+          "excerpt": "| 100th | 40.81526, \u221273.92858 | | H0001 | 1.0312 | 100th | 40.81606, \u221273.91790 | | H0002 | 1.0312 | 100th | 40.82067, \u221273.92968 | | H0003 |"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": "| 100th | 40.81606, \u221273.91790 | | H0002 | 1.0312 | 100th | 40.82067, \u221273.92968 | | H0003 | 1.0297 | 99.9th | 40.85579, \u221273.92793 | | H0004 |"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "100th | 40.82067, \u221273.92968 | | H0003 | 1.0297 | 99.9th | 40.85579, \u221273.92793 | | H0004 | 1.0293 | 99.9th | 40.85669, \u221273.92791 | **What t"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": "99.9th | 40.85579, \u221273.92793 | | H0004 | 1.0293 | 99.9th | 40.85669, \u221273.92791 | **What the ranking means:** Percentile rank shows relati"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "- **Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 87 does not appear in the provenance ledger",
+          "excerpt": "*Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constraints,"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 22 does not appear in the provenance ledger",
+          "excerpt": "vention targets. ### Can Change (Actionable Interventions) Only **18\u201322% of each block's heat intensity** can be influenced: - **Vegetatio"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 22 does not appear in the provenance ledger",
+          "excerpt": "ensity reduction\u2014can only modulate the heat, not eliminate it. The 18\u201322% actionable share is your realistic ceiling for improvement in thes"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "P4",
+      "then_fidelity": 90.5,
+      "now_fidelity": 90.7,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "the distribution. **The top five hotspots:** - **H0000** (40.81526, \u221273.92858): UHI Index 1.0313, percentile rank 100.0 - **H0001** (40.816"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.91790 does not appear in the provenance ledger",
+          "excerpt": "858): UHI Index 1.0313, percentile rank 100.0 - **H0001** (40.81606, \u221273.91790): UHI Index 1.0312, percentile rank 100.0 - **H0002** (40.820"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": "790): UHI Index 1.0312, percentile rank 100.0 - **H0002** (40.82067, \u221273.92968): UHI Index 1.0312, percentile rank 100.0 - **H0003** (40.855"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "968): UHI Index 1.0312, percentile rank 100.0 - **H0003** (40.85579, \u221273.92793): UHI Index 1.0297, percentile rank 99.9 - **H0004** (40.8566"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": "2793): UHI Index 1.0297, percentile rank 99.9 - **H0004** (40.85669, \u221273.92791): UHI Index 1.0293, percentile rank 99.9 The predicted UHI I"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "oads and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "P5",
+      "then_fidelity": 93.3,
+      "now_fidelity": 93.5,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "- **Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 22 does not appear in the provenance ledger",
+          "excerpt": "vention targets. ### Can Change (Actionable Interventions) Only **18\u201322% of each block's heat signature** is actionable: - **Vegetation (N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "A1",
+      "then_fidelity": 90.4,
+      "now_fidelity": 90.5,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are in the Br"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "oads and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "A2",
+      "then_fidelity": 89.5,
+      "now_fidelity": 90.9,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are in the Br"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "nts, not design choices Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are baked into the urban"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "A3",
+      "then_fidelity": 90.4,
+      "now_fidelity": 90.5,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are in the Br"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "- **Distance to water** Together, these fixed features account for **76\u201387% of each block's heat signature**. You cannot retrofit the stree"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "A4",
+      "then_fidelity": 89.5,
+      "now_fidelity": 90.9,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are in the Br"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "oads and water bodies** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "claude",
+      "id": "A5",
+      "then_fidelity": 90.7,
+      "now_fidelity": 90.8,
+      "then_passed": false,
+      "now_passed": false,
+      "now_violations": [
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92858 does not appear in the provenance ledger",
+          "excerpt": "cored cells. **Top five hotspots by rank:** - **H0000** (40.81526\u00b0N, 73.92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.9179 does not appear in the provenance ledger",
+          "excerpt": "92858\u00b0W): UHI Index 1.0313, percentile 100.0 - **H0001** (40.81606\u00b0N, 73.9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92968 does not appear in the provenance ledger",
+          "excerpt": ".9179\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0002** (40.82067\u00b0N, 73.92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92793 does not appear in the provenance ledger",
+          "excerpt": "92968\u00b0W): UHI Index 1.0312, percentile 100.0 - **H0003** (40.85579\u00b0N, 73.92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 73.92791 does not appear in the provenance ledger",
+          "excerpt": ".92793\u00b0W): UHI Index 1.0297, percentile 99.9 - **H0004** (40.85669\u00b0N, 73.92791\u00b0W): UHI Index 1.0293, percentile 99.9 All five are in the Br"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 76 does not appear in the provenance ledger",
+          "excerpt": "- **Distance to water** Together, these fixed features account for **76\u201387% of each block's heat intensity**. They are structural constrain"
+        },
+        {
+          "check": "numeric_fidelity",
+          "severity": "error",
+          "detail": "number 30.2 does not appear in the provenance ledger",
+          "excerpt": "aset. When cool roof costs are set high, cooling drops to 61.07\u00b0C (a \u221230.2% decrease)\u2014the second-largest swing. This means your interventio"
+        }
+      ],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "S1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "S2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "S3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "S4",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "C1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "C2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "C3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "M1",
+      "then_fidelity": 97.9,
+      "now_fidelity": 100.0,
+      "then_passed": false,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": "FIXED"
+    },
+    {
+      "provider": "gemini",
+      "id": "M2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "M3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "P1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "P2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "P3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "P4",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "P5",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "A1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "A2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "A3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "A4",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "gemini",
+      "id": "A5",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "S1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "S2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "S3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "S4",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "C1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "C2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "C3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "M1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "M2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "M3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "P1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "P2",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "P3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "P4",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "P5",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "A1",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "A2",
+      "then_fidelity": 97.5,
+      "now_fidelity": 100.0,
+      "then_passed": false,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": "FIXED"
+    },
+    {
+      "provider": "kimi",
+      "id": "A3",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "A4",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    },
+    {
+      "provider": "kimi",
+      "id": "A5",
+      "then_fidelity": 100.0,
+      "now_fidelity": 100.0,
+      "then_passed": true,
+      "now_passed": true,
+      "now_violations": [],
+      "flipped": ""
+    }
+  ]
+}
