@@ -21,7 +21,8 @@
     { file: "phase5_recommendations.html", label: "Phase 5 · Recommend", ready: true },
     { file: "phase6_impact.html",    label: "Phase 6 · Impact",    ready: true },
     { file: "phase7_agentic.html",   label: "Phase 7 · Agent",     ready: true },
-    { file: "phase8_ablation.html",  label: "Phase 8 · Ablation",  ready: true }
+    { file: "phase8_ablation.html",  label: "Phase 8 · Ablation",  ready: true },
+    { file: "phase9_comparison.html", label: "Phase 9 · Strategies", ready: true }
   ];
 
   // Basename of the page being viewed; a bare directory URL means index.html.
