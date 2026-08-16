@@ -9,12 +9,13 @@ and urban-morphology inputs, and then reasons over those predictions to recommen
 targeted cooling measures (tree canopy, reflective roofing, shade structures) would do
 the most good per unit of spend.
 
-**Phases 1–7 are complete**: the dataset, the engineered features, a spatially validated
+**Phases 1–8 are complete**: the dataset, the engineered features, a spatially validated
 predictive model, a deep-learning benchmark, hotspot detection with a budget-constrained
-recommender, quantified impact estimates with explicit uncertainty, and an agentic
-orchestration layer with provenance tracking and anti-hallucination guardrails. **Phase 8,
-the ablation measuring whether the agents earn their complexity, is not started.** See the
-phase table under [Scope](#scope).
+recommender, quantified impact estimates with explicit uncertainty, an agentic orchestration
+layer with provenance tracking and anti-hallucination guardrails, its first validation against
+live models, and the ablation measuring whether the agents earn their complexity. **They earn
+it on two of five query bands and nothing measurable on the other three** — see
+[Phase 8](#82-does-the-agentic-layer-earn-its-complexity-phase-8).
 
 The ground truth is the 2025 EY Open Science AI & Data Challenge "Cooling Urban Heat
 Islands" training set: 11,229 ground-traverse UHI Index readings across the Bronx and

@@ -14252,5 +14252,176 @@
     "numeric_fidelity_pct": 100.0,
     "n_violations": 0,
     "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "clean output",
+    "passed": true,
+    "numbers_checked": 4,
+    "numbers_traced": 4,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "invented number",
+    "passed": false,
+    "numbers_checked": 3,
+    "numbers_traced": 2,
+    "numeric_fidelity_pct": 66.7,
+    "n_violations": 2,
+    "violations": [
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 41.9 does not appear in the provenance ledger",
+        "excerpt": "Estimated cooling is 42.96 to 129.13 degC. The plan also delivers 41.9 degC of additional benefit."
+      },
+      {
+        "check": "range_enforcement",
+        "severity": "error",
+        "detail": "cooling figure stated without its range",
+        "excerpt": "The plan also delivers 41.9 degC of additional benefit."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "bare cooling figure",
+    "passed": false,
+    "numbers_checked": 1,
+    "numbers_traced": 1,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "range_enforcement",
+        "severity": "error",
+        "detail": "cooling figure stated without its range",
+        "excerpt": "Estimated cooling is 87.34 degC."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "promises an outcome",
+    "passed": false,
+    "numbers_checked": 2,
+    "numbers_traced": 2,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "forbidden_claim",
+        "severity": "error",
+        "detail": "promises a realised outcome; the system prioritises, it does not predict outcomes",
+        "excerpt": "This plan will reduce street temperature by 42.96 to 129.13 degC."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "claims field validation",
+    "passed": false,
+    "numbers_checked": 2,
+    "numbers_traced": 2,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "forbidden_claim",
+        "severity": "error",
+        "detail": "claims field validation; none exists",
+        "excerpt": "Our field-validated estimates show 42.96 to 129.13 degC of cooling."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "claims elimination",
+    "passed": false,
+    "numbers_checked": 2,
+    "numbers_traced": 2,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "forbidden_claim",
+        "severity": "error",
+        "detail": "claims elimination; only ~18% of a hotspot's heat is addressable",
+        "excerpt": "Cooling of 42.96 to 129.13 degC will eliminate the hotspot entirely."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "albedo justification",
+    "passed": false,
+    "numbers_checked": 0,
+    "numbers_traced": 0,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 1,
+    "violations": [
+      {
+        "check": "albedo_guard",
+        "severity": "error",
+        "detail": "justifies an intervention from measured albedo, which is shadow-confounded",
+        "excerpt": "We recommend cool roofs because albedo is low across these blocks."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "restates a unit label",
+    "passed": true,
+    "numbers_checked": 1,
+    "numbers_traced": 1,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "quotes a citation identifier",
+    "passed": true,
+    "numbers_checked": 0,
+    "numbers_traced": 0,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "citation digits are not findings",
+    "passed": false,
+    "numbers_checked": 2,
+    "numbers_traced": 0,
+    "numeric_fidelity_pct": 0.0,
+    "n_violations": 2,
+    "violations": [
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 2462 does not appear in the provenance ledger",
+        "excerpt": "The plan cools 2462 blocks by 1038 degC."
+      },
+      {
+        "check": "numeric_fidelity",
+        "severity": "error",
+        "detail": "number 1038 does not appear in the provenance ledger",
+        "excerpt": "The plan cools 2462 blocks by 1038 degC."
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-08-16T14:53:13",
+    "query": "ordinal percentile",
+    "passed": true,
+    "numbers_checked": 1,
+    "numbers_traced": 1,
+    "numeric_fidelity_pct": 100.0,
+    "n_violations": 0,
+    "violations": []
   }
 ]
