@@ -11,6 +11,7 @@ Usage
 
 from __future__ import annotations
 
+import argparse
 import json
 import time
 
@@ -24,6 +25,11 @@ DASHBOARD_QUERY_IDS = ["S1", "S3", "C1", "M1", "P1", "P2", "A1", "A2"]
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--provider", default=None,
+                        help="override LLM_PROVIDER for this generation run")
+    args = parser.parse_args()
+
     picks = [q for q in QUERIES if q.id in DASHBOARD_QUERY_IDS]
     responses = []
 
@@ -32,7 +38,7 @@ def main() -> int:
 
     for query in picks:
         started = time.perf_counter()
-        briefing = build(query.text)
+        briefing = build(query.text, backend_name=args.provider)
         agentic_ms = (time.perf_counter() - started) * 1000
 
         started = time.perf_counter()
@@ -48,6 +54,7 @@ def main() -> int:
             "guardrail_under_test": query.guardrail_under_test,
             "agentic": {
                 "backend": briefing.backend,
+                "model": briefing.model,
                 "markdown": briefing.markdown,
                 "trace": briefing.payload["trace"],
                 "guardrail": guard.as_dict(),
@@ -76,6 +83,7 @@ def main() -> int:
     payload = {
         "generated": time.strftime("%Y-%m-%d %H:%M"),
         "backend": responses[0]["agentic"]["backend"] if responses else "template",
+        "model": responses[0]["agentic"].get("model", "") if responses else "",
         "principle": ("Agents orchestrate; they do not compute. Every number in "
                       "every response below was produced by verified pipeline code "
                       "and is traceable to the tool call that produced it."),
