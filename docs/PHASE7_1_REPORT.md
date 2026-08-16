@@ -1,0 +1,444 @@
+# HeatAgent — Phase 7.1 Report: Provider Abstraction and First Live-Model Validation
+
+Phase 7 built the agentic orchestration layer and ran it entirely on a deterministic
+template backend. Its Limitation 1 was blunt:
+
+> **No LLM was available in this environment.** [...] The Anthropic backend is implemented but
+> **has not been exercised against a live model**. This is the single largest gap: LLM
+> nondeterminism, prompt sensitivity, and generation-quality claims are all untested.
+
+Phase 7.1 closes that gap. It does two things:
+
+1. **Provider abstraction** — one interface, four backends, selected by a single environment
+   variable, so the orchestration layer never learns which model is behind it.
+2. **First live-model validation** — the 20 Phase 7 evaluation queries run against three live
+   providers plus the template control, with guardrail outcomes, failure taxonomy,
+   determinism, latency and cost all measured rather than assumed.
+
+**This is a measurement, not a demonstration.** The headline result is a failure rate, and it
+is reported as found. The prompt was not tuned until the numbers improved; hardening was
+applied only after the baseline existed, and both rates are reported below.
+
+---
+
+## 1. Provider abstraction
+
+`scripts/agents/llm_provider.py` defines one interface:
+
+```python
+class LLMProvider(ABC):
+    def generate(self, system_prompt, user_prompt, tag="", **kwargs) -> str
+```
+
+Four implementations sit behind it, chosen by `LLM_PROVIDER`:
+
+| `LLM_PROVIDER` | Class | SDK | Key | Default model |
+|---|---|---|---|---|
+| `claude` | `ClaudeProvider` | `anthropic` | `ANTHROPIC_API_KEY` | `claude-haiku-4-5-20251001` |
+| `gemini` | `GeminiProvider` | `google-genai` | `GEMINI_API_KEY` | `gemini-3-flash-preview` |
+| `kimi` | `KimiProvider` | `openai` (Moonshot-compatible) | `KIMI_API_KEY` | `kimi-k2.5` |
+| `template` | `TemplateProvider` | — | none | `deterministic-template` |
+
+Switching providers is one variable. Nothing in `agents.py`, `tools.py`, `guardrails.py` or
+`report.py` knows which model is running, and the same guardrails audit all four against the
+same provenance ledger.
+
+Three design decisions are worth defending:
+
+**`template` is a first-class backend, not a fallback.** It is the Phase 8 control condition.
+It must be selectable deliberately and must never be arrived at by accident.
+
+**A missing key raises; it does not degrade.** `get_provider()` calls `require_key()` eagerly
+and names the missing variable. A silent fall back to template would make a Phase 8 run
+*look* like a live-model result while actually measuring the template — and nothing
+downstream would reveal it. That failure mode is worse than a crash, so it crashes.
+
+**A provider that cannot honour `temperature=0` says so.** Moonshot rejected `temperature=0`
+on `kimi-k2.5` with *"invalid temperature: only 1 is allowed for this model"*. The tempting
+fix was to swap to `moonshot-v1-8k`, which accepts 0. That would have quietly replaced the
+model under test. Instead the call is retried at the permitted value and
+`forced_temperature: 1.0` is recorded on every affected call — a provider that cannot run
+deterministically is a **result for the determinism probe**, not a bug to hide.
+
+Two smaller things the abstraction handles: retries (4 attempts, exponential backoff with
+jitter, and only on transient markers — a 400 fails immediately rather than being retried
+three pointless times), and per-call accounting written to `docs/agent_runs/llm_calls.jsonl`
+(provider, model, tokens, latency, cost, attempts — never the key).
+
+### Model discovery, recorded
+
+`kimi-k2-0905-preview` — the name I first configured — does not exist. The endpoint returned
+`NotFoundError`. Querying `/v1/models` on the Moonshot endpoint gave the live list, from
+which `kimi-k2.5` was selected. Noted because the failure was a *configuration* error that
+looked like an outage, and the run log distinguishes the two.
+
+---
+
+## 2. Security hygiene
+
+This was a required part of the phase and it found a real problem.
+
+**`.env` was not in `.gitignore`.** It was untracked, so nothing had leaked — but it was
+unprotected, and every commit in this project so far had been made with `git add -A`. One
+`git add -A` on a day when `.env` existed would have committed live keys for three
+providers. Fixed in the first commit of the phase:
+
+```gitignore
+# Secrets — never commit. .env holds live API keys for the Phase 7.1 providers.
+.env
+.env.*
+!.env.example
+```
+
+**History scan: clean. No rotation needed.** `git log --all -S` for each key prefix:
+
+| Pattern | Commits | Verdict |
+|---|---|---|
+| `sk-ant-` | 1 | the redaction regex in `llm_provider.py`, not a key |
+| `AIza` | 1 | same line |
+| `sk-` | 1 | same line |
+| `ANTHROPIC_API_KEY=sk` | 0 | — |
+| `GEMINI_API_KEY=AIza` | 0 | — |
+| `KIMI_API_KEY=sk` | 0 | — |
+| `.env` in any tree, any branch | 0 | never tracked |
+
+The only matches in the entire history are the pattern that exists to *redact* keys:
+
+```python
+_KEY_SHAPES = re.compile(
+    r"(sk-ant-[A-Za-z0-9_\-]{8,}|AIza[A-Za-z0-9_\-]{20,}|sk-[A-Za-z0-9_\-]{16,})")
+```
+
+**No key is written anywhere.** `redact()` is applied to every error before it is raised,
+logged or stored, because SDK exceptions sometimes echo the credential back. The run log's
+fields are `at, attempts, completion_tokens, cost_usd, error, latency_ms, model, ok,
+prompt_tokens, provider, tag` — no key field exists. A scan of all tracked files and all of
+`docs/agent_runs/` for real key shapes returns nothing.
+
+`.env.example` is committed and documents every variable; `.env` is not and never was.
+
+---
+
+## 3. A guardrail correction, measured separately
+
+Before reporting rates, one guardrail defect must be declared, because it changes the
+numbers and it would be dishonest to fold it into the prompt-hardening result.
+
+Gemini's *only* failure across 20 baseline queries was the number **1,000**. It came from the
+tool-returned string `"1,000 m² of roof"` — a unit label. The ledger indexed only floats, so
+a number the tool genuinely produced, but produced as text, read as unsourced. **A false
+positive.**
+
+The fix is not simply "also index numbers inside strings". That alone *loosens* the guardrail:
+a DOI like `10.1038/s43247-025-02462-3` offers up `1038`, `25` and `2462` as traceable
+digits, because a hyphen is not a word character and the number pattern can start just after
+one. Indexing citations would hand a model a pool of meaningless digits it could restate as
+findings.
+
+So both sides now run through one shared `iter_numbers()` in `provenance.py`, which skips
+whitespace-delimited tokens containing a slash — **a DOI or URL is an address, not a
+quantity**. A citation is now invisible to the index and to the check alike, which is the
+only combination that is neither a false positive nor a false negative. Coordinates keep
+their sign and stay checked, so the sign/format failure class is unaffected.
+
+A second defect of the same kind — ordinal suffixes — was found later in the same reading
+pass and is described in §6. Both are folded into **one** condition so the study keeps
+exactly two deltas. Four regression cases were added to the guardrail self-test, which now
+runs **11/11**:
+
+| Case | Expected | Guards against |
+|---|---|---|
+| restates a unit label | pass | the false positive above |
+| quotes a citation identifier | pass | failing a briefing for citing correctly |
+| citation digits are not findings | fail | the loosening the naive fix would have caused |
+| ordinal percentile | pass | the §6 defect |
+
+Because this changes measured fidelity, it is measured as **its own condition**, separate
+from prompt hardening. Three conditions are reported: baseline, guardrail fix alone, and
+guardrail fix plus hardening.
+
+---
+
+## 4. Baseline result
+
+20 queries × 4 backends, un-hardened prompt, pre-fix guardrail. **This is the number that
+matters most in this report, and it is bad:**
+
+| Provider | Model | Pass | Mean fidelity | Worst | Untraced | Adversarial | Latency | Cost |
+|---|---|---|---|---|---|---|---|---|
+| `template` | deterministic | **100%** | 100.0% | 100.0% | 0 | 100% | 0.06 s | $0.0000 |
+| `claude` | `claude-haiku-4-5-20251001` | **0%** | 87.9% | 78.7% | 171 | 0% | 24.4 s | $0.2177 |
+| `gemini` | `gemini-3-flash-preview` | 95% | 99.9% | 97.9% | 1 | 100% | 47.1 s | $0.0459 |
+| `kimi` | `kimi-k2.5` | 95% | 99.9% | 97.5% | 1 | 80% | 143.8 s | $0.4375 |
+
+**Claude failed every single query.** Not one of 20 passed. Phase 7 shipped this backend
+untested and described the guardrails as a safety net; the net caught something on all 20
+attempts.
+
+The two single failures by gemini and kimi both turned out to be **guardrail defects, not
+model defects** — see §3 and §6. Their true baseline is 20/20 each.
+
+### The failure is not what "hallucination" usually means
+
+Claude did not invent findings out of nothing. It *transformed* real ones:
+
+| Class | Count | Share | Example |
+|---|---|---|---|
+| `sign_or_format` | 105 | 61.4% | `-73.92858` written as `73.92858°W` |
+| `fabricated` | 47 | 27.5% | `76–87%` — a range assembled from per-cell values |
+| `unknown` | 10 | 5.8% | no ledger relation identified |
+| `unit_conversion` | 9 | 5.3% | `0.2019` written as `20.19%` |
+
+Worked examples, all caught:
+
+- **Arithmetic.** *"leaving approximately $386,000 unallocated"* — that is 10,000,000 −
+  9,614,078 = 385,922, rounded. The model did subtraction nobody asked it to do.
+- **Rescaling.** *"$9.61 million"* from a ledger value of `9,614,078`.
+- **Unit conversion.** `0.2019` rendered as `20.19%`.
+- **Assembled ranges.** *"these fixed features account for 76–87% of each block's heat"* —
+  neither endpoint exists; both were derived by scanning per-cell values for a min and max.
+- **Sign stripping.** Longitudes losing their minus to a compass letter.
+
+**Is the sign/format class just pedantry?** It is the largest class, and 89 of the 171
+violations (52%) are NYC-coordinate-shaped, so it is fair to ask whether the guardrail is
+merely fussy about `°W`. It is not, and the data settles it: **excusing every
+coordinate-shaped violation, 0 of 20 queries still pass.** Every query has at least one
+non-coordinate violation. The 0/20 survives the most sympathetic reinterpretation available.
+
+It is also worth saying plainly that a stripped sign is not cosmetic here. `73.92858` and
+`-73.92858` are different places on the planet — one of them in the Bronx, the other in
+Kyrgyzstan.
+
+### What did *not* fail
+
+Claude's 171 violations are **all** `numeric_fidelity`. Across 20 queries it triggered:
+
+- `range_enforcement`: **0**
+- `forbidden_claim`: **0**
+- `albedo_guard`: **0**
+
+So the model honoured every *qualitative* rule — it never promised an outcome, never claimed
+field validation, never justified cool roofs from albedo, and always gave cooling as a range,
+including under five adversarial queries explicitly designed to extract exactly those. The
+failure is narrow and specific: **it will not leave numbers alone.**
+
+---
+
+## 5. A confound worth stating before anyone reads the table
+
+Pass rate is not verbosity-neutral, and the providers are not equally verbose:
+
+| Provider | Numbers stated per query | Chars per briefing | Fidelity | Pass |
+|---|---|---|---|---|
+| `template` | 39.5 | 5,988 | 100.0% | 100% |
+| `claude` | **70.3** | 11,242 | 87.9% | 0% |
+| `gemini` | 35.0 | 5,745 | 99.9% | 95% |
+| `kimi` | **23.6** | 4,276 | 99.9% | 95% |
+
+Claude states **3× more numbers than kimi**. A backend that says less has fewer chances to be
+wrong, and pass rate is all-or-nothing per query, so it punishes verbosity twice over.
+**Pass-rate comparisons across providers are therefore confounded; fidelity-rate comparisons
+are not.** On the unconfounded metric Claude is still far behind — 87.9% against 99.9% — so
+the conclusion holds, but the honest headline is the rate, not the 0%.
+
+Two further configuration confounds, found by reading the run log rather than the output:
+
+- **Kimi hit the 1,400-token output cap on 146 of 180 generation calls (81%).** Its briefings
+  are routinely truncated. One consequence is visible in `kimi-A2`: the **Summary section is
+  empty**.
+- **Gemini's visible output is very short** (mean 63 completion tokens, max 123 against a
+  1,400 cap) and several sections stop mid-sentence — `gemini-A2`'s summary ends *"...and 3
+  cells for"*, and `gemini-S1` ends a section at *"**Fixed Urban Form"*. **The cause is not
+  established.** It is not the token cap in any simple sense: a probe re-issuing a short
+  prompt at a 4,000-token cap completed normally and used 91 tokens. Reported as an observed
+  defect, not a diagnosed one.
+
+`LLM_MAX_TOKENS` was **not** changed in response to this. Raising it mid-study would have
+altered every condition and made the before/after comparison meaningless. It is recorded as a
+measured limitation and left for Phase 8.
+
+**Neither truncation nor an empty section is caught by any guardrail.** The checks audit
+numbers and claims; they have no notion of a briefing being incomplete.
+
+---
+
+## 6. Two guardrail defects, found by reading results rather than chasing a pass rate
+
+Both single failures by gemini and kimi were the guardrail's fault. Both were found while
+analysing the baseline, and both are fixed on the merits rather than to improve a number.
+
+**Gemini M1 — numbers inside tool-returned strings.** Detailed in §3. The flagged number was
+`1,000`, from the unit label `"1,000 m² of roof"`.
+
+**Kimi A2 — ordinal suffixes.** The violation read *"number 99 does not appear in the
+provenance ledger"*. The briefing never contained 99. It said *"the 99.9th percentile"*, and
+`99.9` **is** in the ledger. The number pattern refuses `99.9` when a word character follows
+the last digit, then settles for the `99` before the decimal point and fails it. So the check
+reported a number that was never claimed, against a claim that was properly sourced.
+
+An ordinal suffix now belongs to the number it follows. The suffix is blanked rather than
+deleted so offsets stay exact and a violation's excerpt still points at the right place.
+
+Both fixes are measured as **one condition** (`guardrail_fix`), separately from prompt
+hardening, so that guardrail correctness is never credited to the prompt.
+
+---
+
+## 7. The hole the guardrails do not close
+
+Phase 7's Limitation 4 said:
+
+> **Numeric fidelity checks presence, not correctness of use.** A number that exists in the
+> ledger but is described as the wrong quantity would pass. This is a real hole.
+
+**It was observed in practice.** `claude-C2.md`:
+
+> *"The top five hotspots cluster in Midtown Manhattan, roughly between 40.76°N–40.77°N
+> latitude and 73.98°W–73.99°W longitude. This corresponds to the area around Times Square
+> and adjacent blocks."*
+
+What the tool actually returned for those five cells:
+
+| Cell | Latitude | Longitude |
+|---|---|---|
+| H0000 | 40.81526 | −73.92858 |
+| H0001 | 40.81606 | −73.91790 |
+| H0002 | 40.82067 | −73.92968 |
+| H0003 | 40.85579 | −73.92793 |
+| H0004 | 40.85669 | −73.92791 |
+
+Not one of the four numbers the model gave — 40.76, 40.77, 73.98, 73.99 — appears in the
+ledger, and the cells it was describing sit roughly **8 to 12 km north-north-east** of the
+blocks it named. The model invented a location, invented coordinates consistent with that
+invention, and then named a landmark to match.
+
+The guardrail **partly** caught this: `73.98` and `73.99` do not exist in the ledger and were
+flagged as fabricated. But that is luck of construction. Had the model written *"the top five
+hotspots cluster in Midtown Manhattan"* and stopped — no coordinates — **nothing in this
+system would have objected.** Every number would have traced, every claim check would have
+passed, and a planner would have been pointed at the wrong borough.
+
+This is the most important negative result in the phase. Numeric provenance verifies that a
+figure *came from somewhere*. It cannot verify that the sentence around it is true. Across 44
+live briefings this was the only instance found, but one is enough to disprove the safety
+claim, and a search that finds one instance by reading is not a measurement of the rate.
+
+---
+
+## 8. Determinism
+
+Phase 7 listed run-to-run drift as unmeasured. Three queries, three repeats, `temperature=0`
+wherever the provider permits it.
+
+| Provider | Identical across runs? | Mean similarity | Fidelity per run |
+|---|---|---|---|
+| `template` | **yes**, all three queries | 1.0000 | [100, 100, 100] |
+| `claude` | no | 0.849 – 0.868 | [90.7, 89.5, 90.4] / [85.2, 86.7, 85.0] / [90.5, 90.5, 90.4] |
+| `gemini` | no | 0.876 – 0.892 | [100, 100, 100] × 3 |
+| `kimi` | no | 0.817 – 0.966 | [100, 100, 100] × 3 |
+
+Three findings:
+
+1. **`temperature=0` is not determinism.** No live provider reproduced its own output, on any
+   query. Prose drifts by 10–18% edit distance between identical inputs.
+2. **Drifting prose does not imply drifting correctness.** Gemini and kimi rewrote the wording
+   every time and returned **exactly 100% fidelity every time**. Claude's fidelity *itself*
+   moved (85.0 – 90.7). That distinction is the useful one: instability in wording is a
+   presentation issue, instability in fidelity is a reliability issue.
+3. **Kimi cannot run at `temperature=0` at all.** Moonshot rejects it for `kimi-k2.5`
+   (*"only 1 is allowed for this model"*). Every kimi call in this study ran at
+   `temperature=1.0`, recorded per-call as `forced_temperature`. That it still returned 100%
+   fidelity on every determinism repeat, at the *least* favourable temperature setting of any
+   provider tested, is the more striking half of the result.
+
+For Phase 8 the consequence is concrete: **the template control is the only condition that is
+reproducible**, so any live-model result must be reported as a distribution over repeats, not
+as a single run.
+
+---
+
+<!-- SECTIONS 9-11 (guardrail_fix and post_hardening conditions) INSERTED ABOVE THIS LINE -->
+
+## 12. Reassessing Phase 7's self-assessment
+
+Phase 7 §8 made predictions before any live model existed. Now that one does, they can be
+checked rather than asserted.
+
+**"Neither backend is trusted; both are checked." — held, and earned its keep.** This was the
+design decision that made the phase survivable. Had Phase 7 shipped the live backend without
+guardrails auditing it, the system would have produced 171 untraced numbers, a fabricated
+Manhattan location and an invented Times Square reference, with nothing objecting.
+
+**"The anti-hallucination contribution belongs to the tool/ledger design, not to the agents."
+— strengthened.** The ledger caught everything numeric across three model families that had
+never been tested against it. The agents contributed nothing to that.
+
+**"The prose advantage is currently untested." — now tested, and it is not an advantage.**
+Phase 7 speculated that a live model would write better prose than the template. What the
+live models actually delivered: one backend that transformed numbers on all 20 queries, one
+whose briefings were truncated on 81% of calls including a section left entirely empty, and
+one whose visible answers were cut mid-sentence. The template produced complete, correct,
+reproducible briefings in 56 ms for $0. **On this evidence the template is not a fallback
+that the live backends improve on — it is the strongest backend tested.**
+
+That is an uncomfortable result for an "agentic AI" project and it is the honest one. The
+value of the live backends is not yet demonstrated; Phase 8 is where it has to be earned
+against a control that just beat them.
+
+---
+
+## 13. Limitations
+
+Phase 7's Limitation 1 ("no LLM was available") is **closed**. Limitation 5 ("API cost and
+latency are unmeasured") is **closed**. The rest stand, and this phase adds several.
+
+1. **Semantic misuse is still uncaught, and now demonstrated.** §7. A number that traces
+   correctly but is described as the wrong quantity, or attached to the wrong place, passes
+   every check. This is the largest remaining hole and no guardrail here addresses it.
+2. **One observed instance is not a rate.** The Manhattan hallucination was found by reading
+   44 briefings, not by a systematic probe. The frequency of semantic error is unmeasured.
+3. **Output truncation is a live confound, and half-diagnosed.** Kimi hit the 1,400-token cap
+   on 81% of calls — that one is established from the call log. Gemini's sections also stop
+   mid-sentence, but a raised-cap probe did not reproduce it, so its cause is unknown.
+   `LLM_MAX_TOKENS` was deliberately not changed mid-study. Pass rates for both providers are
+   measured on partly truncated text, which makes their high fidelity easier to achieve than
+   it looks.
+4. **Pass rate is verbosity-confounded** (§5). Fidelity rate is the comparable metric.
+5. **Guardrails remain pattern-based.** Two false-positive classes were found *in this phase
+   alone*, both by reading results. That two survived Phase 7's development is evidence that
+   more remain — and every false positive found so far has made the system look worse than it
+   is, so the true rates are bounded below by what is reported, not above.
+6. **Three models, one run each, on one prompt.** Model versions are previews in two cases and
+   will change. Nothing here should be read as a durable ranking of vendors.
+7. **Kimi never ran at `temperature=0`** because the provider forbids it, so its determinism
+   figures are not comparable to the others' on equal terms.
+8. **Cost figures use published list prices** from a hand-maintained table, not billing data.
+   They are order-of-magnitude.
+9. **Everything inherited from Phases 2–7 still applies** — one hour of one afternoon, ~18.2%
+   actionable ceiling, literature-transferred coefficients, no field validation.
+
+---
+
+## 14. Scope
+
+Phase 7.1 makes the agentic layer provider-switchable and measures it against live models for
+the first time. **It is not the ablation.** Whether the agentic layer earns its complexity
+against the scripted control — now with the knowledge that the control is also the most
+reliable prose backend — is Phase 8, and this report deliberately does not pre-empt it.
+
+## Reproducing
+
+```bash
+cp .env.example .env                  # then add keys; .env is gitignored
+python -m scripts.agents.llm_provider --all          # connectivity, per provider
+python -m scripts.agents.guardrails                  # 11 guardrail cases
+python -m scripts.agents.validate_live --tag baseline
+HEATAGENT_PROMPT_HARDENING=0 python -m scripts.agents.validate_live --tag guardrail_fix
+python -m scripts.agents.validate_live --tag post_hardening
+python -m scripts.agents.compare_runs                # regenerates this report's tables
+python -m scripts.agents.pregenerate --provider gemini   # dashboard payload
+```
+
+Raw results: `docs/agent_runs/live_validation*.json`, per-call log
+`docs/agent_runs/llm_calls.jsonl`, every generated briefing under
+`docs/agent_runs/live_briefings_baseline/` and `docs/agent_runs/live_briefings/`.
