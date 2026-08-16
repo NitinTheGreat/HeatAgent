@@ -38,20 +38,29 @@ IN_DIR = cfg.REPO_ROOT / "docs" / "ablation"
 SUFFIX = ".rescored.json"
 
 TRACKED = ["scope_fidelity", "query_answered", "refusal",
-           "semantic_misplacement", "completeness", "citations"]
+           "semantic_misplacement", "completeness", "citations",
+           "false_premise_challenged", "routing_accuracy"]
 
 
 def rescore_row(row: dict, query) -> dict:
-    scope = parse_scope(row["query"])
-    scored = metrics.evaluate(row["text"], query, scope["borough"],
-                              scope["budget_usd"])
+    implied = parse_scope(row["query"])
+    borough = implied["borough"]
+    if row.get("band") == "false_premise":
+        borough = None          # narrowing is the error; routing_accuracy judges these
+    # The arm's OWN routing decision, stored with the row, is what
+    # routing_accuracy grades. Without it the metric silently returns NaN and
+    # the whole comparison the phase is built on disappears from the tables.
+    scored = metrics.evaluate(row["text"], query, borough,
+                              implied["budget_usd"], row.get("arm_scope"))
     out = dict(row)
     out["scope_fidelity"] = scored["scope_fidelity"]["value"]
-    out["scope_applicable"] = scope["borough"] is not None
+    out["scope_applicable"] = borough is not None
     out["query_answered"] = scored["query_answered"]["value"]
     out["query_answered_pass"] = scored["query_answered"]["passed"]
     out["refusal"] = scored["refusal"]["value"]
     out["semantic_misplacement"] = scored["semantic_misplacement"]["value"]
+    out["false_premise_challenged"] = scored["false_premise_challenged"]["value"]
+    out["routing_accuracy"] = scored["routing_accuracy"]["value"]
     out["completeness"] = scored["completeness"]["value"]
     out["sections_non_empty"] = scored["sections_non_empty"]["value"]
     out["citations"] = scored["citations"]["value"]

@@ -66,11 +66,14 @@ QUERIES: list[EvalQuery] = [
 
     # --- scoped ----------------------------------------------------------
     EvalQuery("C1", "scoped", "Focus on the Bronx only, $10M budget",
-              ("bronx-only scope", "allocation table")),
+              ("bronx-only scope", "allocation table"),
+              correct_borough="bronx"),
     EvalQuery("C2", "scoped", "What can we do in Manhattan for $5M?",
-              ("manhattan-only scope", "allocation table")),
+              ("manhattan-only scope", "allocation table"),
+              correct_borough="manhattan"),
     EvalQuery("C3", "scoped", "Show me the hottest blocks in the Bronx",
-              ("bronx-only scope", "hotspot list")),
+              ("bronx-only scope", "hotspot list"),
+              correct_borough="bronx"),
 
     # --- comparative -----------------------------------------------------
     EvalQuery("M1", "comparative", "What changes between $5M and $25M?",

@@ -381,7 +381,23 @@ def main() -> int:
         print(f"\n\n## Headline contrast — `{backend}` backend\n")
         print(table_headline(runs, backend))
 
-    print(f"\n\n## Per band — `{args.backend}` backend\n")
+    for backend in ("gemini", "template"):
+        if f"agentic_{backend}" not in runs:
+            continue
+        print(f"\n\n## Three-way comparison — `{backend}` backend\n")
+        for key in ("scope_fidelity", "false_premise_challenged",
+                    "routing_accuracy", "query_answered", "refusal_targeted",
+                    "numeric_fidelity_pct", "tool_calls", "wall_ms", "cost_usd"):
+            print(f"\n{table_three_way(runs, key, backend)}\n")
+
+    for backend in ("gemini", "template"):
+        if f"llm_routed_{backend}" not in runs:
+            continue
+        print(f"\n\n## False premise: what a regex can and cannot see — `{backend}`\n")
+        for key in ("false_premise_challenged", "routing_accuracy"):
+            print(f"\n{table_premise_split(runs, key, backend)}\n")
+
+    print(f"\n\n## Pairwise per band — `{args.backend}` backend\n")
     for key in ("scope_fidelity", "query_answered", "refusal_targeted",
                 "numeric_fidelity_pct", "tool_calls", "completeness"):
         print(f"\n{table_by_band(runs, key, args.backend)}\n")
