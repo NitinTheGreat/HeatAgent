@@ -157,6 +157,13 @@ BASE_DELAY_S = 1.5
 TRANSIENT_MARKERS = (
     "rate limit", "rate_limit", "429", "overloaded", "529", "503", "502", "500",
     "timeout", "timed out", "connection", "temporarily", "unavailable",
+    # Added in Phase 9. The list above matched "connection" but not
+    # "ConnectError", and matched nothing in an SSL EOF, so a run lost 20 of 132
+    # rows to network blips that were never retried once — `attempts=1` on every
+    # one. The arm that makes an extra call per query absorbed all of them, and
+    # reporting that would have charged a client-side retry bug to LLM routing.
+    "connecterror", "getaddrinfo", "ssl", "eof occurred", "broken pipe",
+    "reset by peer", "temporarily unavailable", "remote end closed",
 )
 
 
