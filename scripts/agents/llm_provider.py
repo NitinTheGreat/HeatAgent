@@ -454,6 +454,8 @@ def summarise_calls() -> dict:
         "total_cost_usd": round(sum(r.cost_usd for r in ok), 6),
         "mean_latency_ms": round(sum(r.latency_ms for r in ok) / len(ok), 1) if ok else 0.0,
         "retries": sum(r.attempts - 1 for r in records),
+        "truncated_calls": sum(1 for r in ok if r.truncated),
+        "thinking_tokens": sum(r.thinking_tokens for r in ok),
     }
 
 

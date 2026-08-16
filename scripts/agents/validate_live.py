@@ -40,6 +40,18 @@ RESULTS_JSON = cfg.AGENT_DIR / "live_validation.json"
 BRIEFING_DUMP = cfg.AGENT_DIR / "live_briefings"
 
 
+def _path_for(tag: str):
+    return (RESULTS_JSON if tag == "baseline"
+            else RESULTS_JSON.with_name(f"live_validation_{tag}.json"))
+
+
+def _load(tag: str) -> dict | None:
+    path = _path_for(tag)
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def classify_violation(violation: dict, ledger_values: set[str]) -> str:
     """Why did this number fail? The distinction matters for the report.
 
@@ -115,6 +127,10 @@ def run_one(query, provider: str) -> dict:
         "llm_latency_ms": usage["mean_latency_ms"],
         "cost_usd": usage["total_cost_usd"],
         "retries": usage["retries"],
+        # Truncated output is not an error but is never a valid briefing; a
+        # severed number and a fabricated one must not be counted alike.
+        "truncated_calls": usage.get("truncated_calls", 0),
+        "thinking_tokens": usage.get("thinking_tokens", 0),
         "guardrail_under_test": query.guardrail_under_test,
         "briefing_chars": len(briefing.markdown),
     }
@@ -161,11 +177,35 @@ def main() -> int:
     parser.add_argument("--skip-determinism", action="store_true")
     parser.add_argument("--tag", default="baseline",
                         help="label this run, e.g. baseline / post_hardening")
+    parser.add_argument("--merge", action="store_true",
+                        help="keep results already stored under this tag for "
+                             "providers not being run now")
     args = parser.parse_args()
 
     payload = {"tag": args.tag, "started": time.strftime("%Y-%m-%d %H:%M"),
                "queries": len(QUERIES), "providers": args.providers,
                "results": [], "determinism": {}, "summary": {}}
+
+    # A provider can fail wholesale for reasons that have nothing to do with what
+    # is being measured — kimi lost 7 consecutive queries to an APIConnectionError
+    # outage mid-run, leaving 13 of 20 and an unusable row. Re-running just that
+    # provider into the existing condition keeps the comparison paired across all
+    # 20 queries instead of silently comparing 13 against 20.
+    if args.merge:
+        existing = _load(args.tag)
+        if existing:
+            keep = [r for r in existing.get("results", [])
+                    if r["provider"] not in args.providers]
+            payload["results"] = keep
+            payload["determinism"] = {
+                k: v for k, v in existing.get("determinism", {}).items()
+                if k not in args.providers}
+            payload["providers"] = sorted(
+                {r["provider"] for r in keep} | set(args.providers))
+            payload["merged_from"] = existing.get("started", "")
+            print(f"merging into tag '{args.tag}': keeping "
+                  f"{len(keep)} results from providers "
+                  f"{sorted({r['provider'] for r in keep})}\n")
 
     if not args.determinism_only:
         print(f"{'prov':<9s} {'id':<4s} {'band':<15s} {'guard':<5s} {'fid':>6s} "
@@ -203,7 +243,7 @@ def main() -> int:
                       f"{stats['fidelity_per_run']}")
 
     # ---- summary --------------------------------------------------------
-    for provider in args.providers:
+    for provider in payload["providers"]:
         rows = [r for r in payload["results"] if r["provider"] == provider and r["ok"]]
         if not rows:
             continue
@@ -235,8 +275,7 @@ def main() -> int:
         sum(s.get("total_cost_usd", 0) for s in payload["summary"].values()), 4)
 
     RESULTS_JSON.parent.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_JSON if args.tag == "baseline" else \
-        RESULTS_JSON.with_name(f"live_validation_{args.tag}.json")
+    out = _path_for(args.tag)
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     print(f"\n{'provider':<10s} {'pass':>6s} {'fidelity':>9s} {'worst':>7s} "
