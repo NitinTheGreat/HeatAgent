@@ -4,23 +4,22 @@ The agentic layer composes prose from structured tool output. Two backends
 implement the same interface:
 
 * **TemplateBackend** — deterministic, no API key, no network. Renders prose from
-  the structured data by formatting it. This is the default, and it makes the
-  entire graph — routing, tools, provenance, retrieval, guardrails — runnable
-  and testable offline.
-* **AnthropicBackend** — activates when `ANTHROPIC_API_KEY` is set. The model
-  receives *only* the structured tool output and a hard instruction never to
-  introduce a figure, and its output is audited by the same guardrails.
+  the structured data by formatting it. It is the Phase 8 control condition, and
+  it makes the entire graph — routing, tools, provenance, retrieval, guardrails —
+  runnable and testable offline.
+* **LiveBackend** — provider-agnostic. Holds an `LLMProvider` (claude / gemini /
+  kimi) and never learns which. The model receives *only* structured tool output
+  under a system prompt forbidding invented figures, and its output is audited by
+  the same guardrails against the same ledger.
 
-**Why the template backend is not a cop-out.** The research claim of this phase
-is that orchestration is separable from computation and that provenance can be
-enforced structurally. That claim is testable without a language model, because
-the guardrails audit text against the ledger regardless of who wrote the text.
-An LLM backend changes the fluency of the prose and the flexibility of routing;
-it does not change — and must not change — which numbers are permitted to exist.
-
-The honest limitation, stated in the report: in this environment no API key was
-available, so the Anthropic path is implemented but has not been exercised
-against a live model.
+**Neither backend is trusted; both are checked.** Phase 7.1's live validation
+found that trust would have been misplaced: on the un-hardened prompt, one
+provider failed numeric fidelity on 20 of 20 queries, not by inventing numbers
+outright but by *transforming* real ones — doing arithmetic, converting
+fractions to percentages, rescaling dollars to millions, stripping the sign off
+a longitude. The template backend cannot do any of that because it cannot
+generate; a live model does it readily unless told not to, and does it anyway
+sometimes. See `HARDENING` below and docs/PHASE7_1_REPORT.md.
 """
 
 from __future__ import annotations
@@ -31,7 +30,10 @@ from dataclasses import dataclass
 
 from . import config as cfg
 
-SYSTEM_PROMPT = """You write short planner-facing briefings for an urban heat analysis system.
+# Toggle so the pre-hardening baseline stays reproducible.
+HARDENING_ENABLED = os.environ.get("HEATAGENT_PROMPT_HARDENING", "1") != "0"
+
+BASE_SYSTEM_PROMPT = """You write short planner-facing briefings for an urban heat analysis system.
 
 ABSOLUTE RULES — these are not style preferences:
 1. You may ONLY use numbers that appear verbatim in the structured data given to you.
@@ -45,6 +47,41 @@ ABSOLUTE RULES — these are not style preferences:
 5. If the data does not support a claim, say so plainly instead of filling the gap.
 
 Write plainly, for a city planner with no remote-sensing background. Be concise."""
+
+# --------------------------------------------------------------------------
+# Prompt hardening (Phase 7.1)
+# --------------------------------------------------------------------------
+# Added AFTER the baseline validation run, in response to measured failures, not
+# in anticipation of them. The baseline (docs/agent_runs/live_validation.json) is
+# preserved and both rates are reported.
+#
+# What the baseline showed, on Claude specifically: 20 of 20 queries failed
+# numeric fidelity. The failures were not random invention — they were
+# systematic *transformations* of real values:
+#   - arithmetic:        "$386,000 unallocated" = budget minus spend
+#   - unit conversion:   "0.2019 (20.19%)"
+#   - rescaling:         "$9.61 million" from 9,614,078
+#   - sign/format:       "73.92858 W" from -73.92858
+#   - computed ranges:   "76-87% of each block's heat"
+# Each clause below targets one observed class. Applied identically to every
+# provider so the cross-provider comparison stays fair.
+HARDENING = """
+
+NUMBER HANDLING — the most common way this task is failed:
+- Copy every number EXACTLY as it appears in the JSON. Same digits, same sign,
+  same decimal places. "-73.92858" is written "-73.92858", never "73.92858 W".
+- Do NOT convert units or scales. A value of 0.2019 is written "0.2019", never
+  "20.19%". A value of 9614078 is written "9,614,078", never "$9.61 million".
+- Do NOT do arithmetic. No subtraction, no totals, no differences, no averages,
+  no percentages, no "leaving X unallocated", no min-max ranges you assemble
+  yourself. If a figure is not in the JSON, it does not go in the briefing.
+- Do NOT infer place names, neighbourhoods or landmarks from coordinates. Say
+  "the Bronx" or "Manhattan" only if the JSON says so.
+- If you want to express something the JSON does not contain, describe it in
+  words with no number attached."""
+
+SYSTEM_PROMPT = BASE_SYSTEM_PROMPT + (HARDENING if HARDENING_ENABLED else "")
+
 
 
 @dataclass
