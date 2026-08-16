@@ -65,6 +65,7 @@ names it, it must say it is a different backend from the ablation.
 |---|---|---|
 | Model's asserted location | 40.76–40.77 N, 73.98–73.99 W | `docs/agent_runs/live_briefings_baseline/claude-C2.md` |
 | Actual top-5 cells | 40.81526–40.85669 N, −73.91790 to −73.92968 W | `get_hotspots(limit=5)`; frozen in Fig 5 code |
+| — as rounded in §VII prose | 40.815–40.857 N | rounding of the above; Fig 5 plots the precise values |
 | Borough split | latitude 40.800 | `scripts/recommend/config.py: BOROUGH_LAT_SPLIT` |
 | **Distance, asserted centre → actual cells** | **7.3–11.3 km** | recomputed in `build_figures.fig5_midtown` |
 | Numeric fidelity of the offending briefing | 88.1% | `docs/agent_runs/live_validation.json`, claude/C2 |
@@ -124,6 +125,36 @@ Largest optimism gap: random forest, **0.941 → 0.406 (−0.535)**.
 cells against 1.8% of Manhattan cells, **8.3×**. The ratio of raw counts is different (517/37 =
 14.0×) because the Bronx has more cells in the study area. The paper must say which it means;
 it uses the per-cell rate, which is the one that controls for area.
+
+---
+
+## §III, §V, §IX — Data, protocol and observational basis
+
+Added after a self-audit of every number in `sections/*.tex` against this file found them
+missing. The audit script is `scratchpad/audit_numbers.py`; the same discipline the paper
+argues for, applied to the paper.
+
+| Number | Value | Source |
+|---|---|---|
+| Ground-truth collection date | 24 July 2021 | `docs/SETUP_REPORT.md`; `data/raw/uhi_training.csv` |
+| Sentinel-2 scene used | 2021-07-31 (7 days after) | `data/processed/cache/s2_scene_choice.json` |
+| Landsat scene used | 2021-08-26 | `data/processed/cache/landsat_scene_choice.json` |
+| **LST offset from ground truth** | **33 days** | 2021-07-24 → 2021-08-26; the preferred window found no usable scene and the search widened |
+| Spatial CV block size | 500 m | `scripts/model/config.py: SPATIAL_BLOCK_SIZE_M` |
+| Raster buffer radius | 100 m | `docs/PHASE2_REPORT.md` §2 |
+| Study-area plan at \$5M | 254 blocks, \$4,999,822 | `docs/impact_results.json: results.5000000.optimized` |
+| Manhattan plan at \$5M | 7 blocks, \$153,370 | `allocate_budget(5e6, borough='manhattan')` |
+| False premise, band mean | regex 0.58, llm_routed 0.67 | rescored JSON, `false_premise_challenged`, all 12 queries |
+
+**Rounding note.** Table I prints cost per query to four decimals (0.0060 / 0.0062 / 0.0065);
+the measured values are 0.00595 / 0.00619 / 0.00653.
+
+**Derived column.** Table II's *Gap* column is `Random − Spatial`, computed from the two
+adjacent columns and not separately measured. Values: linear 0.101, GraphSAGE 0.290,
+CNN 0.455, CNN+tabular 0.322, random forest 0.535, XGBoost 0.354.
+
+**Illustrative, not a claim.** The "87 °C for 87.54" example in §IV illustrates how the ledger
+indexes rounding precisions. It is not a result and appears in no table.
 
 ---
 
