@@ -20,7 +20,7 @@
         "borough": null,
         "limit": 5
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 36,
       "error": null,
@@ -61,7 +61,7 @@
       "params": {
         "borough": "all"
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 20,
       "error": null,
@@ -90,7 +90,7 @@
       "params": {
         "cell_id": "H0000"
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 19,
       "error": null,
@@ -113,7 +113,7 @@
       "params": {
         "cell_id": "H0001"
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 19,
       "error": null,
@@ -136,7 +136,7 @@
       "params": {
         "cell_id": "H0002"
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 19,
       "error": null,
@@ -159,7 +159,7 @@
       "params": {
         "cell_id": null
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 35,
       "error": null,
@@ -198,7 +198,7 @@
         "strategy": "optimized",
         "borough": null
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 22,
       "error": null,
@@ -223,7 +223,7 @@
       "params": {
         "intervention_id": "green_roof"
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 19,
       "error": null,
@@ -241,7 +241,7 @@
       "params": {
         "intervention_id": "pocket_park"
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 20,
       "error": null,
@@ -261,7 +261,7 @@
         "strategy": "optimized",
         "borough": null
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 16,
       "error": null,
@@ -286,7 +286,7 @@
       "params": {
         "budget_usd": 10000000.0
       },
-      "started": "2026-08-16T04:26:27",
+      "started": "2026-08-16T05:33:00",
       "duration_ms": 0.0,
       "n_values": 31,
       "error": null,

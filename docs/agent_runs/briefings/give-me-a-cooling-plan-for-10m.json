@@ -1,6 +1,7 @@
 {
   "query": "Give me a cooling plan for $10M",
   "backend": "template",
+  "model": "deterministic-template",
   "scope": {
     "budget_usd": 10000000.0,
     "budget_was_explicit": true,
@@ -309,7 +310,7 @@
         "get_area_summary"
       ],
       "note": "scope=all",
-      "at": "04:26:27"
+      "at": "05:33:00"
     },
     {
       "agent": "diagnosis",
@@ -319,7 +320,7 @@
         "explain_hotspot"
       ],
       "note": "3 cells explained",
-      "at": "04:26:27"
+      "at": "05:33:00"
     },
     {
       "agent": "planning",
@@ -330,7 +331,7 @@
         "get_coefficient_provenance"
       ],
       "note": "budget=$10,000,000 strategy=optimized",
-      "at": "04:26:27"
+      "at": "05:33:00"
     },
     {
       "agent": "impact",
@@ -339,13 +340,13 @@
         "run_sensitivity"
       ],
       "note": "0 comparison budget(s)",
-      "at": "04:26:27"
+      "at": "05:33:00"
     },
     {
       "agent": "report",
       "tools": [],
       "note": "backend=template",
-      "at": "04:26:27"
+      "at": "05:33:00"
     }
   ],
   "guardrail": {
@@ -794,7 +795,7 @@
           "borough": null,
           "limit": 5
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 36,
         "error": null,
@@ -835,7 +836,7 @@
         "params": {
           "borough": "all"
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 20,
         "error": null,
@@ -864,7 +865,7 @@
         "params": {
           "cell_id": "H0000"
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 19,
         "error": null,
@@ -887,7 +888,7 @@
         "params": {
           "cell_id": "H0001"
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 19,
         "error": null,
@@ -910,7 +911,7 @@
         "params": {
           "cell_id": "H0002"
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 19,
         "error": null,
@@ -933,7 +934,7 @@
         "params": {
           "cell_id": null
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 35,
         "error": null,
@@ -972,7 +973,7 @@
           "strategy": "optimized",
           "borough": null
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 22,
         "error": null,
@@ -997,7 +998,7 @@
         "params": {
           "intervention_id": "green_roof"
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 19,
         "error": null,
@@ -1015,7 +1016,7 @@
         "params": {
           "intervention_id": "pocket_park"
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 20,
         "error": null,
@@ -1035,7 +1036,7 @@
           "strategy": "optimized",
           "borough": null
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 16,
         "error": null,
@@ -1060,7 +1061,7 @@
         "params": {
           "budget_usd": 10000000.0
         },
-        "started": "2026-08-16T04:26:27",
+        "started": "2026-08-16T05:33:00",
         "duration_ms": 0.0,
         "n_values": 31,
         "error": null,
