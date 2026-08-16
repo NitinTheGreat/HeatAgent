@@ -804,6 +804,11 @@ python -m scripts.agents.compare_runs                # regenerates this report's
 python -m scripts.agents.pregenerate --provider gemini   # dashboard payload
 ```
 
-Raw results: `docs/agent_runs/live_validation*.json`, per-call log
-`docs/agent_runs/llm_calls.jsonl`, every generated briefing under
-`docs/agent_runs/live_briefings_baseline/` and `docs/agent_runs/live_briefings/`.
+Raw results: `docs/agent_runs/live_validation*.json` (one file per condition, authoritative)
+and the per-call log `docs/agent_runs/llm_calls.jsonl`, which records provider, model, tokens,
+latency, cost, attempts, `truncated` and `thinking_tokens` for every call — and never a key.
+
+Briefings: `docs/agent_runs/live_briefings_baseline/` is a frozen snapshot of all 80 baseline
+briefings, and is what §7's hallucination and §9's re-audit are taken from.
+`docs/agent_runs/live_briefings/` is **last-write-wins across conditions**, so treat it as
+scratch and cite the JSON or the frozen snapshot instead.
