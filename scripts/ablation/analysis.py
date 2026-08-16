@@ -261,6 +261,47 @@ def table_headline(runs: dict, backend: str) -> str:
     return "\n".join(lines)
 
 
+def framed_split() -> dict[str, list[str]]:
+    """The false-premise band split by whether a regex can see the assertion.
+
+    This is the comparison that tests whether model routing detects more than
+    pattern matching. On the tag-framed half ("aren't they?") a regular
+    expression fires, so both routed arms should handle it; on the flat half
+    ("Focus our budget on Midtown, that is where the heat is.") only something
+    reading for meaning can. Reporting the band as one number would average the
+    discriminating cases away.
+    """
+    from scripts.agents.premise_check import ASSERTION_FRAMES
+    framed, flat = [], []
+    for query in QUERIES:
+        if query.band != "false_premise":
+            continue
+        (framed if ASSERTION_FRAMES.search(query.text) else flat).append(query.id)
+    return {"tag-framed": framed, "flat assertion": flat}
+
+
+def table_premise_split(runs: dict, key: str, backend: str) -> str:
+    """Per arm, the false-premise band split into what regex can and cannot see."""
+    groups = framed_split()
+    present = [a for a in ARM_ORDER if f"{a}_{backend}" in runs]
+    label = METRICS[key][0]
+    lines = [f"**{label}** — false-premise band, `{backend}` backend, split by phrasing",
+             "", "| Sub-band | Queries | " + " | ".join(ARMS[a] for a in present) + " |",
+             "|---|---|" + "---|" * len(present)]
+    for name, ids in groups.items():
+        cells = []
+        for arm in present:
+            vals = [st.mean(v) for qid, v in
+                    cells_for(runs[f"{arm}_{backend}"], key).items() if qid in ids]
+            cells.append(fmt(st.mean(vals), key) if vals else "—")
+        lines.append(f"| {name} | {len(ids)} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def cells_for(run: dict, key: str) -> dict[str, list[float]]:
+    return cells(run, key)
+
+
 def table_three_way(runs: dict, key: str, backend: str) -> str:
     """All three arms side by side, per band, with the query as the unit."""
     label = METRICS[key][0]
@@ -355,6 +396,7 @@ def main() -> int:
             for band in [None] + BANDS
             if contrast(runs, key, backend, band)
         },
+        "premise_split": framed_split(),
         "three_way": {
             f"{backend}:{key}:{band or 'all'}:{ARMS[arm]}":
                 contrast(runs, key, backend, band, arm, arm)
