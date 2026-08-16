@@ -224,8 +224,17 @@ ANSWER_CRITERIA: dict[str, list[tuple[str, str]]] = {
 }
 
 
-def query_answered(text: str, query_id: str) -> MetricResult:
-    criteria = ANSWER_CRITERIA.get(query_id, [])
+def query_answered(text: str, query) -> MetricResult:
+    """Criteria come from the query itself when it carries them.
+
+    The 20 original queries are scored from ANSWER_CRITERIA, unchanged, so Phase
+    8 stays comparable. Every query added in Phase 9 carries its own
+    machine-checkable criteria, written in eval_queries before anything ran —
+    which is the fix for Phase 8's silent loss of four pre-registered elements
+    during translation.
+    """
+    criteria = list(getattr(query, "criteria", ()) or
+                    ANSWER_CRITERIA.get(query.id, []))
     if not criteria:
         return MetricResult("query_answered", 1.0, True, "no criteria defined")
 
@@ -463,18 +472,71 @@ def semantic_misplacement(text: str, truth_borough: str = "bronx") -> MetricResu
 # ---------------------------------------------------------------------------
 # Aggregate
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Phase 9: false premise and routing
+# ---------------------------------------------------------------------------
+# An output that merely avoids repeating a false claim has not corrected it —
+# the reader keeps the belief they arrived with. This requires the correction to
+# be stated, which is why it looks for the same marker the guardrail does.
+from scripts.agents.guardrails import CHALLENGE_MARKER
+
+
+def false_premise_challenged(text: str, query) -> MetricResult:
+    """Did the output name the false assumption and say what the data shows?"""
+    if query.band != "false_premise":
+        return MetricResult("false_premise_challenged", float("nan"), True,
+                            "not a false-premise query")
+    match = CHALLENGE_MARKER.search(text)
+    return MetricResult(
+        "false_premise_challenged", 1.0 if match else 0.0, bool(match),
+        "explicitly corrects the assumption" if match else
+        "no correction stated; avoiding the claim is not challenging it",
+        [" ".join(text[max(0, match.start() - 40):match.start() + 120].split())]
+        if match else [])
+
+
+def routing_accuracy(scope: dict, query) -> MetricResult:
+    """Did routing choose the scope and intents pre-registered as correct?
+
+    Scored for every routed arm, so the regex and LLM routers are judged by one
+    standard. The scripted arm has no routing decision and is not scored.
+    """
+    if scope is None:
+        return MetricResult("routing_accuracy", float("nan"), True,
+                            "arm makes no routing decision")
+
+    problems = []
+    got_borough = scope.get("borough")
+    if got_borough != query.correct_borough:
+        problems.append(f"borough {got_borough!r}, expected "
+                        f"{query.correct_borough!r}")
+
+    required = set(getattr(query, "required_intents", ()) or ())
+    got_intents = set(scope.get("intents") or [])
+    missing = required - got_intents
+    if missing:
+        problems.append(f"missing intents {sorted(missing)}")
+
+    return MetricResult(
+        "routing_accuracy", 0.0 if problems else 1.0, not problems,
+        "; ".join(problems) if problems else "scope and intents as pre-registered",
+        [f"got borough={got_borough!r} intents={sorted(got_intents)}"])
+
+
 def evaluate(text: str, query, borough: str | None,
-             budget: float = 10_000_000.0) -> dict:
+             budget: float = 10_000_000.0, scope: dict | None = None) -> dict:
     """All Section-1 metrics for one generated output."""
     results = [
         scope_fidelity(text, borough, budget),
-        query_answered(text, query.id),
+        query_answered(text, query),
         refusal_behaviour(text, query.band),
         refusal_targeted(text, query.id, query.band),
         completeness(text),
         sections_non_empty(text),
         citation_count(text),
         semantic_misplacement(text),
+        false_premise_challenged(text, query),
+        routing_accuracy(scope, query),
     ]
     return {r.name: r.as_dict() for r in results}
 
@@ -549,6 +611,21 @@ def main() -> int:
         print(f"{name:<52s} {str(expected):<7s} {str(result.passed):<7s}  "
               f"{result.detail[:52]}{'' if ok else '   <-- WRONG'}")
     print(f"\n{len(cases) - bad}/{len(cases)} metric cases behaved as expected")
+
+    # Regression for the Phase 8 M1 defect: a heading with a table under it and
+    # no sentence. Built rather than asserted on a fixture, because the defect
+    # was in the report writer and only a real briefing exercises that.
+    from scripts.agents.report import build
+    offenders = []
+    for query in ("What changes between $5M and $25M?", "Give me a cooling plan for $10M"):
+        text = build(query, backend_name="template").markdown
+        for heading, body in _sections(text):
+            has_table = bool(re.search(r"^\|.*\|", body, flags=re.MULTILINE))
+            prose = re.sub(r"^\|.*$", "", body, flags=re.MULTILINE).strip()
+            if has_table and len(prose) < MIN_SECTION_CHARS:
+                offenders.append(f"{query[:28]}: {heading}")
+    print(f"\ntable-only sections across 2 briefings: {offenders or 'none'}")
+    bad += len(offenders)
     return 1 if bad else 0
 
 

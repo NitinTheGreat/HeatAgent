@@ -47,8 +47,10 @@ def _provenance_index(ledger: Ledger, text: str) -> list[dict]:
     return list(seen.values())
 
 
-def build(query: str, backend_name: str | None = None) -> Briefing:
-    result = run_query(query, backend_name)
+def build(query: str, backend_name: str | None = None,
+          router: str = "regex", router_provider: str | None = None) -> Briefing:
+    result = run_query(query, backend_name, router=router,
+                       router_provider=router_provider)
     state = result["state"]
     ledger = result["ledger"]
     scope = result["scope"]
@@ -129,6 +131,17 @@ def build(query: str, backend_name: str | None = None) -> Briefing:
 
     if impact.get("comparisons"):
         add("## Comparison across budgets")
+        add("")
+        # Phase 8 found this section shipping a heading and a table with no
+        # sentence, on every repeat and both backends. A reader who meets
+        # "Comparison across budgets" and finds only numbers has not been told
+        # what the comparison shows, and no guardrail covers that.
+        add("Each row is a separate optimisation at that budget, not a running "
+            "total: the larger budget does not extend the smaller plan, it "
+            "re-solves the allocation from scratch. Read the low and high "
+            "columns together — the ranges overlap between budgets, so a "
+            "difference in the central column alone is not evidence that one "
+            "budget outperforms another.")
         add("")
         add("| Budget | Blocks treated | Cooling low | Central | High |")
         add("|---|---|---|---|---|")
@@ -244,6 +257,7 @@ def build(query: str, backend_name: str | None = None) -> Briefing:
         "backend": result["backend"],
         "model": result.get("model", ""),
         "scope": scope,
+        "premises": result.get("premises", {}),
         "sections": sections,
         "allocation": allocation,
         "impact": estimate,
